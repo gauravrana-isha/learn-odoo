@@ -1,0 +1,33 @@
+<div class="lesson-table-container">
+  <div class="lesson-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Lesson</th>
+          <th>Topic</th>
+          <th>Duration</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% assign lessons = include.lessons | split: '|' %}
+        {% for lesson in lessons %}
+          {% assign parts = lesson | split: ':' %}
+          {% assign number = parts[0] %}
+          {% assign title = parts[1] %}
+          {% assign url = parts[2] %}
+          {% assign topic = parts[3] %}
+          {% assign duration = parts[4] %}
+          {% assign difficulty = parts[5] %}
+          
+          <tr>
+            <td><strong><a href="{% link {{ url }} %}">{{ number }}. {{ title }}</a></strong></td>
+            <td>{{ topic }}</td>
+            <td>{{ duration }}</td>
+            <td><span class="difficulty-{{ difficulty | downcase }}">{{ difficulty }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

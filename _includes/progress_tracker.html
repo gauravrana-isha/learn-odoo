@@ -1,0 +1,12 @@
+<div class="progress-tracker">
+  <h3>{{ include.title | default: "Progress Tracker" }}</h3>
+  <div class="progress-items">
+    {% assign items = include.items | split: '|' %}
+    {% for item in items %}
+      <div class="progress-item">
+        <input type="checkbox" id="progress-{{ forloop.index }}" disabled>
+        <label for="progress-{{ forloop.index }}">{{ item | strip }}</label>
+      </div>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Wizards (TransientModel) | Odoo Development Course</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Wizards (TransientModel)" />
+<meta name="author" content="Gaurav Rana" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Create interactive wizards for complex user workflows and data processing" />
+<meta property="og:description" content="Create interactive wizards for complex user workflows and data processing" />
+<link rel="canonical" href="http://0.0.0.0:4000/06-advanced/04-wizards.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/06-advanced/04-wizards.html" />
+<meta property="og:site_name" content="Odoo Development Course" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Wizards (TransientModel)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Gaurav Rana"},"description":"Create interactive wizards for complex user workflows and data processing","headline":"Wizards (TransientModel)","url":"http://0.0.0.0:4000/06-advanced/04-wizards.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="/" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="/assets/images/odoo_logo.svg" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="/01-fundamentals/main.html">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="/01-fundamentals/01-what-is-odoo.html">What is Odoo?</a>
+                      <a href="/01-fundamentals/02-architecture.html">Architecture</a>
+                      <a href="/01-fundamentals/03-module-structure.html">Module Structure</a>
+                      <a href="/01-fundamentals/04-development-environment.html">Dev Environment</a>
+                      <a href="/01-fundamentals/project.html">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/02-models/main.html">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="/02-models/01-basic-models.html">Basic Models</a>
+                      <a href="/02-models/02-field-types.html">Field Types</a>
+                      <a href="/02-models/03-relationships.html">Relationships</a>
+                      <a href="/02-models/04-computed-fields.html">Computed Fields</a>
+                      <a href="/02-models/05-constraints.html">Constraints</a>
+                      <a href="/02-models/06-orm-methods.html">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/03-views/main.html">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="/03-views/01-form-views.html">Form Views</a>
+                      <a href="/03-views/02-tree-views.html">Tree Views</a>
+                      <a href="/03-views/03-kanban-views.html">Kanban Views</a>
+                      <a href="/03-views/04-search-views.html">Search Views</a>
+                      <a href="/03-views/05-other-views.html">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/04-business-logic/main.html">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="/04-business-logic/01-decorators.html">Decorators</a>
+                      <a href="/04-business-logic/02-onchange-methods.html">Onchange Methods</a>
+                      <a href="/04-business-logic/03-crud-operations.html">CRUD Operations</a>
+                      <a href="/04-business-logic/04-recordsets.html">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/05-security/main.html">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="/05-security/01-access-rights.html">Access Rights</a>
+                      <a href="/05-security/02-record-rules.html">Record Rules</a>
+                      <a href="/05-security/03-groups.html">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/06-advanced/main.html">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="/06-advanced/01-workflows.html">Workflows</a>
+                      <a href="/06-advanced/02-automated-actions.html">Automated Actions</a>
+                      <a href="/06-advanced/03-scheduled-actions.html">Scheduled Actions</a>
+                      <a href="/06-advanced/04-wizards.html">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="/07-frontend/main.html">Frontend</a>
+                  <a href="/08-practical-projects/main.html">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="/resources/cheatsheet.md">Cheatsheet</a>
+                  <a href="/resources/best-practices.md">Best Practices</a>
+                  <a href="/resources/common-patterns.md">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="/guide.html">Development Guide</a>
+                  <a href="/docker.html">Docker Guide</a>
+                  <a href="/jekyll.html">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="/design.html">Design</a>
+              <a href="/about.html">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="search-container">
+  <input type="text" id="search-input" placeholder="Search course content..." />
+  <div id="search-results" class="search-results"></div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    <nav class="breadcrumb">
+  <a href="/">Home</a>
+  
+    <span class="separator">›</span>
+    
+      <a href="/06-advanced/main.html">Advanced</a>
+    
+  
+  
+    <span class="separator">›</span>
+    <span class="current">Wizards (TransientModel)</span>
+  
+</nav>
+
+    <div class="lesson-container">
+  <header class="lesson-header">
+    <h1>Wizards (TransientModel)</h1>
+    
+      <p class="lesson-description">Create interactive wizards for complex user workflows and data processing</p>
+    
+  </header>
+
+  
+    <div class="toc-container">
+  <h3 onclick="toggleTOC()" class="toc-toggle">
+    Table of Contents 
+    <span class="toc-arrow">▼</span>
+  </h3>
+  <div id="toc" class="toc"></div>
+</div>
+
+  
+
+  <main class="lesson-content">
+    <h2 id="learning-objectives">Learning Objectives</h2>
+
+<ul>
+  <li>Create wizard models using TransientModel</li>
+  <li>Design intuitive wizard interfaces</li>
+  <li>Handle multi-step wizard workflows</li>
+  <li>Process and validate wizard data</li>
+  <li>Return appropriate actions and responses</li>
+  <li>Implement advanced wizard patterns</li>
+</ul>
+
+<hr />
+
+<h2 id="what-are-wizards">What are Wizards?</h2>
+
+<p>Wizards are temporary, interactive forms that guide users through complex processes step-by-step. They use TransientModel, which stores data temporarily and automatically cleans up after use.</p>
+
+<pre><code class="language-mermaid">graph LR
+    A[User Action] --&gt; B[Open Wizard]
+    B --&gt; C[Fill Form]
+    C --&gt; D[Validate Data]
+    D --&gt; E[Process Action]
+    E --&gt; F[Return Result]
+    F --&gt; G[Close Wizard]
+</code></pre>
+
+<h3 id="wizard-vs-regular-model">Wizard vs Regular Model</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Aspect</th>
+      <th>Regular Model</th>
+      <th>TransientModel (Wizard)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Storage</strong></td>
+      <td>Permanent database tables</td>
+      <td>Temporary storage</td>
+    </tr>
+    <tr>
+      <td><strong>Lifecycle</strong></td>
+      <td>Persistent until deleted</td>
+      <td>Auto-cleanup after use</td>
+    </tr>
+    <tr>
+      <td><strong>Purpose</strong></td>
+      <td>Data management</td>
+      <td>User interaction</td>
+    </tr>
+    <tr>
+      <td><strong>Performance</strong></td>
+      <td>Full ORM features</td>
+      <td>Lightweight, fast</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="creating-wizard-models">Creating Wizard Models</h2>
+
+<h3 id="basic-wizard-structure">Basic Wizard Structure</h3>
+
+<pre><code class="language-python">
+from odoo import models, fields, api
+from odoo.exceptions import UserError, ValidationError
+
+class BookBorrowWizard(models.TransientModel):
+    _name = 'library.book.borrow.wizard'
+    _description = 'Book Borrowing Wizard'
+    
+    # Wizard fields
+    book_id = fields.Many2one('library.book', 'Book', required=True)
+    borrower_id = fields.Many2one('res.partner', 'Borrower', required=True)
+    borrow_date = fields.Date('Borrow Date', default=fields.Date.today, required=True)
+    return_date = fields.Date('Expected Return Date', required=True)
+    notes = fields.Text('Notes')
+    
+    # Computed fields
+    days_duration = fields.Integer('Duration (Days)', compute='_compute_duration')
+    
+    @api.depends('borrow_date', 'return_date')
+    def _compute_duration(self):
+        for wizard in self:
+            if wizard.borrow_date and wizard.return_date:
+                delta = wizard.return_date - wizard.borrow_date
+                wizard.days_duration = delta.days
+            else:
+                wizard.days_duration = 0
+    
+    @api.constrains('return_date', 'borrow_date')
+    def _check_dates(self):
+        for wizard in self:
+            if wizard.return_date &lt;= wizard.borrow_date:
+                raise ValidationError('Return date must be after borrow date')
+    
+    def action_confirm(self):
+        """Process the borrowing action"""
+        self.ensure_one()
+        
+        # Validate book availability
+        if self.book_id.state != 'available':
+            raise UserError('Book is not available for borrowing')
+        
+        # Update book record
+        self.book_id.write({
+            'state': 'borrowed',
+            'borrower_id': self.borrower_id.id,
+            'borrow_date': self.borrow_date,
+            'return_date': self.return_date,
+        })
+        
+        # Create borrowing record
+        self.env['library.borrowing'].create({
+            'book_id': self.book_id.id,
+            'borrower_id': self.borrower_id.id,
+            'borrow_date': self.borrow_date,
+            'return_date': self.return_date,
+            'notes': self.notes,
+        })
+        
+        # Return success notification
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'message': f'Book "{self.book_id.name}" borrowed successfully',
+                'type': 'success',
+                'sticky': False,
+            }
+        }
+</code></pre>
+
+<hr />
+
+<h2 id="wizard-views-and-interface">Wizard Views and Interface</h2>
+
+<h3 id="form-view-design">Form View Design</h3>
+
+<pre><code class="language-xml">
+&lt;record id="view_book_borrow_wizard_form" model="ir.ui.view"&gt;
+    &lt;field name="name"&gt;library.book.borrow.wizard.form&lt;/field&gt;
+    &lt;field name="model"&gt;library.book.borrow.wizard&lt;/field&gt;
+    &lt;field name="arch" type="xml"&gt;
+        &lt;form string="Borrow Book"&gt;
+            &lt;sheet&gt;
+                &lt;div class="oe_title"&gt;
+                    &lt;h1&gt;Book Borrowing&lt;/h1&gt;
+                    &lt;p&gt;Fill in the details to borrow this book&lt;/p&gt;
+                &lt;/div&gt;
+                
+                &lt;group&gt;
+                    &lt;group name="book_info"&gt;
+                        &lt;field name="book_id" options="{'no_create': True}"/&gt;
+                        &lt;field name="borrower_id" options="{'no_create_edit': True}"/&gt;
+                    &lt;/group&gt;
+                    &lt;group name="dates"&gt;
+                        &lt;field name="borrow_date"/&gt;
+                        &lt;field name="return_date"/&gt;
+                        &lt;field name="days_duration" readonly="1"/&gt;
+                    &lt;/group&gt;
+                &lt;/group&gt;
+                
+                &lt;group&gt;
+                    &lt;field name="notes" placeholder="Any special instructions or notes..."/&gt;
+                &lt;/group&gt;
+            &lt;/sheet&gt;
+            
+            &lt;footer&gt;
+                &lt;button string="Confirm Borrowing" 
+                        name="action_confirm" 
+                        type="object" 
+                        class="btn-primary"/&gt;
+                &lt;button string="Cancel" 
+                        class="btn-secondary" 
+                        special="cancel"/&gt;
+            &lt;/footer&gt;
+        &lt;/form&gt;
+    &lt;/field&gt;
+&lt;/record&gt;
+</code></pre>
+
+<h3 id="wizard-action-configuration">Wizard Action Configuration</h3>
+
+<pre><code class="language-xml">
+&lt;record id="action_book_borrow_wizard" model="ir.actions.act_window"&gt;
+    &lt;field name="name"&gt;Borrow Book&lt;/field&gt;
+    &lt;field name="res_model"&gt;library.book.borrow.wizard&lt;/field&gt;
+    &lt;field name="view_mode"&gt;form&lt;/field&gt;
+    &lt;field name="target"&gt;new&lt;/field&gt;
+    &lt;field name="binding_model_id" ref="model_library_book"/&gt;
+    &lt;field name="binding_view_types"&gt;form,list&lt;/field&gt;
+&lt;/record&gt;
+</code></pre>
+
+<hr />
+
+<h2 id="advanced-wizard-patterns">Advanced Wizard Patterns</h2>
+
+<h3 id="multi-step-wizard">Multi-Step Wizard</h3>
+
+<pre><code class="language-python">
+class MultiStepWizard(models.TransientModel):
+    _name = 'library.import.wizard'
+    _description = 'Book Import Wizard'
+    
+    # Step management
+    step = fields.Selection([
+        ('upload', 'Upload File'),
+        ('validate', 'Validate Data'),
+        ('import', 'Import Books'),
+        ('complete', 'Complete')
+    ], default='upload', required=True)
+    
+    # Step 1: File upload
+    import_file = fields.Binary('Import File', required=True)
+    filename = fields.Char('Filename')
+    
+    # Step 2: Validation results
+    validation_results = fields.Text('Validation Results', readonly=True)
+    has_errors = fields.Boolean('Has Errors', readonly=True)
+    
+    # Step 3: Import options
+    update_existing = fields.Boolean('Update Existing Books', default=False)
+    create_categories = fields.Boolean('Create Missing Categories', default=True)
+    
+    # Step 4: Results
+    imported_count = fields.Integer('Imported Books', readonly=True)
+    error_count = fields.Integer('Errors', readonly=True)
+    
+    def action_next_step(self):
+        """Move to next step"""
+        self.ensure_one()
+        
+        if self.step == 'upload':
+            return self._validate_file()
+        elif self.step == 'validate':
+            return self._import_books()
+        elif self.step == 'import':
+            return self._show_results()
+        
+        return {'type': 'ir.actions.act_window_close'}
+    
+    def _validate_file(self):
+        """Validate uploaded file"""
+        if not self.import_file:
+            raise UserError('Please upload a file first')
+        
+        # Process and validate file
+        validation_results, has_errors = self._process_import_file()
+        
+        self.write({
+            'step': 'validate',
+            'validation_results': validation_results,
+            'has_errors': has_errors
+        })
+        
+        return self._reload_wizard()
+    
+    def _reload_wizard(self):
+        """Reload wizard to show next step"""
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': self._name,
+            'res_id': self.id,
+            'view_mode': 'form',
+            'target': 'new',
+        }
+</code></pre>
+
+<h3 id="mass-action-wizard">Mass Action Wizard</h3>
+
+<pre><code class="language-python">
+class MassUpdateWizard(models.TransientModel):
+    _name = 'library.book.mass.update.wizard'
+    _description = 'Mass Update Books Wizard'
+    
+    # Update options
+    update_category = fields.Boolean('Update Category')
+    category_id = fields.Many2one('library.category', 'New Category')
+    
+    update_state = fields.Boolean('Update State')
+    state = fields.Selection([
+        ('available', 'Available'),
+        ('borrowed', 'Borrowed'),
+        ('maintenance', 'Under Maintenance'),
+    ], 'New State')
+    
+    update_location = fields.Boolean('Update Location')
+    location = fields.Char('New Location')
+    
+    # Preview
+    book_count = fields.Integer('Books to Update', compute='_compute_book_count')
+    
+    @api.depends('update_category', 'update_state', 'update_location')
+    def _compute_book_count(self):
+        for wizard in self:
+            active_ids = wizard.env.context.get('active_ids', [])
+            wizard.book_count = len(active_ids)
+    
+    def action_preview(self):
+        """Show preview of changes"""
+        active_ids = self.env.context.get('active_ids', [])
+        books = self.env['library.book'].browse(active_ids)
+        
+        changes = []
+        if self.update_category and self.category_id:
+            changes.append(f'Category → {self.category_id.name}')
+        if self.update_state and self.state:
+            changes.append(f'State → {dict(self._fields["state"].selection)[self.state]}')
+        if self.update_location and self.location:
+            changes.append(f'Location → {self.location}')
+        
+        message = f"""
+        Books to update: {len(books)}
+        Changes to apply:
+        {chr(10).join('• ' + change for change in changes)}
+        """
+        
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'message': message,
+                'type': 'info',
+                'sticky': True,
+            }
+        }
+    
+    def action_apply(self):
+        """Apply mass updates"""
+        active_ids = self.env.context.get('active_ids', [])
+        books = self.env['library.book'].browse(active_ids)
+        
+        if not books:
+            raise UserError('No books selected for update')
+        
+        # Build update values
+        vals = {}
+        if self.update_category and self.category_id:
+            vals['category_id'] = self.category_id.id
+        if self.update_state and self.state:
+            vals['state'] = self.state
+        if self.update_location and self.location:
+            vals['location'] = self.location
+        
+        if not vals:
+            raise UserError('Please select at least one field to update')
+        
+        # Apply updates
+        books.write(vals)
+        
+        # Log the action
+        self.env['library.log'].create({
+            'action': 'mass_update',
+            'description': f'Mass updated {len(books)} books',
+            'user_id': self.env.user.id,
+        })
+        
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'message': f'Successfully updated {len(books)} books',
+                'type': 'success',
+            }
+        }
+</code></pre>
+
+<hr />
+
+<h2 id="opening-wizards">Opening Wizards</h2>
+
+<h3 id="from-buttons">From Buttons</h3>
+
+<pre><code class="language-xml">
+&lt;!-- In form view --&gt;
+&lt;button name="%(action_book_borrow_wizard)d" 
+        string="Borrow" 
+        type="action" 
+        class="btn-primary"/&gt;
+
+&lt;!-- With context --&gt;
+&lt;button name="action_open_return_wizard" 
+        string="Return Book" 
+        type="object" 
+        class="btn-secondary"/&gt;
+</code></pre>
+
+<h3 id="from-python-methods">From Python Methods</h3>
+
+<pre><code class="language-python">
+def action_open_borrow_wizard(self):
+    """Open borrowing wizard with pre-filled data"""
+    return {
+        'name': 'Borrow Book',
+        'type': 'ir.actions.act_window',
+        'res_model': 'library.book.borrow.wizard',
+        'view_mode': 'form',
+        'target': 'new',
+        'context': {
+            'default_book_id': self.id,
+            'default_borrow_date': fields.Date.today(),
+            'default_return_date': fields.Date.today() + timedelta(days=14),
+        }
+    }
+
+def action_mass_update_wizard(self):
+    """Open mass update wizard for selected records"""
+    if not self.env.context.get('active_ids'):
+        raise UserError('Please select books to update')
+    
+    return {
+        'name': 'Mass Update Books',
+        'type': 'ir.actions.act_window',
+        'res_model': 'library.book.mass.update.wizard',
+        'view_mode': 'form',
+        'target': 'new',
+        'context': self.env.context,
+    }
+</code></pre>
+
+<hr />
+
+<h2 id="return-actions-and-responses">Return Actions and Responses</h2>
+
+<h3 id="common-return-patterns">Common Return Patterns</h3>
+
+<div class="step-by-step">
+  <h3>Wizard Return Actions</h3>
+  
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>Close Wizard</h4>
+        <p> Return act_window_close to simply close the wizard</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>Show Notification</h4>
+        <p> Use display_notification for user feedback</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>Redirect to Record</h4>
+        <p> Open specific record after processing</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>Reload View</h4>
+        <p> Refresh current view to show changes</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>Open Report</h4>
+        <p> Generate and display reports</p>
+      </div>
+    </div>
+  
+</div>
+
+<pre><code class="language-python">
+# Close wizard
+return {'type': 'ir.actions.act_window_close'}
+
+# Show notification
+return {
+    'type': 'ir.actions.client',
+    'tag': 'display_notification',
+    'params': {
+        'message': 'Operation completed successfully',
+        'type': 'success',  # success, warning, danger, info
+        'sticky': False,
+    }
+}
+
+# Redirect to record
+return {
+    'type': 'ir.actions.act_window',
+    'res_model': 'library.borrowing',
+    'res_id': borrowing.id,
+    'view_mode': 'form',
+    'target': 'current',
+}
+
+# Open report
+return {
+    'type': 'ir.actions.report',
+    'report_name': 'library.borrowing_receipt',
+    'report_type': 'qweb-pdf',
+    'data': {'ids': [borrowing.id]},
+}
+
+# Reload current view
+return {
+    'type': 'ir.actions.client',
+    'tag': 'reload',
+}
+</code></pre>
+
+<hr />
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<p>Build a comprehensive book management wizard system:</p>
+
+<div class="step-by-step">
+  <h3>Book Management Wizards</h3>
+  
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>Borrowing Wizard</h4>
+        <p> Create wizard for book borrowing with validation</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>Return Wizard</h4>
+        <p> Handle book returns with condition assessment</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>Mass Operations</h4>
+        <p> Implement mass update wizard for multiple books</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>Import Wizard</h4>
+        <p> Multi-step wizard for importing book data</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>Report Wizard</h4>
+        <p> Generate custom reports with filters</p>
+      </div>
+    </div>
+  
+</div>
+
+<h3 id="wizard-workflow">Wizard Workflow</h3>
+
+<pre><code class="language-mermaid">graph TD
+    A[Book List] --&gt; B{User Action}
+    B --&gt;|Single Book| C[Borrow Wizard]
+    B --&gt;|Single Book| D[Return Wizard]
+    B --&gt;|Multiple Books| E[Mass Update Wizard]
+    B --&gt;|Import Data| F[Import Wizard]
+    B --&gt;|Generate Report| G[Report Wizard]
+    
+    C --&gt; H[Validate &amp; Process]
+    D --&gt; I[Assess Condition]
+    E --&gt; J[Preview Changes]
+    F --&gt; K[Multi-Step Process]
+    G --&gt; L[Filter &amp; Generate]
+    
+    H --&gt; M[Success Notification]
+    I --&gt; M
+    J --&gt; N[Apply Updates]
+    K --&gt; O[Import Results]
+    L --&gt; P[Display Report]
+</code></pre>
+
+<details>
+<summary>Click to see solution</summary>
+
+<pre><code class="language-python">
+class BookReturnWizard(models.TransientModel):
+    _name = 'library.book.return.wizard'
+    _description = 'Book Return Wizard'
+    
+    book_id = fields.Many2one('library.book', 'Book', required=True)
+    return_date = fields.Date('Return Date', default=fields.Date.today, required=True)
+    condition = fields.Selection([
+        ('excellent', 'Excellent'),
+        ('good', 'Good'),
+        ('fair', 'Fair'),
+        ('poor', 'Poor'),
+        ('damaged', 'Damaged')
+    ], 'Book Condition', required=True, default='good')
+    
+    damage_notes = fields.Text('Damage Notes')
+    late_fee = fields.Float('Late Fee', compute='_compute_late_fee')
+    
+    @api.depends('return_date', 'book_id')
+    def _compute_late_fee(self):
+        for wizard in self:
+            if wizard.book_id and wizard.book_id.return_date and wizard.return_date:
+                if wizard.return_date &gt; wizard.book_id.return_date:
+                    days_late = (wizard.return_date - wizard.book_id.return_date).days
+                    wizard.late_fee = days_late * 2.0  # $2 per day
+                else:
+                    wizard.late_fee = 0.0
+            else:
+                wizard.late_fee = 0.0
+    
+    def action_return_book(self):
+        """Process book return"""
+        self.ensure_one()
+        
+        # Update book status
+        self.book_id.write({
+            'state': 'available',
+            'borrower_id': False,
+            'borrow_date': False,
+            'return_date': False,
+            'condition': self.condition,
+        })
+        
+        # Create return record
+        return_record = self.env['library.return'].create({
+            'book_id': self.book_id.id,
+            'return_date': self.return_date,
+            'condition': self.condition,
+            'damage_notes': self.damage_notes,
+            'late_fee': self.late_fee,
+        })
+        
+        # Generate receipt if there's a late fee
+        if self.late_fee &gt; 0:
+            return {
+                'type': 'ir.actions.report',
+                'report_name': 'library.late_fee_receipt',
+                'report_type': 'qweb-pdf',
+                'data': {'ids': [return_record.id]},
+            }
+        
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'message': f'Book "{self.book_id.name}" returned successfully',
+                'type': 'success',
+            }
+        }
+</code></pre>
+
+</details>
+
+<hr />
+
+<div class="quiz-container">
+  <h3>Wizards Quiz</h3>
+  <div class="quiz-questions">
+    
+    
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(1)">Show Answer</button>
+          <span class="question-number">1.</span>
+          <span class="question-text">What model type is used for wizards?</span>
+        </div>
+        <div class="quiz-answer" id="answer-1">
+          TransientModel is used for wizard models as it provides temporary storage
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(2)">Show Answer</button>
+          <span class="question-number">2.</span>
+          <span class="question-text">How do you open a wizard as a popup?</span>
+        </div>
+        <div class="quiz-answer" id="answer-2">
+          Set target='new' in the action definition to open as popup
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(3)">Show Answer</button>
+          <span class="question-number">3.</span>
+          <span class="question-text">What context key contains selected record IDs?</span>
+        </div>
+        <div class="quiz-answer" id="answer-3">
+          active_ids context key contains the list of selected record IDs
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(4)">Show Answer</button>
+          <span class="question-number">4.</span>
+          <span class="question-text">How do you close a wizard and show a notification?</span>
+        </div>
+        <div class="quiz-answer" id="answer-4">
+          Return a client action with tag='display_notification' and appropriate params
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+<hr />
+
+<div class="simple-nav">
+  
+    <a href="/06-advanced/03-scheduled-actions.html">← Scheduled Actions</a>
+  
+
+  
+    <a href="/06-advanced/main.html">Advanced Module</a>
+  
+
+  
+    <a href="/07-frontend/main.html">Frontend Development →</a>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+
+  </main>
+
+  
+    <div class="simple-nav">
+  
+    <span></span>
+  
+
+  
+
+  
+    <span></span>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+  
+
+  
+</div>
+
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="/assets/js/scripts.js"></script>
+</body>
+</html>

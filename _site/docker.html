@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Docker Guide | Odoo Development Course</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Docker Guide" />
+<meta name="author" content="Gaurav Rana" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Learn Odoo development from basics to advanced - A comprehensive course covering fundamentals to practical projects" />
+<meta property="og:description" content="Learn Odoo development from basics to advanced - A comprehensive course covering fundamentals to practical projects" />
+<link rel="canonical" href="http://0.0.0.0:4000/docker.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/docker.html" />
+<meta property="og:site_name" content="Odoo Development Course" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Docker Guide" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Gaurav Rana"},"description":"Learn Odoo development from basics to advanced - A comprehensive course covering fundamentals to practical projects","headline":"Docker Guide","url":"http://0.0.0.0:4000/docker.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="/" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="/assets/images/odoo_logo.svg" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="/01-fundamentals/main.html">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="/01-fundamentals/01-what-is-odoo.html">What is Odoo?</a>
+                      <a href="/01-fundamentals/02-architecture.html">Architecture</a>
+                      <a href="/01-fundamentals/03-module-structure.html">Module Structure</a>
+                      <a href="/01-fundamentals/04-development-environment.html">Dev Environment</a>
+                      <a href="/01-fundamentals/project.html">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/02-models/main.html">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="/02-models/01-basic-models.html">Basic Models</a>
+                      <a href="/02-models/02-field-types.html">Field Types</a>
+                      <a href="/02-models/03-relationships.html">Relationships</a>
+                      <a href="/02-models/04-computed-fields.html">Computed Fields</a>
+                      <a href="/02-models/05-constraints.html">Constraints</a>
+                      <a href="/02-models/06-orm-methods.html">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/03-views/main.html">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="/03-views/01-form-views.html">Form Views</a>
+                      <a href="/03-views/02-tree-views.html">Tree Views</a>
+                      <a href="/03-views/03-kanban-views.html">Kanban Views</a>
+                      <a href="/03-views/04-search-views.html">Search Views</a>
+                      <a href="/03-views/05-other-views.html">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/04-business-logic/main.html">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="/04-business-logic/01-decorators.html">Decorators</a>
+                      <a href="/04-business-logic/02-onchange-methods.html">Onchange Methods</a>
+                      <a href="/04-business-logic/03-crud-operations.html">CRUD Operations</a>
+                      <a href="/04-business-logic/04-recordsets.html">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/05-security/main.html">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="/05-security/01-access-rights.html">Access Rights</a>
+                      <a href="/05-security/02-record-rules.html">Record Rules</a>
+                      <a href="/05-security/03-groups.html">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/06-advanced/main.html">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="/06-advanced/01-workflows.html">Workflows</a>
+                      <a href="/06-advanced/02-automated-actions.html">Automated Actions</a>
+                      <a href="/06-advanced/03-scheduled-actions.html">Scheduled Actions</a>
+                      <a href="/06-advanced/04-wizards.html">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="/07-frontend/main.html">Frontend</a>
+                  <a href="/08-practical-projects/main.html">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="/resources/cheatsheet.md">Cheatsheet</a>
+                  <a href="/resources/best-practices.md">Best Practices</a>
+                  <a href="/resources/common-patterns.md">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="/guide.html">Development Guide</a>
+                  <a href="/docker.html">Docker Guide</a>
+                  <a href="/jekyll.html">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="/design.html">Design</a>
+              <a href="/about.html">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="search-container">
+  <input type="text" id="search-input" placeholder="Search course content..." />
+  <div id="search-results" class="search-results"></div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    <nav class="breadcrumb">
+  <a href="/">Home</a>
+  
+  
+    <span class="separator">›</span>
+    <span class="current">Docker Guide</span>
+  
+</nav>
+
+    <link rel="stylesheet" href="/assets/css/globals.css">
+
+<h2 id="docker-guide">Docker Guide</h2>
+
+<p>Essential Docker commands for this Odoo course project.</p>
+
+<h2 id="quick-start">Quick Start</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Start all services</span>
+docker-compose up <span class="nt">-d</span>
+
+<span class="c"># Stop all services</span>
+docker-compose down
+
+<span class="c"># View logs</span>
+docker-compose logs <span class="nt">-f</span>
+</code></pre></div></div>
+
+<h2 id="services">Services</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Service</th>
+      <th>Container</th>
+      <th>Port</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>PostgreSQL</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">odoo-db</code></td>
+      <td>5433</td>
+      <td>Database</td>
+    </tr>
+    <tr>
+      <td><strong>Odoo</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">odoo-app</code></td>
+      <td>8069</td>
+      <td>Application</td>
+    </tr>
+    <tr>
+      <td><strong>Jekyll</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">odoo-docs</code></td>
+      <td>4000</td>
+      <td>Documentation</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="common-commands">Common Commands</h2>
+
+<h3 id="container-management">Container Management</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Start specific service</span>
+docker-compose up <span class="nt">-d</span> odoo
+
+<span class="c"># Restart service</span>
+docker-compose restart odoo
+
+<span class="c"># Stop service</span>
+docker-compose stop odoo
+
+<span class="c"># Remove containers and volumes</span>
+docker-compose down <span class="nt">-v</span>
+</code></pre></div></div>
+
+<h3 id="logs--debugging">Logs &amp; Debugging</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># View all logs</span>
+docker-compose logs
+
+<span class="c"># Follow logs</span>
+docker-compose logs <span class="nt">-f</span> odoo
+
+<span class="c"># Last 100 lines</span>
+docker-compose logs <span class="nt">--tail</span><span class="o">=</span>100 odoo
+</code></pre></div></div>
+
+<h3 id="execute-commands">Execute Commands</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Odoo shell</span>
+docker <span class="nb">exec</span> <span class="nt">-it</span> odoo-app odoo shell <span class="nt">-d</span> odoo_db
+
+<span class="c"># PostgreSQL</span>
+docker <span class="nb">exec</span> <span class="nt">-it</span> odoo-db psql <span class="nt">-U</span> odoo <span class="nt">-d</span> postgres
+
+<span class="c"># Container bash</span>
+docker <span class="nb">exec</span> <span class="nt">-it</span> odoo-app bash
+</code></pre></div></div>
+
+<h3 id="module-management">Module Management</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Update module list</span>
+docker <span class="nb">exec</span> <span class="nt">-it</span> odoo-app odoo <span class="nt">-u</span> all <span class="nt">-d</span> odoo_db <span class="nt">--stop-after-init</span>
+
+<span class="c"># Install module</span>
+docker <span class="nb">exec</span> <span class="nt">-it</span> odoo-app odoo <span class="nt">-i</span> module_name <span class="nt">-d</span> odoo_db <span class="nt">--stop-after-init</span>
+
+<span class="c"># Upgrade module</span>
+docker <span class="nb">exec</span> <span class="nt">-it</span> odoo-app odoo <span class="nt">-u</span> module_name <span class="nt">-d</span> odoo_db <span class="nt">--stop-after-init</span>
+</code></pre></div></div>
+
+<h2 id="database-operations">Database Operations</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Backup database</span>
+docker <span class="nb">exec </span>odoo-db pg_dump <span class="nt">-U</span> odoo odoo_db <span class="o">&gt;</span> backup.sql
+
+<span class="c"># Restore database</span>
+docker <span class="nb">exec</span> <span class="nt">-i</span> odoo-db psql <span class="nt">-U</span> odoo odoo_db &lt; backup.sql
+
+<span class="c"># List databases</span>
+docker <span class="nb">exec </span>odoo-db psql <span class="nt">-U</span> odoo <span class="nt">-c</span> <span class="s2">"</span><span class="se">\l</span><span class="s2">"</span>
+</code></pre></div></div>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<h3 id="container-wont-start">Container won’t start</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Check status</span>
+docker-compose ps
+
+<span class="c"># View errors</span>
+docker-compose logs odoo
+
+<span class="c"># Rebuild</span>
+docker-compose up <span class="nt">-d</span> <span class="nt">--build</span> odoo
+</code></pre></div></div>
+
+<h3 id="port-already-in-use">Port already in use</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Find process</span>
+lsof <span class="nt">-i</span> :8069
+
+<span class="c"># Kill process</span>
+<span class="nb">kill</span> <span class="nt">-9</span> &lt;PID&gt;
+</code></pre></div></div>
+
+<h3 id="reset-everything">Reset everything</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Stop and remove all</span>
+docker-compose down <span class="nt">-v</span>
+
+<span class="c"># Remove images</span>
+docker-compose down <span class="nt">--rmi</span> all
+
+<span class="c"># Start fresh</span>
+docker-compose up <span class="nt">-d</span>
+</code></pre></div></div>
+
+<h2 id="-access-urls">🔗 Access URLs</h2>
+
+<ul>
+  <li><strong>Odoo</strong>: http://localhost:8069</li>
+  <li><strong>Documentation</strong>: http://localhost:4000</li>
+  <li><strong>PostgreSQL</strong>: localhost:5433</li>
+</ul>
+
+<hr />
+
+<div class="simple-nav">
+  
+    <a href="/">← Back to Course</a>
+  
+
+  
+
+  
+    <a href="/guide.html">Development Guide →</a>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+
+
+<script src="/assets/js/scripts.js"></script>
+
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="/assets/js/scripts.js"></script>
+</body>
+</html>

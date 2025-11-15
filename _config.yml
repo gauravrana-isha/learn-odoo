@@ -1,0 +1,75 @@
+title: "Odoo Development Course"
+description: "Learn Odoo development from basics to advanced - A comprehensive course covering fundamentals to practical projects"
+
+# Enable search
+search_enabled: true
+search:
+  heading_level: 2
+  previews: 3
+  preview_words_before: 5
+  preview_words_after: 10
+
+# Navigation
+nav_sort: case_insensitive
+nav_external_links:
+  - title: "Odoo Official Docs"
+    url: "https://www.odoo.com/documentation"
+
+# Footer
+footer_content: "Copyright &copy; 2025 Odoo Development Course. Made with ❤️ for the Odoo community."
+
+# Color scheme
+color_scheme: light
+
+# Enable copy code button
+enable_copy_code_button: true
+
+# Plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+markdown: kramdown
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+# Collections
+collections:
+  lessons:
+    output: true
+    permalink: /:collection/:name/
+
+# Defaults
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+      show_toc: true
+  - scope:
+      path: ""
+      type: "lessons"
+    values:
+      layout: "lesson"
+      show_toc: true
+
+# Mermaid diagrams
+mermaid:
+  version: "10.6.1"
+
+# SEO
+author: "Gaurav Rana"
+social:
+  name: "Odoo Development Course"
+  links:
+    - "https://github.com/gauravrana/odoo"
+
+# Site settings
+url: "https://gauravrana-isha.github.io"
+baseurl: "/learn-odoo"
+timezone: "Asia/Kolkata"

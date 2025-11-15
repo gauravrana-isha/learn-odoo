@@ -1,0 +1,40 @@
+<div class="comparison-table">
+  {% if include.title %}
+    <h3>{{ include.title }}</h3>
+  {% endif %}
+  
+  <table>
+    <thead>
+      <tr>
+        <th>{{ include.col1 | default: "Feature" }}</th>
+        <th>{{ include.col2 | default: "Option 1" }}</th>
+        <th>{{ include.col3 | default: "Option 2" }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% assign rows = include.rows | split: '|' %}
+      {% for row in rows %}
+        {% assign cells = row | split: ':' %}
+        <tr>
+          <td><strong>{{ cells[0] }}</strong></td>
+          <td>
+            {% if cells[1] contains '.svg' %}
+              {% assign parts = cells[1] | split: ' ' %}
+              <img src="{{ parts[0] | relative_url }}" alt="" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">{{ cells[1] | remove_first: parts[0] | strip }}
+            {% else %}
+              {{ cells[1] }}
+            {% endif %}
+          </td>
+          <td>
+            {% if cells[2] contains '.svg' %}
+              {% assign parts = cells[2] | split: ' ' %}
+              <img src="{{ parts[0] | relative_url }}" alt="" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">{{ cells[2] | remove_first: parts[0] | strip }}
+            {% else %}
+              {{ cells[2] }}
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

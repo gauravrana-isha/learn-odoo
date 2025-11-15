@@ -1,0 +1,21 @@
+<div class="feature-grid">
+  {% assign features = include.features | split: '|' %}
+  {% for feature in features %}
+    {% assign parts = feature | split: ':' %}
+    {% assign icon = parts[0] %}
+    {% assign title = parts[1] %}
+    {% assign description = parts[2] %}
+    
+    <div class="feature-card">
+      {% if icon contains '/' %}
+        <div class="feature-icon">
+          <img src="{{ icon | relative_url }}" alt="{{ title }}" style="height: 64px; width: auto;">
+        </div>
+      {% else %}
+        <div class="feature-icon">{{ icon }}</div>
+      {% endif %}
+      <h4>{{ title }}</h4>
+      <p>{{ description }}</p>
+    </div>
+  {% endfor %}
+</div>

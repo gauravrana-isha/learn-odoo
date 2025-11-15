@@ -1,0 +1,19 @@
+<div class="info-box info-box-{{ include.type | default: 'info' }}">
+  {% if include.icon %}
+    <div class="info-box-icon">
+      {% if include.icon contains '/' %}
+        <img src="{{ include.icon | relative_url }}" alt="{{ include.title }}" style="height: 24px; width: 24px;">
+      {% else %}
+        {{ include.icon }}
+      {% endif %}
+    </div>
+  {% endif %}
+  <div class="info-box-content">
+    {% if include.title %}
+      <h4>{{ include.title }}</h4>
+    {% endif %}
+    <div class="info-box-text">
+      {{ include.content }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Design System | Odoo Development Course</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Design System" />
+<meta name="author" content="Gaurav Rana" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Learn Odoo development from basics to advanced - A comprehensive course covering fundamentals to practical projects" />
+<meta property="og:description" content="Learn Odoo development from basics to advanced - A comprehensive course covering fundamentals to practical projects" />
+<link rel="canonical" href="http://0.0.0.0:4000/design.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/design.html" />
+<meta property="og:site_name" content="Odoo Development Course" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Design System" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Gaurav Rana"},"description":"Learn Odoo development from basics to advanced - A comprehensive course covering fundamentals to practical projects","headline":"Design System","url":"http://0.0.0.0:4000/design.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="/" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="/assets/images/odoo_logo.svg" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="/01-fundamentals/main.html">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="/01-fundamentals/01-what-is-odoo.html">What is Odoo?</a>
+                      <a href="/01-fundamentals/02-architecture.html">Architecture</a>
+                      <a href="/01-fundamentals/03-module-structure.html">Module Structure</a>
+                      <a href="/01-fundamentals/04-development-environment.html">Dev Environment</a>
+                      <a href="/01-fundamentals/project.html">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/02-models/main.html">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="/02-models/01-basic-models.html">Basic Models</a>
+                      <a href="/02-models/02-field-types.html">Field Types</a>
+                      <a href="/02-models/03-relationships.html">Relationships</a>
+                      <a href="/02-models/04-computed-fields.html">Computed Fields</a>
+                      <a href="/02-models/05-constraints.html">Constraints</a>
+                      <a href="/02-models/06-orm-methods.html">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/03-views/main.html">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="/03-views/01-form-views.html">Form Views</a>
+                      <a href="/03-views/02-tree-views.html">Tree Views</a>
+                      <a href="/03-views/03-kanban-views.html">Kanban Views</a>
+                      <a href="/03-views/04-search-views.html">Search Views</a>
+                      <a href="/03-views/05-other-views.html">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/04-business-logic/main.html">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="/04-business-logic/01-decorators.html">Decorators</a>
+                      <a href="/04-business-logic/02-onchange-methods.html">Onchange Methods</a>
+                      <a href="/04-business-logic/03-crud-operations.html">CRUD Operations</a>
+                      <a href="/04-business-logic/04-recordsets.html">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/05-security/main.html">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="/05-security/01-access-rights.html">Access Rights</a>
+                      <a href="/05-security/02-record-rules.html">Record Rules</a>
+                      <a href="/05-security/03-groups.html">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/06-advanced/main.html">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="/06-advanced/01-workflows.html">Workflows</a>
+                      <a href="/06-advanced/02-automated-actions.html">Automated Actions</a>
+                      <a href="/06-advanced/03-scheduled-actions.html">Scheduled Actions</a>
+                      <a href="/06-advanced/04-wizards.html">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="/07-frontend/main.html">Frontend</a>
+                  <a href="/08-practical-projects/main.html">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="/resources/cheatsheet.md">Cheatsheet</a>
+                  <a href="/resources/best-practices.md">Best Practices</a>
+                  <a href="/resources/common-patterns.md">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="/guide.html">Development Guide</a>
+                  <a href="/docker.html">Docker Guide</a>
+                  <a href="/jekyll.html">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="/design.html">Design</a>
+              <a href="/about.html">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="search-container">
+  <input type="text" id="search-input" placeholder="Search course content..." />
+  <div id="search-results" class="search-results"></div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    <nav class="breadcrumb">
+  <a href="/">Home</a>
+  
+  
+    <span class="separator">›</span>
+    <span class="current">Design System</span>
+  
+</nav>
+
+    <link rel="stylesheet" href="/assets/css/globals.css">
+
+<h1 id="design-system">Design System</h1>
+
+<p><em>Official Odoo brand guidelines and reusable components</em></p>
+
+<h2 id="odoo-brand-guidelines">Odoo Brand Guidelines</h2>
+
+<h3 id="colors">Colors</h3>
+
+<p><strong>Primary Colors:</strong></p>
+
+<div style="display: flex; gap: 1rem; margin: 1rem 0; flex-wrap: wrap;">
+  <div style="text-align: center;">
+    <div style="width: 100px; height: 100px; background: #714B67; border-radius: 8px; margin-bottom: 0.5rem;"></div>
+    <strong>Primary Purple</strong><br />
+    <code>#714B67</code>
+  </div>
+  <div style="text-align: center;">
+    <div style="width: 100px; height: 100px; background: #8F8F8F; border-radius: 8px; margin-bottom: 0.5rem;"></div>
+    <strong>Gray</strong><br />
+    <code>#8F8F8F</code>
+  </div>
+  <div style="text-align: center;">
+    <div style="width: 100px; height: 100px; background: #017E84; border-radius: 8px; margin-bottom: 0.5rem;"></div>
+    <strong>Secondary Teal</strong><br />
+    <code>#017E84</code>
+  </div>
+</div>
+
+<p><strong>Partner Colors:</strong></p>
+
+<div style="display: flex; gap: 1rem; margin: 1rem 0; flex-wrap: wrap;">
+  <div style="text-align: center;">
+    <div style="width: 100px; height: 100px; background: #E46E78; border-radius: 8px; margin-bottom: 0.5rem;"></div>
+    <strong>Learning</strong><br />
+    <code>#E46E78</code>
+  </div>
+  <div style="text-align: center;">
+    <div style="width: 100px; height: 100px; background: #21B799; border-radius: 8px; margin-bottom: 0.5rem;"></div>
+    <strong>Ready</strong><br />
+    <code>#21B799</code>
+  </div>
+  <div style="text-align: center;">
+    <div style="width: 100px; height: 100px; background: #5B899E; border-radius: 8px; margin-bottom: 0.5rem;"></div>
+    <strong>Silver</strong><br />
+    <code>#5B899E</code>
+  </div>
+  <div style="text-align: center;">
+    <div style="width: 100px; height: 100px; background: #E4A900; border-radius: 8px; margin-bottom: 0.5rem;"></div>
+    <strong>Gold</strong><br />
+    <code>#E4A900</code>
+  </div>
+</div>
+
+<h3 id="typography">Typography</h3>
+
+<p><strong>Font Family</strong>: Inter</p>
+
+<p><strong>Headings</strong>:</p>
+<ul>
+  <li>Weight: 500-700</li>
+  <li>Line-height: 1</li>
+</ul>
+
+<p><strong>Body Text</strong>:</p>
+<ul>
+  <li>Weight: 400</li>
+  <li>Line-height: 1.5</li>
+</ul>
+
+<h3 id="logo-usage">Logo Usage</h3>
+
+<p>Available logos:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">assets/images/odoo_logo.svg</code> - Standard logo</li>
+  <li><code class="language-plaintext highlighter-rouge">assets/images/odoo_logo_inverted.svg</code> - For dark backgrounds</li>
+</ul>
+
+<hr />
+
+<h2 id="-component-library">📋 Component Library</h2>
+
+<p>This page showcases all available components and their usage examples.</p>
+
+<hr />
+
+<h2 id="1-concept-grid">1. Concept Grid</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include concept_grid.html concepts="Title1:item1,item2,item3|Title2:item1,item2|Title3:item1,item2,item3" %}
+</code></pre></div></div>
+
+<p><strong>Example:</strong></p>
+
+<div class="concept-grid">
+  
+  
+    
+    
+    
+    
+    <div class="concept-card">
+      <h3>ERP Fundamentals</h3>
+      <ul>
+        
+          <li>Business process automation</li>
+        
+          <li>Integrated application suite</li>
+        
+          <li>Data consistency and workflow</li>
+        
+      </ul>
+    </div>
+  
+    
+    
+    
+    
+    <div class="concept-card">
+      <h3>⚙️ Odoo Framework</h3>
+      <ul>
+        
+          <li>Python-based architecture</li>
+        
+          <li>PostgreSQL database</li>
+        
+          <li>Web-based interface</li>
+        
+          <li>Modular design</li>
+        
+      </ul>
+    </div>
+  
+    
+    
+    
+    
+    <div class="concept-card">
+      <h3>Development Approach</h3>
+      <ul>
+        
+          <li>Module-based development</li>
+        
+          <li>MVC architecture pattern</li>
+        
+          <li>Configuration over coding</li>
+        
+          <li>Extensibility and customization</li>
+        
+      </ul>
+    </div>
+  
+</div>
+
+<hr />
+
+<h2 id="2-info-box">2. Info Box</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include info_box.html type="info" icon="/assets/images/icons/info.svg" title="Information" content="Your content here" %}
+{% include info_box.html type="tip" icon="/assets/images/icons/lightbulb.svg" title="Pro Tip" content="Your tip here" %}
+{% include info_box.html type="warning" icon="/assets/images/icons/alert-triangle.svg" title="Warning" content="Your warning here" %}
+{% include info_box.html type="danger" icon="/assets/images/icons/alert-circle.svg" title="Important" content="Your important note here" %}
+</code></pre></div></div>
+
+<p><strong>Examples:</strong></p>
+
+<div class="info-box info-box-info">
+  
+    <div class="info-box-icon">
+      
+        <img src="/assets/images/icons/info.svg" alt="Information" style="height: 24px; width: 24px;" />
+      
+    </div>
+  
+  <div class="info-box-content">
+    
+      <h4>Information</h4>
+    
+    <div class="info-box-text">
+      This is an informational message to help users understand important concepts.
+    </div>
+  </div>
+</div>
+
+<div class="info-box info-box-tip">
+  
+    <div class="info-box-icon">
+      
+        <img src="/assets/images/icons/lightbulb.svg" alt="Pro Tip" style="height: 24px; width: 24px;" />
+      
+    </div>
+  
+  <div class="info-box-content">
+    
+      <h4>Pro Tip</h4>
+    
+    <div class="info-box-text">
+      Always backup your database before making structural changes to your Odoo modules.
+    </div>
+  </div>
+</div>
+
+<div class="info-box info-box-warning">
+  
+    <div class="info-box-icon">
+      
+        <img src="/assets/images/icons/alert-triangle.svg" alt="Warning" style="height: 24px; width: 24px;" />
+      
+    </div>
+  
+  <div class="info-box-content">
+    
+      <h4>Warning</h4>
+    
+    <div class="info-box-text">
+      Make sure to restart the Odoo server after installing new modules.
+    </div>
+  </div>
+</div>
+
+<div class="info-box info-box-danger">
+  
+    <div class="info-box-icon">
+      
+        <img src="/assets/images/icons/alert-circle.svg" alt="Important" style="height: 24px; width: 24px;" />
+      
+    </div>
+  
+  <div class="info-box-content">
+    
+      <h4>Important</h4>
+    
+    <div class="info-box-text">
+      Never modify core Odoo files directly. Always create custom modules for your changes.
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<h2 id="3-code-example">3. Code Example</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include code_example.html 
+   title="Basic Model Example" 
+   file="models/product.py"
+   language="python"
+   description="This example shows how to create a basic Odoo model"
+   code="class Product(models.Model):
+    _name = 'product.product'
+    _description = 'Product'
+    
+    name = fields.Char('Name', required=True)
+    price = fields.Float('Price')"
+   explanation="This creates a new model with name and price fields" %}
+</code></pre></div></div>
+
+<p><strong>Example:</strong></p>
+
+<div class="code-example">
+  
+    <div class="code-example-header">
+      <h4>Basic Model Example</h4>
+      
+        <span class="code-example-file">models/product.py</span>
+      
+    </div>
+  
+  
+  
+    <div class="code-example-description">
+      This example shows how to create a basic Odoo model
+    </div>
+  
+  
+  <div class="code-example-code">
+    <pre><code class="language-python">class Product(models.Model):
+    _name = 'product.product'
+    _description = 'Product'
+    
+    name = fields.Char('Name', required=True)
+    price = fields.Float('Price')</code></pre>
+  </div>
+  
+  
+    <div class="code-example-explanation">
+      This creates a new model with name and price fields
+    </div>
+  
+</div>
+
+<hr />
+
+<h2 id="4-feature-grid">4. Feature Grid</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include feature_grid.html features="/assets/images/icons/rocket.svg:Fast Performance:Lightning fast response times|/assets/images/icons/shield.svg:Secure:Enterprise-grade security features|/assets/images/icons/zap.svg:High Performance:Optimized for speed" %}
+</code></pre></div></div>
+
+<p><strong>Example:</strong></p>
+
+<div class="feature-grid">
+  
+  
+    
+    
+    
+    
+    
+    <div class="feature-card">
+      
+        <div class="feature-icon">
+          <img src="/assets/images/icons/rocket.svg" alt="Fast Performance" style="height: 64px; width: auto;" />
+        </div>
+      
+      <h4>Fast Performance</h4>
+      <p>Lightning fast response times and optimized database queries</p>
+    </div>
+  
+    
+    
+    
+    
+    
+    <div class="feature-card">
+      
+        <div class="feature-icon">
+          <img src="/assets/images/icons/shield.svg" alt="Secure" style="height: 64px; width: auto;" />
+        </div>
+      
+      <h4>Secure</h4>
+      <p>Enterprise-grade security with role-based access control</p>
+    </div>
+  
+    
+    
+    
+    
+    
+    <div class="feature-card">
+      
+        <div class="feature-icon">
+          <img src="/assets/images/icons/zap.svg" alt="High Performance" style="height: 64px; width: auto;" />
+        </div>
+      
+      <h4>High Performance</h4>
+      <p>Responsive design that works perfectly on all devices</p>
+    </div>
+  
+    
+    
+    
+    
+    
+    <div class="feature-card">
+      
+        <div class="feature-icon">
+          <img src="/assets/images/icons/settings.svg" alt="Customizable" style="height: 64px; width: auto;" />
+        </div>
+      
+      <h4>Customizable</h4>
+      <p>Highly flexible and customizable to fit your needs</p>
+    </div>
+  
+    
+    
+    
+    
+    
+    <div class="feature-card">
+      
+        <div class="feature-icon">
+          <img src="/assets/images/icons/users.svg" alt="Multi-user" style="height: 64px; width: auto;" />
+        </div>
+      
+      <h4>Multi-user</h4>
+      <p>Support for multiple users and permissions</p>
+    </div>
+  
+    
+    
+    
+    
+    
+    <div class="feature-card">
+      
+        <div class="feature-icon">
+          <img src="/assets/images/icons/database.svg" alt="Reliable" style="height: 64px; width: auto;" />
+        </div>
+      
+      <h4>Reliable</h4>
+      <p>Built-in data integrity and backup</p>
+    </div>
+  
+</div>
+
+<hr />
+
+<h2 id="5-lesson-table">5. Lesson Table</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include lesson_table.html lessons="1:What is Odoo?:01-fundamentals/01-what-is-odoo.md:ERP basics and ecosystem:30 min:Beginner|2:Architecture:01-fundamentals/02-architecture.md:Framework structure:45 min:Beginner" %}
+</code></pre></div></div>
+
+<p><strong>Example:</strong></p>
+
+<div class="lesson-table-container">
+  <div class="lesson-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Lesson</th>
+          <th>Topic</th>
+          <th>Duration</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/01-fundamentals/01-what-is-odoo.html">1. What is Odoo?</a></strong></td>
+            <td>ERP basics, Odoo ecosystem, key features</td>
+            <td>30 min</td>
+            <td><span class="difficulty-beginner">Beginner</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/01-fundamentals/02-architecture.html">2. Architecture</a></strong></td>
+            <td>MVC pattern, framework structure, components</td>
+            <td>45 min</td>
+            <td><span class="difficulty-beginner">Beginner</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/01-fundamentals/03-module-structure.html">3. Advanced Topics</a></strong></td>
+            <td>Complex integrations and customizations</td>
+            <td>60 min</td>
+            <td><span class="difficulty-advanced">Advanced</span></td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<hr />
+
+<h2 id="6-progress-tracker">6. Progress Tracker</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include progress_tracker.html title="Module Progress" items="Complete Lesson 1|Complete Lesson 2|Build First Project|Take Quiz" %}
+</code></pre></div></div>
+
+<p><strong>Example:</strong></p>
+
+<div class="progress-tracker">
+  <h3>Module 1 Progress</h3>
+  <div class="progress-items">
+    
+    
+      <div class="progress-item">
+        <input type="checkbox" id="progress-1" disabled="" />
+        <label for="progress-1">Lesson 1: What is Odoo?</label>
+      </div>
+    
+      <div class="progress-item">
+        <input type="checkbox" id="progress-2" disabled="" />
+        <label for="progress-2">Lesson 2: Architecture Overview</label>
+      </div>
+    
+      <div class="progress-item">
+        <input type="checkbox" id="progress-3" disabled="" />
+        <label for="progress-3">Lesson 3: Module Structure</label>
+      </div>
+    
+      <div class="progress-item">
+        <input type="checkbox" id="progress-4" disabled="" />
+        <label for="progress-4">Lesson 4: Development Environment</label>
+      </div>
+    
+      <div class="progress-item">
+        <input type="checkbox" id="progress-5" disabled="" />
+        <label for="progress-5">Project: Create Hello World Module</label>
+      </div>
+    
+      <div class="progress-item">
+        <input type="checkbox" id="progress-6" disabled="" />
+        <label for="progress-6">Quiz: Fundamentals Knowledge Check</label>
+      </div>
+    
+  </div>
+</div>
+
+<hr />
+
+<h2 id="7-quiz">7. Quiz</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include quiz.html title="Knowledge Check" questions="What does ERP stand for?:Enterprise Resource Planning|Which language is Odoo built with?:Python|What database does Odoo use?:PostgreSQL" %}
+</code></pre></div></div>
+
+<p><strong>Example:</strong></p>
+
+<div class="quiz-container">
+  <h3>Fundamentals Quiz</h3>
+  <div class="quiz-questions">
+    
+    
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(1)">Show Answer</button>
+          <span class="question-number">1.</span>
+          <span class="question-text">What does ERP stand for?:Enterprise Resource Planning</span>
+        </div>
+        <div class="quiz-answer" id="answer-1">
+          
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(2)">Show Answer</button>
+          <span class="question-number">2.</span>
+          <span class="question-text">Which programming language is Odoo built with?:Python</span>
+        </div>
+        <div class="quiz-answer" id="answer-2">
+          
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(3)">Show Answer</button>
+          <span class="question-number">3.</span>
+          <span class="question-text">What database system does Odoo use by default?:PostgreSQL</span>
+        </div>
+        <div class="quiz-answer" id="answer-3">
+          
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(4)">Show Answer</button>
+          <span class="question-number">4.</span>
+          <span class="question-text">What does MVC stand for?:Model-View-Controller</span>
+        </div>
+        <div class="quiz-answer" id="answer-4">
+          
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+<hr />
+
+<h2 id="8-step-by-step">8. Step by Step</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include step_by_step.html title="Installation Guide" steps="Download Odoo:Get the latest version from odoo.com|Install Dependencies:Install Python and PostgreSQL|Configure Database:Set up your development database|Start Server:Launch Odoo development server" %}
+</code></pre></div></div>
+
+<p><strong>Example:</strong></p>
+
+<div class="step-by-step">
+  <h3>Creating Your First Module</h3>
+  
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>Generate Module</h4>
+        <p>Use scaffold command to create module structure</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>Define Model</h4>
+        <p>Create your data model in models/model.py</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>Create Views</h4>
+        <p>Design user interface in views/views.xml</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>Add Menu</h4>
+        <p>Create navigation menu items</p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>Install Module</h4>
+        <p>Install and test your new module</p>
+      </div>
+    </div>
+  
+</div>
+
+<hr />
+
+<h2 id="9-comparison-table">9. Comparison Table</h2>
+
+<p><strong>Usage:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include comparison_table.html 
+   title="Community vs Enterprise"
+   col1="Feature" col2="Community" col3="Enterprise"
+   rows="Price:Free:Paid|Support:Community:Official|Apps:Basic:Advanced|Hosting:Self-hosted:Cloud available" %}
+</code></pre></div></div>
+
+<p><strong>Example:</strong></p>
+
+<div class="comparison-table">
+  
+    <h3>Odoo Editions Comparison</h3>
+  
+  
+  <table>
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Community Edition</th>
+        <th>Enterprise Edition</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      
+        
+        <tr>
+          <td><strong>Price</strong></td>
+          <td>
+            
+              Free
+            
+          </td>
+          <td>
+            
+              Subscription-based
+            
+          </td>
+        </tr>
+      
+        
+        <tr>
+          <td><strong>Support</strong></td>
+          <td>
+            
+              Community forums
+            
+          </td>
+          <td>
+            
+              Official support
+            
+          </td>
+        </tr>
+      
+        
+        <tr>
+          <td><strong>Mobile Apps</strong></td>
+          <td>
+            
+              Basic
+            
+          </td>
+          <td>
+            
+              Full-featured
+            
+          </td>
+        </tr>
+      
+        
+        <tr>
+          <td><strong>Advanced Reports</strong></td>
+          <td>
+            
+              Limited
+            
+          </td>
+          <td>
+            
+              Professional
+            
+          </td>
+        </tr>
+      
+        
+        <tr>
+          <td><strong>Cloud Hosting</strong></td>
+          <td>
+            
+              Not included
+            
+          </td>
+          <td>
+            
+              Odoo.sh included
+            
+          </td>
+        </tr>
+      
+        
+        <tr>
+          <td><strong>Studio App</strong></td>
+          <td>
+            
+              Not available
+            
+          </td>
+          <td>
+            
+              Included
+            
+          </td>
+        </tr>
+      
+        
+        <tr>
+          <td><strong>Advanced Accounting</strong></td>
+          <td>
+            
+              Basic
+            
+          </td>
+          <td>
+            
+              Full features
+            
+          </td>
+        </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+<hr />
+
+<h2 id="design-principles">Design Principles</h2>
+
+<h3 id="color-scheme"><strong>Color Scheme</strong></h3>
+<ul>
+  <li><strong>Primary Blue</strong>: <code class="language-plaintext highlighter-rouge">#007cba</code> - Links, primary actions</li>
+  <li><strong>Success Green</strong>: <code class="language-plaintext highlighter-rouge">#28a745</code> - Success states, tips</li>
+  <li><strong>Warning Yellow</strong>: <code class="language-plaintext highlighter-rouge">#ffc107</code> - Warnings, cautions</li>
+  <li><strong>Danger Red</strong>: <code class="language-plaintext highlighter-rouge">#dc3545</code> - Errors, important notes</li>
+  <li><strong>Light Gray</strong>: <code class="language-plaintext highlighter-rouge">#f8f9fa</code> - Backgrounds, cards</li>
+</ul>
+
+<h3 id="typography-1"><strong>Typography</strong></h3>
+<ul>
+  <li><strong>Font Family</strong>: Fira Sans</li>
+  <li><strong>Headings</strong>: 600 weight, centered h1</li>
+  <li><strong>Body</strong>: 400 weight, 1.6 line height</li>
+  <li><strong>Code</strong>: Fira Code, Monaco, Consolas</li>
+</ul>
+
+<h3 id="spacing"><strong>Spacing</strong></h3>
+<ul>
+  <li><strong>Component Margin</strong>: 2rem vertical</li>
+  <li><strong>Card Padding</strong>: 1.5rem</li>
+  <li><strong>Grid Gap</strong>: 1.5rem</li>
+  <li><strong>Border Radius</strong>: 8px for cards, 4px for buttons</li>
+</ul>
+
+<h3 id="responsive-design"><strong>Responsive Design</strong></h3>
+<ul>
+  <li><strong>Grid</strong>: Auto-fit with 300px minimum</li>
+  <li><strong>Mobile</strong>: Stack vertically below 600px</li>
+  <li><strong>Touch</strong>: Larger buttons and spacing</li>
+</ul>
+
+<hr />
+
+<h2 id="available-icons">Available Icons</h2>
+
+<p>All icons are located in <code class="language-plaintext highlighter-rouge">/assets/images/icons/</code> - 184 professional icons available.</p>
+
+<h3 id="icon-display">Icon Display</h3>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.75rem; margin: 2rem 0;">
+
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_accountant.svg" alt="account_accountant" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_accountant</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_asset.svg" alt="account_asset" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_asset</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_auto_transfer.svg" alt="account_auto_transfer" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_auto_transfer</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_bank_statement_import_ofx.svg" alt="account_bank_statement_import_ofx" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_bank_statement_import_ofx</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_bank_statement_import_qif.svg" alt="account_bank_statement_import_qif" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_bank_statement_import_qif</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_batch_payment.svg" alt="account_batch_payment" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_batch_payment</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_check_printing.svg" alt="account_check_printing" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_check_printing</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_consolidation.svg" alt="account_consolidation" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_consolidation</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account_sepa.svg" alt="account_sepa" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account_sepa</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/account.svg" alt="account" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">account</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/alert-circle.svg" alt="alert-circle" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">alert-circle</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/alert-triangle.svg" alt="alert-triangle" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">alert-triangle</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/appointment.svg" alt="appointment" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">appointment</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/approvals.svg" alt="approvals" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">approvals</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/apps.svg" alt="apps" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">apps</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/base_icon.svg" alt="base_icon" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">base_icon</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/board.svg" alt="board" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">board</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/book-open.svg" alt="book-open" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">book-open</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/calendar.svg" alt="calendar" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">calendar</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/check-circle.svg" alt="check-circle" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">check-circle</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/code.svg" alt="code" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">code</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/contacts.svg" alt="contacts" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">contacts</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/crm.svg" alt="crm" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">crm</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/data_cleaning.svg" alt="data_cleaning" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">data_cleaning</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/data_recycle.svg" alt="data_recycle" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">data_recycle</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/database.svg" alt="database" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">database</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/delivery_bpost.svg" alt="delivery_bpost" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">delivery_bpost</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/delivery_dhl.svg" alt="delivery_dhl" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">delivery_dhl</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/delivery_easypost.svg" alt="delivery_easypost" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">delivery_easypost</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/delivery_fedex.svg" alt="delivery_fedex" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">delivery_fedex</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/delivery_sendcloud.svg" alt="delivery_sendcloud" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">delivery_sendcloud</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/delivery_ups.svg" alt="delivery_ups" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">delivery_ups</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/delivery_usps.svg" alt="delivery_usps" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">delivery_usps</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/documents.svg" alt="documents" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">documents</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/event.svg" alt="event" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">event</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/fleet.svg" alt="fleet" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">fleet</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/gamification.svg" alt="gamification" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">gamification</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/google_calendar.svg" alt="google_calendar" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">google_calendar</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/google_gmail.svg" alt="google_gmail" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">google_gmail</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/helpdesk_account.svg" alt="helpdesk_account" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">helpdesk_account</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/helpdesk_fsm.svg" alt="helpdesk_fsm" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">helpdesk_fsm</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/helpdesk_repair.svg" alt="helpdesk_repair" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">helpdesk_repair</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/helpdesk_sale_loyalty.svg" alt="helpdesk_sale_loyalty" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">helpdesk_sale_loyalty</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/helpdesk_stock.svg" alt="helpdesk_stock" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">helpdesk_stock</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/helpdesk_timesheet.svg" alt="helpdesk_timesheet" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">helpdesk_timesheet</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/helpdesk.svg" alt="helpdesk" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">helpdesk</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_appraisal.svg" alt="hr_appraisal" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_appraisal</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_attendance.svg" alt="hr_attendance" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_attendance</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_contract.svg" alt="hr_contract" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_contract</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_expense_extract.svg" alt="hr_expense_extract" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_expense_extract</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_expense.svg" alt="hr_expense" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_expense</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_holidays.svg" alt="hr_holidays" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_holidays</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_payroll.svg" alt="hr_payroll" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_payroll</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_recruitment.svg" alt="hr_recruitment" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_recruitment</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_referral.svg" alt="hr_referral" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_referral</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_skills.svg" alt="hr_skills" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_skills</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_timesheet.svg" alt="hr_timesheet" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_timesheet</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr_work_entry_contract.svg" alt="hr_work_entry_contract" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr_work_entry_contract</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/hr.svg" alt="hr" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">hr</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/iap.svg" alt="iap" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">iap</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/im_livechat.svg" alt="im_livechat" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">im_livechat</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/industry_fsm_sale.svg" alt="industry_fsm_sale" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">industry_fsm_sale</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/industry_fsm_stock.svg" alt="industry_fsm_stock" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">industry_fsm_stock</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/industry_fsm.svg" alt="industry_fsm" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">industry_fsm</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/info.svg" alt="info" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">info</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/iot.svg" alt="iot" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">iot</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/knowledge.svg" alt="knowledge" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">knowledge</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/l10n.svg" alt="l10n" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">l10n</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/layout.svg" alt="layout" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">layout</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/lightbulb.svg" alt="lightbulb" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">lightbulb</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/lunch.svg" alt="lunch" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">lunch</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/mail_bot.svg" alt="mail_bot" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">mail_bot</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/mail.svg" alt="mail" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">mail</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/maintenance.svg" alt="maintenance" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">maintenance</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/marketing_automation.svg" alt="marketing_automation" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">marketing_automation</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/mass_mailing_sms.svg" alt="mass_mailing_sms" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">mass_mailing_sms</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/mass_mailing.svg" alt="mass_mailing" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">mass_mailing</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/membership.svg" alt="membership" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">membership</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/microsoft_calendar.svg" alt="microsoft_calendar" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">microsoft_calendar</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/microsoft_outlook.svg" alt="microsoft_outlook" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">microsoft_outlook</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/mrp_maintenance.svg" alt="mrp_maintenance" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">mrp_maintenance</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/mrp_plm.svg" alt="mrp_plm" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">mrp_plm</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/mrp_workorder.svg" alt="mrp_workorder" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">mrp_workorder</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/mrp.svg" alt="mrp" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">mrp</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/package.svg" alt="package" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">package</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/partner_autocomplete.svg" alt="partner_autocomplete" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">partner_autocomplete</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_adyen.svg" alt="payment_adyen" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_adyen</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_alipay.svg" alt="payment_alipay" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_alipay</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_aps.svg" alt="payment_aps" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_aps</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_asiapay.svg" alt="payment_asiapay" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_asiapay</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_authorize.svg" alt="payment_authorize" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_authorize</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_buckaroo.svg" alt="payment_buckaroo" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_buckaroo</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_custom.svg" alt="payment_custom" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_custom</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_demo.svg" alt="payment_demo" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_demo</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_flutterwave.svg" alt="payment_flutterwave" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_flutterwave</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_mercado_pago.svg" alt="payment_mercado_pago" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_mercado_pago</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_mollie.svg" alt="payment_mollie" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_mollie</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_ogone.svg" alt="payment_ogone" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_ogone</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_paypal.svg" alt="payment_paypal" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_paypal</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_payulatam.svg" alt="payment_payulatam" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_payulatam</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_payumoney.svg" alt="payment_payumoney" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_payumoney</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_razorpay.svg" alt="payment_razorpay" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_razorpay</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_sepa_direct_debit.svg" alt="payment_sepa_direct_debit" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_sepa_direct_debit</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_sips.svg" alt="payment_sips" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_sips</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment_stripe.svg" alt="payment_stripe" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment_stripe</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/payment.svg" alt="payment" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">payment</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/planning.svg" alt="planning" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">planning</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/point_of_sale.svg" alt="point_of_sale" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">point_of_sale</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/pos_preparation_display.svg" alt="pos_preparation_display" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">pos_preparation_display</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/product.svg" alt="product" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">product</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/project_forecast.svg" alt="project_forecast" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">project_forecast</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/project_todo.svg" alt="project_todo" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">project_todo</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/project.svg" alt="project" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">project</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/purchase.svg" alt="purchase" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">purchase</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/quality_control.svg" alt="quality_control" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">quality_control</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/repair.svg" alt="repair" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">repair</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/rocket.svg" alt="rocket" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">rocket</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/sale_amazon.svg" alt="sale_amazon" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">sale_amazon</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/sale_ebay.svg" alt="sale_ebay" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">sale_ebay</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/sale_management.svg" alt="sale_management" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">sale_management</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/sale_renting.svg" alt="sale_renting" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">sale_renting</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/sale_subscription.svg" alt="sale_subscription" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">sale_subscription</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/sale.svg" alt="sale" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">sale</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/settings.svg" alt="settings" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">settings</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/shield.svg" alt="shield" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">shield</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/sign.svg" alt="sign" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">sign</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/sms.svg" alt="sms" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">sms</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/snailmail.svg" alt="snailmail" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">snailmail</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/social_facebook.svg" alt="social_facebook" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">social_facebook</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/social_instagram.svg" alt="social_instagram" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">social_instagram</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/social_linkedin.svg" alt="social_linkedin" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">social_linkedin</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/social_twitter.svg" alt="social_twitter" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">social_twitter</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/social_youtube.svg" alt="social_youtube" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">social_youtube</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/social.svg" alt="social" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">social</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/spreadsheet_dashboard.svg" alt="spreadsheet_dashboard" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">spreadsheet_dashboard</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/stock_barcode.svg" alt="stock_barcode" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">stock_barcode</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/stock.svg" alt="stock" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">stock</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/survey.svg" alt="survey" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">survey</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/target.svg" alt="target" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">target</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/test_exceptions.svg" alt="test_exceptions" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">test_exceptions</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/timer.svg" alt="timer" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">timer</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/timesheet_grid.svg" alt="timesheet_grid" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">timesheet_grid</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/transifex.svg" alt="transifex" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">transifex</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/users.svg" alt="users" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">users</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/utm.svg" alt="utm" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">utm</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/voip_onsip.svg" alt="voip_onsip" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">voip_onsip</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/voip.svg" alt="voip" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">voip</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/web_mobile.svg" alt="web_mobile" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">web_mobile</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/web_studio.svg" alt="web_studio" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">web_studio</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/web_unsplash.svg" alt="web_unsplash" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">web_unsplash</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_blog.svg" alt="website_blog" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_blog</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_crm_partner_assign.svg" alt="website_crm_partner_assign" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_crm_partner_assign</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_crm.svg" alt="website_crm" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_crm</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_customer.svg" alt="website_customer" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_customer</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_enterprise.svg" alt="website_enterprise" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_enterprise</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_event_questions.svg" alt="website_event_questions" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_event_questions</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_event_sale.svg" alt="website_event_sale" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_event_sale</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_event_track.svg" alt="website_event_track" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_event_track</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_event.svg" alt="website_event" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_event</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_form_project.svg" alt="website_form_project" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_form_project</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_forum.svg" alt="website_forum" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_forum</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_google_map.svg" alt="website_google_map" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_google_map</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_helpdesk_forum.svg" alt="website_helpdesk_forum" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_helpdesk_forum</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_helpdesk_livechat.svg" alt="website_helpdesk_livechat" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_helpdesk_livechat</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_helpdesk_slides.svg" alt="website_helpdesk_slides" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_helpdesk_slides</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_hr_recruitment.svg" alt="website_hr_recruitment" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_hr_recruitment</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_links.svg" alt="website_links" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_links</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_livechat.svg" alt="website_livechat" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_livechat</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_mass_mailing.svg" alt="website_mass_mailing" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_mass_mailing</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_membership.svg" alt="website_membership" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_membership</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_partner.svg" alt="website_partner" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_partner</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_payment.svg" alt="website_payment" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_payment</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_sale_comparison.svg" alt="website_sale_comparison" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_sale_comparison</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_sale_delivery.svg" alt="website_sale_delivery" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_sale_delivery</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_sale_digital.svg" alt="website_sale_digital" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_sale_digital</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_sale_loyalty.svg" alt="website_sale_loyalty" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_sale_loyalty</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_sale_stock.svg" alt="website_sale_stock" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_sale_stock</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_sale_wishlist.svg" alt="website_sale_wishlist" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_sale_wishlist</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_sale.svg" alt="website_sale" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_sale</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_slides.svg" alt="website_slides" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_slides</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_twitter_wall.svg" alt="website_twitter_wall" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_twitter_wall</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website_twitter.svg" alt="website_twitter" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website_twitter</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/website.svg" alt="website" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">website</div>
+  </div>
+
+  <div style="text-align: center; padding: 0.5rem; background: #f8f9fa; border-radius: 4px;">
+    <img src="/assets/images/icons/zap.svg" alt="zap" style="height: 40px; width: 40px; margin-bottom: 0.25rem;" />
+    <div style="font-size: 0.65rem; color: #666; word-break: break-word; line-height: 1.2;">zap</div>
+  </div>
+
+</div>
+
+<h3 id="usage-in-components">Usage in Components</h3>
+
+<p><strong>Feature Grid:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include feature_grid.html features="/assets/images/icons/sale.svg:Sales:CRM and Sales Management|/assets/images/icons/account.svg:Accounting:Financial Management|/assets/images/icons/stock.svg:Inventory:Warehouse Management" %}
+</code></pre></div></div>
+
+<p><strong>Info Box:</strong></p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{% include info_box.html type="info" icon="/assets/images/icons/info.svg" title="Information" content="Your content here" %}
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="usage-guidelines">Usage Guidelines</h2>
+
+<h3 id="when-to-use-each-component"><strong>When to Use Each Component:</strong></h3>
+
+<ul>
+  <li><strong>Concept Grid</strong>: Key concepts, feature overviews</li>
+  <li><strong>Info Box</strong>: Tips, warnings, important notes</li>
+  <li><strong>Code Example</strong>: Code snippets with explanation</li>
+  <li><strong>Feature Grid</strong>: Product features, capabilities</li>
+  <li><strong>Lesson Table</strong>: Course content overview</li>
+  <li><strong>Progress Tracker</strong>: Module completion tracking</li>
+  <li><strong>Quiz</strong>: Knowledge checks, assessments</li>
+  <li><strong>Step by Step</strong>: Tutorials, procedures</li>
+  <li><strong>Comparison Table</strong>: Feature comparisons, options</li>
+</ul>
+
+<h3 id="best-practices"><strong>Best Practices:</strong></h3>
+<ul>
+  <li>Keep content concise and scannable</li>
+  <li>Use consistent terminology</li>
+  <li>Use professional icons from <code class="language-plaintext highlighter-rouge">/assets/images/icons/</code></li>
+  <li>Test on mobile devices</li>
+  <li>Maintain visual hierarchy</li>
+</ul>
+
+<hr />
+
+<p><em>This design system ensures consistent, professional, and engaging content throughout the Odoo Development Course.</em></p>
+
+
+<script src="/assets/js/scripts.js"></script>
+
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="/assets/js/scripts.js"></script>
+</body>
+</html>

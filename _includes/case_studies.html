@@ -1,0 +1,29 @@
+<div class="case-studies">
+  {% assign cases = include.cases | split: '|' %}
+  {% for case in cases %}
+    {% assign parts = case | split: ':' %}
+    {% assign icon = parts[0] %}
+    {% assign title = parts[1] %}
+    {% assign description = parts[2] %}
+    {% assign items = parts[3] | split: ',' %}
+    
+    <div class="case-study">
+      <div class="case-icon">
+        {% if icon contains '/' %}
+          <img src="{{ icon | relative_url }}" alt="{{ title }}" style="height: 64px; width: auto;">
+        {% else %}
+          {{ icon }}
+        {% endif %}
+      </div>
+      <div class="case-content">
+        <h3>{{ title }}</h3>
+        <p class="case-description">{{ description }}</p>
+        <ul class="case-list">
+          {% for item in items %}
+            <li>{{ item | strip }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,53 @@
+<div class="simple-nav">
+  {% if include.prev_url and include.prev_title %}
+    <a href="{% link {{ include.prev_url }} %}">← {{ include.prev_title }}</a>
+  {% else %}
+    <span></span>
+  {% endif %}
+
+  {% if include.up_url and include.up_title %}
+    <a href="{% link {{ include.up_url }} %}">{{ include.up_title }}</a>
+  {% endif %}
+
+  {% if include.next_url and include.next_title %}
+    <a href="{% link {{ include.next_url }} %}">{{ include.next_title }} →</a>
+  {% else %}
+    <span></span>
+  {% endif %}
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>

@@ -1,0 +1,22 @@
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  // Convert pre/code blocks to mermaid divs
+  document.querySelectorAll('pre code.language-mermaid').forEach(function(codeBlock) {
+    // Decode HTML entities
+    var tempDiv = document.createElement('div');
+    tempDiv.innerHTML = codeBlock.innerHTML;
+    var decodedCode = tempDiv.textContent || tempDiv.innerText;
+    
+    // Create mermaid div
+    var mermaidDiv = document.createElement('div');
+    mermaidDiv.className = 'mermaid';
+    mermaidDiv.textContent = decodedCode;
+    
+    // Replace the pre element
+    var preElement = codeBlock.parentElement;
+    preElement.parentElement.replaceChild(mermaidDiv, preElement);
+  });
+  
+  // Initialize mermaid
+  mermaid.initialize({startOnLoad: true});
+</script>

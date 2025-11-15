@@ -1,0 +1,17 @@
+<div class="concept-grid">
+  {% assign concepts = include.concepts | split: '|' %}
+  {% for concept in concepts %}
+    {% assign parts = concept | split: ':' %}
+    {% assign title = parts[0] %}
+    {% assign items = parts[1] | split: ',' %}
+    
+    <div class="concept-card">
+      <h3>{{ title }}</h3>
+      <ul>
+        {% for item in items %}
+          <li>{{ item | strip }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</div>

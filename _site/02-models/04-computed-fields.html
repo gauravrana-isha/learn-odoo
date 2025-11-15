@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Computed Fields | Odoo Development Course</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Computed Fields" />
+<meta name="author" content="Gaurav Rana" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Create computed fields with @api.depends decorator" />
+<meta property="og:description" content="Create computed fields with @api.depends decorator" />
+<link rel="canonical" href="http://0.0.0.0:4000/02-models/04-computed-fields.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/02-models/04-computed-fields.html" />
+<meta property="og:site_name" content="Odoo Development Course" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Computed Fields" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Gaurav Rana"},"description":"Create computed fields with @api.depends decorator","headline":"Computed Fields","url":"http://0.0.0.0:4000/02-models/04-computed-fields.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="/" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="/assets/images/odoo_logo.svg" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="/01-fundamentals/main.html">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="/01-fundamentals/01-what-is-odoo.html">What is Odoo?</a>
+                      <a href="/01-fundamentals/02-architecture.html">Architecture</a>
+                      <a href="/01-fundamentals/03-module-structure.html">Module Structure</a>
+                      <a href="/01-fundamentals/04-development-environment.html">Dev Environment</a>
+                      <a href="/01-fundamentals/project.html">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/02-models/main.html">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="/02-models/01-basic-models.html">Basic Models</a>
+                      <a href="/02-models/02-field-types.html">Field Types</a>
+                      <a href="/02-models/03-relationships.html">Relationships</a>
+                      <a href="/02-models/04-computed-fields.html">Computed Fields</a>
+                      <a href="/02-models/05-constraints.html">Constraints</a>
+                      <a href="/02-models/06-orm-methods.html">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/03-views/main.html">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="/03-views/01-form-views.html">Form Views</a>
+                      <a href="/03-views/02-tree-views.html">Tree Views</a>
+                      <a href="/03-views/03-kanban-views.html">Kanban Views</a>
+                      <a href="/03-views/04-search-views.html">Search Views</a>
+                      <a href="/03-views/05-other-views.html">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/04-business-logic/main.html">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="/04-business-logic/01-decorators.html">Decorators</a>
+                      <a href="/04-business-logic/02-onchange-methods.html">Onchange Methods</a>
+                      <a href="/04-business-logic/03-crud-operations.html">CRUD Operations</a>
+                      <a href="/04-business-logic/04-recordsets.html">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/05-security/main.html">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="/05-security/01-access-rights.html">Access Rights</a>
+                      <a href="/05-security/02-record-rules.html">Record Rules</a>
+                      <a href="/05-security/03-groups.html">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/06-advanced/main.html">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="/06-advanced/01-workflows.html">Workflows</a>
+                      <a href="/06-advanced/02-automated-actions.html">Automated Actions</a>
+                      <a href="/06-advanced/03-scheduled-actions.html">Scheduled Actions</a>
+                      <a href="/06-advanced/04-wizards.html">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="/07-frontend/main.html">Frontend</a>
+                  <a href="/08-practical-projects/main.html">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="/resources/cheatsheet.md">Cheatsheet</a>
+                  <a href="/resources/best-practices.md">Best Practices</a>
+                  <a href="/resources/common-patterns.md">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="/guide.html">Development Guide</a>
+                  <a href="/docker.html">Docker Guide</a>
+                  <a href="/jekyll.html">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="/design.html">Design</a>
+              <a href="/about.html">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="search-container">
+  <input type="text" id="search-input" placeholder="Search course content..." />
+  <div id="search-results" class="search-results"></div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    <nav class="breadcrumb">
+  <a href="/">Home</a>
+  
+    <span class="separator">›</span>
+    
+      <a href="/02-models/main.html">Models</a>
+    
+  
+  
+    <span class="separator">›</span>
+    <span class="current">Computed Fields</span>
+  
+</nav>
+
+    <div class="lesson-container">
+  <header class="lesson-header">
+    <h1>Computed Fields</h1>
+    
+      <p class="lesson-description">Create computed fields with @api.depends decorator</p>
+    
+  </header>
+
+  
+    <div class="toc-container">
+  <h3 onclick="toggleTOC()" class="toc-toggle">
+    Table of Contents 
+    <span class="toc-arrow">▼</span>
+  </h3>
+  <div id="toc" class="toc"></div>
+</div>
+
+  
+
+  <main class="lesson-content">
+    <h2 id="learning-objectives">Learning Objectives</h2>
+
+<ul>
+  <li>Create computed fields</li>
+  <li>Understand @api.depends decorator</li>
+  <li>Implement inverse and search methods</li>
+  <li>Work with related fields</li>
+</ul>
+
+<hr />
+
+<h2 id="what-are-computed-fields">What are Computed Fields?</h2>
+
+<p>Fields whose values are calculated automatically based on other fields.</p>
+
+<pre><code class="language-mermaid">graph LR
+    A[Field A] --&gt; C[Compute Method]
+    B[Field B] --&gt; C
+    C --&gt; D[Computed Field]
+</code></pre>
+
+<hr />
+
+<h2 id="basic-computed-field">Basic Computed Field</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">odoo</span> <span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">api</span>
+
+<span class="k">class</span> <span class="nc">SaleOrder</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">sale.order</span><span class="sh">'</span>
+    
+    <span class="n">line_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">One2many</span><span class="p">(</span><span class="sh">'</span><span class="s">sale.order.line</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">order_id</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="n">total</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span>
+        <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Total</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_total</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="bp">True</span>  <span class="c1"># Store in database
+</span>    <span class="p">)</span>
+    
+    <span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">line_ids.subtotal</span><span class="sh">'</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_compute_total</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="n">order</span><span class="p">.</span><span class="n">total</span> <span class="o">=</span> <span class="nf">sum</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">line_ids</span><span class="p">.</span><span class="nf">mapped</span><span class="p">(</span><span class="sh">'</span><span class="s">subtotal</span><span class="sh">'</span><span class="p">))</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="apidepends-decorator">@api.depends Decorator</h2>
+
+<p>Specifies which fields trigger recomputation:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Single field
+</span><span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">_compute_total</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+    <span class="bp">...</span>
+
+<span class="c1"># Multiple fields
+</span><span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">quantity</span><span class="sh">'</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">_compute_total</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+    <span class="bp">...</span>
+
+<span class="c1"># Related field
+</span><span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">line_ids.price</span><span class="sh">'</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">_compute_total</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+    <span class="bp">...</span>
+
+<span class="c1"># Nested related
+</span><span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">partner_id.country_id.code</span><span class="sh">'</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">_compute_tax</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+    <span class="bp">...</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="store-vs-non-store">Store vs Non-Store</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Stored (in database)
+</span><span class="n">total</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_total</span><span class="sh">'</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+<span class="c1"># Pros: Faster access, can search/group
+# Cons: Takes database space, needs updates
+</span>
+<span class="c1"># Non-stored (computed on-the-fly)
+</span><span class="n">total</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_total</span><span class="sh">'</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span>
+<span class="c1"># Pros: Always current, no storage
+# Cons: Slower, cannot search/group
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="complete-example">Complete Example</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">SaleOrder</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">sale.order</span><span class="sh">'</span>
+    
+    <span class="n">line_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">One2many</span><span class="p">(</span><span class="sh">'</span><span class="s">sale.order.line</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">order_id</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">Lines</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="c1"># Computed fields
+</span>    <span class="n">amount_untaxed</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span>
+        <span class="sh">'</span><span class="s">Untaxed Amount</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_amounts</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="bp">True</span>
+    <span class="p">)</span>
+    
+    <span class="n">amount_tax</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span>
+        <span class="sh">'</span><span class="s">Tax</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_amounts</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="bp">True</span>
+    <span class="p">)</span>
+    
+    <span class="n">amount_total</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span>
+        <span class="sh">'</span><span class="s">Total</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_amounts</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="bp">True</span>
+    <span class="p">)</span>
+    
+    <span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">line_ids.price_subtotal</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">line_ids.price_tax</span><span class="sh">'</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_compute_amounts</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">order</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="n">order</span><span class="p">.</span><span class="n">amount_untaxed</span> <span class="o">=</span> <span class="nf">sum</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">line_ids</span><span class="p">.</span><span class="nf">mapped</span><span class="p">(</span><span class="sh">'</span><span class="s">price_subtotal</span><span class="sh">'</span><span class="p">))</span>
+            <span class="n">order</span><span class="p">.</span><span class="n">amount_tax</span> <span class="o">=</span> <span class="nf">sum</span><span class="p">(</span><span class="n">order</span><span class="p">.</span><span class="n">line_ids</span><span class="p">.</span><span class="nf">mapped</span><span class="p">(</span><span class="sh">'</span><span class="s">price_tax</span><span class="sh">'</span><span class="p">))</span>
+            <span class="n">order</span><span class="p">.</span><span class="n">amount_total</span> <span class="o">=</span> <span class="n">order</span><span class="p">.</span><span class="n">amount_untaxed</span> <span class="o">+</span> <span class="n">order</span><span class="p">.</span><span class="n">amount_tax</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="inverse-methods">Inverse Methods</h2>
+
+<p>Make computed fields writable:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Product</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">product.product</span><span class="sh">'</span>
+    
+    <span class="n">price</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span><span class="sh">'</span><span class="s">Price</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">tax_rate</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span><span class="sh">'</span><span class="s">Tax Rate %</span><span class="sh">'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+    
+    <span class="n">price_with_tax</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span>
+        <span class="sh">'</span><span class="s">Price with Tax</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_price_with_tax</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">inverse</span><span class="o">=</span><span class="sh">'</span><span class="s">_inverse_price_with_tax</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="bp">True</span>
+    <span class="p">)</span>
+    
+    <span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">tax_rate</span><span class="sh">'</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_compute_price_with_tax</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="n">product</span><span class="p">.</span><span class="n">price_with_tax</span> <span class="o">=</span> <span class="n">product</span><span class="p">.</span><span class="n">price</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">product</span><span class="p">.</span><span class="n">tax_rate</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">_inverse_price_with_tax</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="n">product</span><span class="p">.</span><span class="n">price</span> <span class="o">=</span> <span class="n">product</span><span class="p">.</span><span class="n">price_with_tax</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">product</span><span class="p">.</span><span class="n">tax_rate</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="search-methods">Search Methods</h2>
+
+<p>Enable searching on computed fields:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">Partner</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">res.partner</span><span class="sh">'</span>
+    
+    <span class="n">invoice_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">One2many</span><span class="p">(</span><span class="sh">'</span><span class="s">account.invoice</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">partner_id</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="n">total_invoiced</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Float</span><span class="p">(</span>
+        <span class="sh">'</span><span class="s">Total Invoiced</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_total_invoiced</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">search</span><span class="o">=</span><span class="sh">'</span><span class="s">_search_total_invoiced</span><span class="sh">'</span>
+    <span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">_compute_total_invoiced</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">partner</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="n">partner</span><span class="p">.</span><span class="n">total_invoiced</span> <span class="o">=</span> <span class="nf">sum</span><span class="p">(</span><span class="n">partner</span><span class="p">.</span><span class="n">invoice_ids</span><span class="p">.</span><span class="nf">mapped</span><span class="p">(</span><span class="sh">'</span><span class="s">amount_total</span><span class="sh">'</span><span class="p">))</span>
+    
+    <span class="k">def</span> <span class="nf">_search_total_invoiced</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">operator</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="c1"># Return domain
+</span>        <span class="n">partners</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">search</span><span class="p">([])</span>
+        <span class="n">partners</span> <span class="o">=</span> <span class="n">partners</span><span class="p">.</span><span class="nf">filtered</span><span class="p">(</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">.</span><span class="n">total_invoiced</span> <span class="o">&gt;</span> <span class="n">value</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">in</span><span class="sh">'</span><span class="p">,</span> <span class="n">partners</span><span class="p">.</span><span class="n">ids</span><span class="p">)]</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="related-fields">Related Fields</h2>
+
+<p>Shortcut for accessing related record fields:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">SaleOrderLine</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">sale.order.line</span><span class="sh">'</span>
+    
+    <span class="n">order_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">sale.order</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">Order</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="c1"># Instead of compute method
+</span>    <span class="n">partner_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span>
+        <span class="sh">'</span><span class="s">res.partner</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">related</span><span class="o">=</span><span class="sh">'</span><span class="s">order_id.partner_id</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Customer</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">store</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span>  <span class="c1"># Optional
+</span>        <span class="n">readonly</span><span class="o">=</span><span class="bp">False</span>  <span class="c1"># Make writable
+</span>    <span class="p">)</span>
+    
+    <span class="c1"># Equivalent to:
+</span>    <span class="c1"># @api.depends('order_id.partner_id')
+</span>    <span class="c1"># def _compute_partner_id(self):
+</span>    <span class="c1">#     for line in self:
+</span>    <span class="c1">#         line.partner_id = line.order_id.partner_id
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="common-patterns">Common Patterns</h2>
+
+<h3 id="count-related-records">Count Related Records</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">book_count</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Integer</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">Number of Books</span><span class="sh">'</span><span class="p">,</span>
+    <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_book_count</span><span class="sh">'</span>
+<span class="p">)</span>
+
+<span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">book_ids</span><span class="sh">'</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">_compute_book_count</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">author</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+        <span class="n">author</span><span class="p">.</span><span class="n">book_count</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">author</span><span class="p">.</span><span class="n">book_ids</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="concatenate-fields">Concatenate Fields</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">full_name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">Full Name</span><span class="sh">'</span><span class="p">,</span>
+    <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_full_name</span><span class="sh">'</span><span class="p">,</span>
+    <span class="n">store</span><span class="o">=</span><span class="bp">True</span>
+<span class="p">)</span>
+
+<span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">first_name</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">last_name</span><span class="sh">'</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">_compute_full_name</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+        <span class="n">record</span><span class="p">.</span><span class="n">full_name</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">record</span><span class="p">.</span><span class="n">first_name</span><span class="si">}</span><span class="s"> </span><span class="si">{</span><span class="n">record</span><span class="p">.</span><span class="n">last_name</span><span class="si">}</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h3 id="calculate-age">Calculate Age</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">age</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Integer</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">Age</span><span class="sh">'</span><span class="p">,</span>
+    <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_age</span><span class="sh">'</span>
+<span class="p">)</span>
+
+<span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">birth_date</span><span class="sh">'</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">_compute_age</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+    <span class="n">today</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="n">Date</span><span class="p">.</span><span class="nf">today</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">record</span><span class="p">.</span><span class="n">birth_date</span><span class="p">:</span>
+            <span class="n">record</span><span class="p">.</span><span class="n">age</span> <span class="o">=</span> <span class="p">(</span><span class="n">today</span> <span class="o">-</span> <span class="n">record</span><span class="p">.</span><span class="n">birth_date</span><span class="p">).</span><span class="n">days</span> <span class="o">//</span> <span class="mi">365</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">record</span><span class="p">.</span><span class="n">age</span> <span class="o">=</span> <span class="mi">0</span>
+</code></pre></div></div>
+
+<hr />
+
+<div class="quiz-container">
+  <h3>Computed Fields Quiz</h3>
+  <div class="quiz-questions">
+    
+    
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(1)">Show Answer</button>
+          <span class="question-number">1.</span>
+          <span class="question-text">What decorator is used to define dependencies for computed fields?</span>
+        </div>
+        <div class="quiz-answer" id="answer-1">
+          @api.depends decorator - it specifies which fields trigger the computation when they change
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(2)">Show Answer</button>
+          <span class="question-number">2.</span>
+          <span class="question-text">What parameter makes a computed field searchable in the database?</span>
+        </div>
+        <div class="quiz-answer" id="answer-2">
+          store=True parameter stores the computed value in database making it searchable and groupable
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(3)">Show Answer</button>
+          <span class="question-number">3.</span>
+          <span class="question-text">What method allows users to write to a computed field?</span>
+        </div>
+        <div class="quiz-answer" id="answer-3">
+          inverse method - it defines how to reverse the computation when users modify the computed field
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(4)">Show Answer</button>
+          <span class="question-number">4.</span>
+          <span class="question-text">What's the difference between computed and related fields?</span>
+        </div>
+        <div class="quiz-answer" id="answer-4">
+          Computed fields use custom logic with @api.depends, related fields are shortcuts to access fields from related records
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+<hr />
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<p>Create an Order model with computed fields:</p>
+
+<div class="step-by-step">
+  <h3>Create Order with Computed Fields</h3>
+  
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>Create Order model</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>Add order lines</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>Add computed total</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>Add stored computed field</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>Add related field</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <h4>Test computations</h4>
+        <p></p>
+      </div>
+    </div>
+  
+</div>
+
+<details>
+<summary>Click to see solution</summary>
+
+<pre>
+from odoo import models, fields, api
+
+class Order(models.Model):
+    _name = 'sale.order'
+    _description = 'Sales Order'
+    
+    name = fields.Char('Order Number', required=True)
+    customer_id = fields.Many2one('res.partner', 'Customer')
+    order_line_ids = fields.One2many('sale.order.line', 'order_id', 'Lines')
+    
+    # Computed field (not stored)
+    total_amount = fields.Float('Total', compute='_compute_total')
+    
+    # Stored computed field
+    line_count = fields.Integer('Line Count', compute='_compute_line_count', store=True)
+    
+    # Related field
+    customer_email = fields.Char('Customer Email', related='customer_id.email')
+    
+    @api.depends('order_line_ids.subtotal')
+    def _compute_total(self):
+        for order in self:
+            order.total_amount = sum(line.subtotal for line in order.order_line_ids)
+    
+    @api.depends('order_line_ids')
+    def _compute_line_count(self):
+        for order in self:
+            order.line_count = len(order.order_line_ids)
+
+class OrderLine(models.Model):
+    _name = 'sale.order.line'
+    _description = 'Sales Order Line'
+    
+    order_id = fields.Many2one('sale.order', 'Order')
+    product_id = fields.Many2one('product.product', 'Product')
+    quantity = fields.Float('Quantity', default=1.0)
+    price = fields.Float('Price')
+    subtotal = fields.Float('Subtotal', compute='_compute_subtotal', store=True)
+    
+    @api.depends('quantity', 'price')
+    def _compute_subtotal(self):
+        for line in self:
+            line.subtotal = line.quantity * line.price
+</pre>
+
+</details>
+
+<hr />
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ul>
+  <li>Use @api.depends to specify trigger fields</li>
+  <li>store=True for searchable/groupable fields</li>
+  <li>Inverse methods make computed fields writable</li>
+  <li>Related fields are shortcuts for accessing related data</li>
+  <li>Always handle empty recordsets in compute methods</li>
+</ul>
+
+<hr />
+
+<div class="simple-nav">
+  
+    <a href="/02-models/03-relationships.html">← Relationships</a>
+  
+
+  
+    <a href="/02-models/main.html">Models Module</a>
+  
+
+  
+    <a href="/02-models/05-constraints.html">Constraints →</a>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+
+  </main>
+
+  
+    <div class="simple-nav">
+  
+    <span></span>
+  
+
+  
+
+  
+    <span></span>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+  
+
+  
+</div>
+
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="/assets/js/scripts.js"></script>
+</body>
+</html>

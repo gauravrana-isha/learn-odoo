@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/globals.css' | relative_url }}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  {% seo %}
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="{{ '/' | relative_url }}" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="{{ '/assets/images/odoo_logo.svg' | relative_url }}" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="{{ '/01-fundamentals/main.html' | relative_url }}">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="{{ '/01-fundamentals/01-what-is-odoo.html' | relative_url }}">What is Odoo?</a>
+                      <a href="{{ '/01-fundamentals/02-architecture.html' | relative_url }}">Architecture</a>
+                      <a href="{{ '/01-fundamentals/03-module-structure.html' | relative_url }}">Module Structure</a>
+                      <a href="{{ '/01-fundamentals/04-development-environment.html' | relative_url }}">Dev Environment</a>
+                      <a href="{{ '/01-fundamentals/project.html' | relative_url }}">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="{{ '/02-models/main.html' | relative_url }}">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="{{ '/02-models/01-basic-models.html' | relative_url }}">Basic Models</a>
+                      <a href="{{ '/02-models/02-field-types.html' | relative_url }}">Field Types</a>
+                      <a href="{{ '/02-models/03-relationships.html' | relative_url }}">Relationships</a>
+                      <a href="{{ '/02-models/04-computed-fields.html' | relative_url }}">Computed Fields</a>
+                      <a href="{{ '/02-models/05-constraints.html' | relative_url }}">Constraints</a>
+                      <a href="{{ '/02-models/06-orm-methods.html' | relative_url }}">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="{{ '/03-views/main.html' | relative_url }}">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="{{ '/03-views/01-form-views.html' | relative_url }}">Form Views</a>
+                      <a href="{{ '/03-views/02-tree-views.html' | relative_url }}">Tree Views</a>
+                      <a href="{{ '/03-views/03-kanban-views.html' | relative_url }}">Kanban Views</a>
+                      <a href="{{ '/03-views/04-search-views.html' | relative_url }}">Search Views</a>
+                      <a href="{{ '/03-views/05-other-views.html' | relative_url }}">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="{{ '/04-business-logic/main.html' | relative_url }}">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="{{ '/04-business-logic/01-decorators.html' | relative_url }}">Decorators</a>
+                      <a href="{{ '/04-business-logic/02-onchange-methods.html' | relative_url }}">Onchange Methods</a>
+                      <a href="{{ '/04-business-logic/03-crud-operations.html' | relative_url }}">CRUD Operations</a>
+                      <a href="{{ '/04-business-logic/04-recordsets.html' | relative_url }}">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="{{ '/05-security/main.html' | relative_url }}">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="{{ '/05-security/01-access-rights.html' | relative_url }}">Access Rights</a>
+                      <a href="{{ '/05-security/02-record-rules.html' | relative_url }}">Record Rules</a>
+                      <a href="{{ '/05-security/03-groups.html' | relative_url }}">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="{{ '/06-advanced/main.html' | relative_url }}">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="{{ '/06-advanced/01-workflows.html' | relative_url }}">Workflows</a>
+                      <a href="{{ '/06-advanced/02-automated-actions.html' | relative_url }}">Automated Actions</a>
+                      <a href="{{ '/06-advanced/03-scheduled-actions.html' | relative_url }}">Scheduled Actions</a>
+                      <a href="{{ '/06-advanced/04-wizards.html' | relative_url }}">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="{{ '/07-frontend/main.html' | relative_url }}">Frontend</a>
+                  <a href="{{ '/08-practical-projects/main.html' | relative_url }}">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="{{ '/resources/cheatsheet.md' | relative_url }}">Cheatsheet</a>
+                  <a href="{{ '/resources/best-practices.md' | relative_url }}">Best Practices</a>
+                  <a href="{{ '/resources/common-patterns.md' | relative_url }}">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="{{ '/guide.html' | relative_url }}">Development Guide</a>
+                  <a href="{{ '/docker.html' | relative_url }}">Docker Guide</a>
+                  <a href="{{ '/jekyll.html' | relative_url }}">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="{{ '/design.html' | relative_url }}">Design</a>
+              <a href="{{ '/about.html' | relative_url }}">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            {% include search.html %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    {% include breadcrumb.html %}
+    {{ content }}
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="{{ '/assets/js/scripts.js' | relative_url }}"></script>
+</body>
+</html>

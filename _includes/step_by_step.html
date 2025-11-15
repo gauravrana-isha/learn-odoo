@@ -1,0 +1,17 @@
+<div class="step-by-step">
+  <h3>{{ include.title | default: "Step by Step" }}</h3>
+  {% assign steps = include.steps | split: '|' %}
+  {% for step in steps %}
+    {% assign parts = step | split: ':' %}
+    {% assign title = parts[0] %}
+    {% assign description = parts[1] %}
+    
+    <div class="step-item">
+      <div class="step-number">{{ forloop.index }}</div>
+      <div class="step-content">
+        <h4>{{ title }}</h4>
+        <p>{{ description }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>

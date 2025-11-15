@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Form Views | Odoo Development Course</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Form Views" />
+<meta name="author" content="Gaurav Rana" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Create detailed record forms with proper layouts" />
+<meta property="og:description" content="Create detailed record forms with proper layouts" />
+<link rel="canonical" href="http://0.0.0.0:4000/03-views/01-form-views.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/03-views/01-form-views.html" />
+<meta property="og:site_name" content="Odoo Development Course" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Form Views" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Gaurav Rana"},"description":"Create detailed record forms with proper layouts","headline":"Form Views","url":"http://0.0.0.0:4000/03-views/01-form-views.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="/" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="/assets/images/odoo_logo.svg" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="/01-fundamentals/main.html">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="/01-fundamentals/01-what-is-odoo.html">What is Odoo?</a>
+                      <a href="/01-fundamentals/02-architecture.html">Architecture</a>
+                      <a href="/01-fundamentals/03-module-structure.html">Module Structure</a>
+                      <a href="/01-fundamentals/04-development-environment.html">Dev Environment</a>
+                      <a href="/01-fundamentals/project.html">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/02-models/main.html">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="/02-models/01-basic-models.html">Basic Models</a>
+                      <a href="/02-models/02-field-types.html">Field Types</a>
+                      <a href="/02-models/03-relationships.html">Relationships</a>
+                      <a href="/02-models/04-computed-fields.html">Computed Fields</a>
+                      <a href="/02-models/05-constraints.html">Constraints</a>
+                      <a href="/02-models/06-orm-methods.html">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/03-views/main.html">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="/03-views/01-form-views.html">Form Views</a>
+                      <a href="/03-views/02-tree-views.html">Tree Views</a>
+                      <a href="/03-views/03-kanban-views.html">Kanban Views</a>
+                      <a href="/03-views/04-search-views.html">Search Views</a>
+                      <a href="/03-views/05-other-views.html">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/04-business-logic/main.html">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="/04-business-logic/01-decorators.html">Decorators</a>
+                      <a href="/04-business-logic/02-onchange-methods.html">Onchange Methods</a>
+                      <a href="/04-business-logic/03-crud-operations.html">CRUD Operations</a>
+                      <a href="/04-business-logic/04-recordsets.html">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/05-security/main.html">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="/05-security/01-access-rights.html">Access Rights</a>
+                      <a href="/05-security/02-record-rules.html">Record Rules</a>
+                      <a href="/05-security/03-groups.html">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/06-advanced/main.html">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="/06-advanced/01-workflows.html">Workflows</a>
+                      <a href="/06-advanced/02-automated-actions.html">Automated Actions</a>
+                      <a href="/06-advanced/03-scheduled-actions.html">Scheduled Actions</a>
+                      <a href="/06-advanced/04-wizards.html">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="/07-frontend/main.html">Frontend</a>
+                  <a href="/08-practical-projects/main.html">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="/resources/cheatsheet.md">Cheatsheet</a>
+                  <a href="/resources/best-practices.md">Best Practices</a>
+                  <a href="/resources/common-patterns.md">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="/guide.html">Development Guide</a>
+                  <a href="/docker.html">Docker Guide</a>
+                  <a href="/jekyll.html">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="/design.html">Design</a>
+              <a href="/about.html">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="search-container">
+  <input type="text" id="search-input" placeholder="Search course content..." />
+  <div id="search-results" class="search-results"></div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    <nav class="breadcrumb">
+  <a href="/">Home</a>
+  
+    <span class="separator">›</span>
+    
+      <a href="/03-views/main.html">Views</a>
+    
+  
+  
+    <span class="separator">›</span>
+    <span class="current">Form Views</span>
+  
+</nav>
+
+    <div class="lesson-container">
+  <header class="lesson-header">
+    <h1>Form Views</h1>
+    
+      <p class="lesson-description">Create detailed record forms with proper layouts</p>
+    
+  </header>
+
+  
+    <div class="toc-container">
+  <h3 onclick="toggleTOC()" class="toc-toggle">
+    Table of Contents 
+    <span class="toc-arrow">▼</span>
+  </h3>
+  <div id="toc" class="toc"></div>
+</div>
+
+  
+
+  <main class="lesson-content">
+    <h2 id="learning-objectives">Learning Objectives</h2>
+
+<ul>
+  <li>Create and structure form views</li>
+  <li>Use header, sheet, and notebook elements</li>
+  <li>Add buttons and actions</li>
+  <li>Implement statusbar and states</li>
+  <li>Apply widgets and attributes</li>
+</ul>
+
+<hr />
+
+<h2 id="form-view-structure">Form View Structure</h2>
+
+<pre><code class="language-mermaid">graph TD
+    A[Form View] --&gt; B[Header]
+    A --&gt; C[Sheet]
+    A --&gt; D[Chatter]
+    
+    B --&gt; B1[Buttons]
+    B --&gt; B2[Statusbar]
+    
+    C --&gt; C1[Groups]
+    C --&gt; C2[Notebook]
+    C --&gt; C3[Fields]
+</code></pre>
+
+<hr />
+
+<h2 id="basic-form-view">Basic Form View</h2>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_sale_order_form"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>sale.order.form<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>sale.order<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;form&gt;</span>
+            <span class="nt">&lt;sheet&gt;</span>
+                <span class="nt">&lt;group&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"partner_id"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"date_order"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;/group&gt;</span>
+            <span class="nt">&lt;/sheet&gt;</span>
+        <span class="nt">&lt;/form&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="complete-form-structure">Complete Form Structure</h2>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;form</span> <span class="na">string=</span><span class="s">"Sale Order"</span><span class="nt">&gt;</span>
+    <span class="c">&lt;!-- Header: Buttons and statusbar --&gt;</span>
+    <span class="nt">&lt;header&gt;</span>
+        <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_confirm"</span> <span class="na">string=</span><span class="s">"Confirm"</span> 
+                <span class="na">type=</span><span class="s">"object"</span> <span class="na">class=</span><span class="s">"btn-primary"</span>
+                <span class="na">states=</span><span class="s">"draft"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_cancel"</span> <span class="na">string=</span><span class="s">"Cancel"</span> 
+                <span class="na">type=</span><span class="s">"object"</span> <span class="na">states=</span><span class="s">"draft,sent"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span> <span class="na">widget=</span><span class="s">"statusbar"</span> 
+               <span class="na">statusbar_visible=</span><span class="s">"draft,sent,sale,done"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;/header&gt;</span>
+    
+    <span class="c">&lt;!-- Sheet: Main content --&gt;</span>
+    <span class="nt">&lt;sheet&gt;</span>
+        <span class="c">&lt;!-- Title area --&gt;</span>
+        <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"oe_title"</span><span class="nt">&gt;</span>
+            <span class="nt">&lt;h1&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span> <span class="na">readonly=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/h1&gt;</span>
+        <span class="nt">&lt;/div&gt;</span>
+        
+        <span class="c">&lt;!-- Fields in groups --&gt;</span>
+        <span class="nt">&lt;group&gt;</span>
+            <span class="nt">&lt;group&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"partner_id"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"date_order"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/group&gt;</span>
+            <span class="nt">&lt;group&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"user_id"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"company_id"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/group&gt;</span>
+        <span class="nt">&lt;/group&gt;</span>
+        
+        <span class="c">&lt;!-- Notebook with pages --&gt;</span>
+        <span class="nt">&lt;notebook&gt;</span>
+            <span class="nt">&lt;page</span> <span class="na">string=</span><span class="s">"Order Lines"</span><span class="nt">&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"line_ids"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/page&gt;</span>
+            <span class="nt">&lt;page</span> <span class="na">string=</span><span class="s">"Other Info"</span><span class="nt">&gt;</span>
+                <span class="nt">&lt;group&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"note"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;/group&gt;</span>
+            <span class="nt">&lt;/page&gt;</span>
+        <span class="nt">&lt;/notebook&gt;</span>
+    <span class="nt">&lt;/sheet&gt;</span>
+    
+    <span class="c">&lt;!-- Chatter: Messages and activities --&gt;</span>
+    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"oe_chatter"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"message_follower_ids"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"activity_ids"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"message_ids"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;/div&gt;</span>
+<span class="nt">&lt;/form&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="header-section">Header Section</h2>
+
+<h3 id="buttons">Buttons</h3>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;header&gt;</span>
+    <span class="c">&lt;!-- Object button (calls model method) --&gt;</span>
+    <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_confirm"</span> <span class="na">string=</span><span class="s">"Confirm"</span> 
+            <span class="na">type=</span><span class="s">"object"</span> <span class="na">class=</span><span class="s">"btn-primary"</span><span class="nt">/&gt;</span>
+    
+    <span class="c">&lt;!-- Action button (opens wizard/action) --&gt;</span>
+    <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"%(action_wizard)d"</span> <span class="na">string=</span><span class="s">"Wizard"</span> 
+            <span class="na">type=</span><span class="s">"action"</span><span class="nt">/&gt;</span>
+    
+    <span class="c">&lt;!-- Conditional button --&gt;</span>
+    <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_approve"</span> <span class="na">string=</span><span class="s">"Approve"</span> 
+            <span class="na">type=</span><span class="s">"object"</span> 
+            <span class="na">attrs=</span><span class="s">"{'invisible': [('state', '!=', 'draft')]}"</span><span class="nt">/&gt;</span>
+    
+    <span class="c">&lt;!-- Button with states --&gt;</span>
+    <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_send"</span> <span class="na">string=</span><span class="s">"Send"</span> 
+            <span class="na">type=</span><span class="s">"object"</span> <span class="na">states=</span><span class="s">"draft,sent"</span><span class="nt">/&gt;</span>
+    
+    <span class="c">&lt;!-- Button with confirmation --&gt;</span>
+    <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_delete"</span> <span class="na">string=</span><span class="s">"Delete"</span> 
+            <span class="na">type=</span><span class="s">"object"</span> 
+            <span class="na">confirm=</span><span class="s">"Are you sure you want to delete this?"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/header&gt;</span>
+</code></pre></div></div>
+
+<h3 id="statusbar">Statusbar</h3>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Basic statusbar --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span> <span class="na">widget=</span><span class="s">"statusbar"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- With visible states --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span> <span class="na">widget=</span><span class="s">"statusbar"</span> 
+       <span class="na">statusbar_visible=</span><span class="s">"draft,confirmed,done"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Clickable statusbar --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span> <span class="na">widget=</span><span class="s">"statusbar"</span> 
+       <span class="na">clickable=</span><span class="s">"True"</span><span class="nt">/&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="sheet-section">Sheet Section</h2>
+
+<h3 id="groups">Groups</h3>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Single group --&gt;</span>
+<span class="nt">&lt;group&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"email"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/group&gt;</span>
+
+<span class="c">&lt;!-- Two columns --&gt;</span>
+<span class="nt">&lt;group&gt;</span>
+    <span class="nt">&lt;group&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"email"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;/group&gt;</span>
+    <span class="nt">&lt;group&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"phone"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"mobile"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;/group&gt;</span>
+<span class="nt">&lt;/group&gt;</span>
+
+<span class="c">&lt;!-- Group with string --&gt;</span>
+<span class="nt">&lt;group</span> <span class="na">string=</span><span class="s">"Contact Information"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"email"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/group&gt;</span>
+
+<span class="c">&lt;!-- Colspan --&gt;</span>
+<span class="nt">&lt;group&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span> <span class="na">colspan=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"street"</span> <span class="na">colspan=</span><span class="s">"2"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"city"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"zip"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/group&gt;</span>
+</code></pre></div></div>
+
+<h3 id="notebook-and-pages">Notebook and Pages</h3>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;notebook&gt;</span>
+    <span class="nt">&lt;page</span> <span class="na">string=</span><span class="s">"General Information"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;group&gt;</span>
+            <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"description"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;/group&gt;</span>
+    <span class="nt">&lt;/page&gt;</span>
+    
+    <span class="nt">&lt;page</span> <span class="na">string=</span><span class="s">"Lines"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"line_ids"</span><span class="nt">&gt;</span>
+            <span class="nt">&lt;tree</span> <span class="na">editable=</span><span class="s">"bottom"</span><span class="nt">&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"product_id"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"quantity"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"price"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/tree&gt;</span>
+        <span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;/page&gt;</span>
+    
+    <span class="nt">&lt;page</span> <span class="na">string=</span><span class="s">"Notes"</span> <span class="na">attrs=</span><span class="s">"{'invisible': [('state', '=', 'draft')]}"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"notes"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;/page&gt;</span>
+<span class="nt">&lt;/notebook&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="field-widgets">Field Widgets</h2>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Text widgets --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span> <span class="na">widget=</span><span class="s">"char"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"description"</span> <span class="na">widget=</span><span class="s">"text"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"html_content"</span> <span class="na">widget=</span><span class="s">"html"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Numeric widgets --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"amount"</span> <span class="na">widget=</span><span class="s">"monetary"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"percentage"</span> <span class="na">widget=</span><span class="s">"percentage"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"progress"</span> <span class="na">widget=</span><span class="s">"progressbar"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Date widgets --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"date"</span> <span class="na">widget=</span><span class="s">"date"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"datetime"</span> <span class="na">widget=</span><span class="s">"datetime"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"date_range"</span> <span class="na">widget=</span><span class="s">"daterange"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Relational widgets --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"partner_id"</span> <span class="na">widget=</span><span class="s">"many2one"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"partner_id"</span> <span class="na">widget=</span><span class="s">"many2one_avatar"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"tag_ids"</span> <span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"tag_ids"</span> <span class="na">widget=</span><span class="s">"many2many_checkboxes"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Boolean widgets --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"active"</span> <span class="na">widget=</span><span class="s">"boolean"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"is_company"</span> <span class="na">widget=</span><span class="s">"boolean_toggle"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Selection widgets --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span> <span class="na">widget=</span><span class="s">"selection"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span> <span class="na">widget=</span><span class="s">"radio"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"priority"</span> <span class="na">widget=</span><span class="s">"priority"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Binary widgets --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"image"</span> <span class="na">widget=</span><span class="s">"image"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"file"</span> <span class="na">widget=</span><span class="s">"binary"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Special widgets --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"color"</span> <span class="na">widget=</span><span class="s">"color"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"email"</span> <span class="na">widget=</span><span class="s">"email"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"phone"</span> <span class="na">widget=</span><span class="s">"phone"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"url"</span> <span class="na">widget=</span><span class="s">"url"</span><span class="nt">/&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="field-attributes">Field Attributes</h2>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Visibility --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"field1"</span> <span class="na">invisible=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"field2"</span> <span class="na">attrs=</span><span class="s">"{'invisible': [('state', '=', 'done')]}"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Required --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"field3"</span> <span class="na">required=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"field4"</span> <span class="na">attrs=</span><span class="s">"{'required': [('type', '=', 'invoice')]}"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Readonly --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"field5"</span> <span class="na">readonly=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"field6"</span> <span class="na">attrs=</span><span class="s">"{'readonly': [('state', '!=', 'draft')]}"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Domain --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"product_id"</span> <span class="na">domain=</span><span class="s">"[('sale_ok', '=', True)]"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Context --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"partner_id"</span> <span class="na">context=</span><span class="s">"{'default_customer_rank': 1}"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Options --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"partner_id"</span> <span class="na">options=</span><span class="s">"{'no_create': True, 'no_open': True}"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Placeholder --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"email"</span> <span class="na">placeholder=</span><span class="s">"email@example.com"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Help --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span> <span class="na">help=</span><span class="s">"Enter the product name"</span><span class="nt">/&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="dynamic-attributes">Dynamic Attributes</h2>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Single condition --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"delivery_date"</span> 
+       <span class="na">attrs=</span><span class="s">"{'invisible': [('state', '=', 'draft')]}"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Multiple conditions (AND) --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"invoice_id"</span> 
+       <span class="na">attrs=</span><span class="s">"{'invisible': [('state', '=', 'draft'), ('type', '=', 'service')]}"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- OR condition --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"warning"</span> 
+       <span class="na">attrs=</span><span class="s">"{'invisible': ['|', ('state', '=', 'done'), ('state', '=', 'cancel')]}"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Multiple attributes --&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"amount"</span> 
+       <span class="na">attrs=</span><span class="s">"{
+           'invisible': [('state', '=', 'draft')],
+           'required': [('type', '=', 'invoice')],
+           'readonly': [('state', '=', 'done')]
+       }"</span><span class="nt">/&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="layout-elements">Layout Elements</h2>
+
+<h3 id="div-and-span">Div and Span</h3>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Title area --&gt;</span>
+<span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"oe_title"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;h1&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;/h1&gt;</span>
+<span class="nt">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- Inline fields --&gt;</span>
+<span class="nt">&lt;div&gt;</span>
+    <span class="nt">&lt;span&gt;</span>Total: <span class="nt">&lt;/span&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"amount_total"</span> <span class="na">class=</span><span class="s">"oe_inline"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/div&gt;</span>
+
+<span class="c">&lt;!-- Alert box --&gt;</span>
+<span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"alert alert-warning"</span> <span class="na">role=</span><span class="s">"alert"</span> 
+     <span class="na">attrs=</span><span class="s">"{'invisible': [('warning', '=', False)]}"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"warning"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/div&gt;</span>
+</code></pre></div></div>
+
+<h3 id="labels">Labels</h3>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Custom label --&gt;</span>
+<span class="nt">&lt;label</span> <span class="na">for=</span><span class="s">"name"</span> <span class="na">string=</span><span class="s">"Product Name"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- Label with class --&gt;</span>
+<span class="nt">&lt;label</span> <span class="na">for=</span><span class="s">"amount"</span> <span class="na">class=</span><span class="s">"font-weight-bold"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"amount"</span><span class="nt">/&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="complete-example">Complete Example</h2>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_library_book_form"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>library.book.form<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>library.book<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;form</span> <span class="na">string=</span><span class="s">"Book"</span><span class="nt">&gt;</span>
+            <span class="nt">&lt;header&gt;</span>
+                <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_available"</span> <span class="na">string=</span><span class="s">"Make Available"</span> 
+                        <span class="na">type=</span><span class="s">"object"</span> <span class="na">class=</span><span class="s">"btn-primary"</span>
+                        <span class="na">states=</span><span class="s">"draft"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_borrow"</span> <span class="na">string=</span><span class="s">"Borrow"</span> 
+                        <span class="na">type=</span><span class="s">"object"</span> <span class="na">states=</span><span class="s">"available"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_return"</span> <span class="na">string=</span><span class="s">"Return"</span> 
+                        <span class="na">type=</span><span class="s">"object"</span> <span class="na">states=</span><span class="s">"borrowed"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span> <span class="na">widget=</span><span class="s">"statusbar"</span> 
+                       <span class="na">statusbar_visible=</span><span class="s">"draft,available,borrowed"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/header&gt;</span>
+            
+            <span class="nt">&lt;sheet&gt;</span>
+                <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"oe_button_box"</span> <span class="na">name=</span><span class="s">"button_box"</span><span class="nt">&gt;</span>
+                    <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_view_borrowings"</span> 
+                            <span class="na">type=</span><span class="s">"object"</span> <span class="na">class=</span><span class="s">"oe_stat_button"</span> 
+                            <span class="na">icon=</span><span class="s">"fa-history"</span><span class="nt">&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"borrow_count"</span> <span class="na">widget=</span><span class="s">"statinfo"</span> 
+                               <span class="na">string=</span><span class="s">"Borrowings"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;/button&gt;</span>
+                <span class="nt">&lt;/div&gt;</span>
+                
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"image"</span> <span class="na">widget=</span><span class="s">"image"</span> <span class="na">class=</span><span class="s">"oe_avatar"</span><span class="nt">/&gt;</span>
+                
+                <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"oe_title"</span><span class="nt">&gt;</span>
+                    <span class="nt">&lt;h1&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span> <span class="na">placeholder=</span><span class="s">"Book Title"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;/h1&gt;</span>
+                <span class="nt">&lt;/div&gt;</span>
+                
+                <span class="nt">&lt;group&gt;</span>
+                    <span class="nt">&lt;group&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"isbn"</span><span class="nt">/&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"author_id"</span><span class="nt">/&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"publisher_id"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;/group&gt;</span>
+                    <span class="nt">&lt;group&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"publication_date"</span><span class="nt">/&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"pages"</span><span class="nt">/&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"price"</span> <span class="na">widget=</span><span class="s">"monetary"</span><span class="nt">/&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"currency_id"</span> <span class="na">invisible=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;/group&gt;</span>
+                <span class="nt">&lt;/group&gt;</span>
+                
+                <span class="nt">&lt;notebook&gt;</span>
+                    <span class="nt">&lt;page</span> <span class="na">string=</span><span class="s">"Description"</span><span class="nt">&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"description"</span> <span class="na">widget=</span><span class="s">"html"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;/page&gt;</span>
+                    
+                    <span class="nt">&lt;page</span> <span class="na">string=</span><span class="s">"Categories"</span><span class="nt">&gt;</span>
+                        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"category_ids"</span> <span class="na">widget=</span><span class="s">"many2many_tags"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;/page&gt;</span>
+                    
+                    <span class="nt">&lt;page</span> <span class="na">string=</span><span class="s">"Current Borrowing"</span> 
+                          <span class="na">attrs=</span><span class="s">"{'invisible': [('state', '!=', 'borrowed')]}"</span><span class="nt">&gt;</span>
+                        <span class="nt">&lt;group&gt;</span>
+                            <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"borrower_id"</span><span class="nt">/&gt;</span>
+                            <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"borrow_date"</span><span class="nt">/&gt;</span>
+                            <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"return_date"</span><span class="nt">/&gt;</span>
+                        <span class="nt">&lt;/group&gt;</span>
+                    <span class="nt">&lt;/page&gt;</span>
+                <span class="nt">&lt;/notebook&gt;</span>
+            <span class="nt">&lt;/sheet&gt;</span>
+            
+            <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"oe_chatter"</span><span class="nt">&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"message_follower_ids"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"activity_ids"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"message_ids"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/div&gt;</span>
+        <span class="nt">&lt;/form&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ul>
+  <li>Form views have header, sheet, and chatter sections</li>
+  <li>Use groups for layout organization</li>
+  <li>Notebooks organize content into tabs</li>
+  <li>Buttons trigger actions or methods</li>
+  <li>Statusbar shows workflow states</li>
+  <li>Widgets customize field display</li>
+  <li>Dynamic attrs control visibility/required/readonly</li>
+</ul>
+
+<hr />
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<p>Create a form view for a “Course” model with:</p>
+<ol>
+  <li>Header with Confirm/Cancel buttons and statusbar</li>
+  <li>Title area with course name</li>
+  <li>Two-column group with course details</li>
+  <li>Notebook with Description and Students pages</li>
+  <li>Chatter section</li>
+</ol>
+
+<details>
+<summary>Click to see solution</summary>
+
+```xml
+<record id="view_course_form" model="ir.ui.view">
+    <field name="name">school.course.form</field>
+    <field name="model">school.course</field>
+    <field name="arch" type="xml">
+        <form>
+            <header>
+                <button name="action_confirm" string="Confirm" type="object" class="btn-primary" states="draft" />
+                <button name="action_cancel" string="Cancel" type="object" states="draft,confirmed" />
+                <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done" />
+            </header>
+            
+            <sheet>
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" />
+                    </h1>
+                </div>
+                
+                <group>
+                    <group>
+                        <field name="code" />
+                        <field name="teacher_id" />
+                        <field name="start_date" />
+                    </group>
+                    <group>
+                        <field name="duration" />
+                        <field name="max_students" />
+                        <field name="price" widget="monetary" />
+                        <field name="currency_id" invisible="1" />
+                    </group>
+                </group>
+                
+                <notebook>
+                    <page string="Description">
+                        <field name="description" widget="html" />
+                    </page>
+                    <page string="Students">
+                        <field name="student_ids">
+                            <tree>
+                                <field name="name" />
+                                <field name="email" />
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+            
+            <div class="oe_chatter">
+                <field name="message_follower_ids" />
+                <field name="message_ids" />
+            </div>
+        </form>
+    </field>
+</record>
+```
+
+</details>
+
+<hr />
+
+<div class="quiz-container">
+  <h3>Form Views Quiz</h3>
+  <div class="quiz-questions">
+    
+    
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(1)">Show Answer</button>
+          <span class="question-number">1.</span>
+          <span class="question-text">What element wraps the main content of a form view?</span>
+        </div>
+        <div class="quiz-answer" id="answer-1">
+          &lt;sheet&gt; element wraps the main content and provides proper styling
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(2)">Show Answer</button>
+          <span class="question-number">2.</span>
+          <span class="question-text">Which element is used to create tabs in a form?</span>
+        </div>
+        <div class="quiz-answer" id="answer-2">
+          &lt;notebook&gt; element with &lt;page&gt; children creates tabs for organizing fields
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(3)">Show Answer</button>
+          <span class="question-number">3.</span>
+          <span class="question-text">What attribute makes a field readonly?</span>
+        </div>
+        <div class="quiz-answer" id="answer-3">
+          readonly='1' or readonly='True' attribute makes a field non-editable
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(4)">Show Answer</button>
+          <span class="question-number">4.</span>
+          <span class="question-text">How do you add a button to the header?</span>
+        </div>
+        <div class="quiz-answer" id="answer-4">
+          Add &lt;button&gt; elements inside the &lt;header&gt; section with name, type, and string attributes
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+<hr />
+
+<div class="simple-nav">
+  
+    <a href="/03-views/main.html">← Module Overview</a>
+  
+
+  
+    <a href="/03-views/main.html">Views Module</a>
+  
+
+  
+    <a href="/03-views/02-tree-views.html">Tree Views →</a>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+
+  </main>
+
+  
+    <div class="simple-nav">
+  
+    <span></span>
+  
+
+  
+
+  
+    <span></span>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+  
+
+  
+</div>
+
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="/assets/js/scripts.js"></script>
+</body>
+</html>

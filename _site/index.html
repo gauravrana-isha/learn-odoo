@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Odoo Course | Odoo Development Course</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Odoo Course" />
+<meta name="author" content="Gaurav Rana" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Learn Odoo development from basics to advanced" />
+<meta property="og:description" content="Learn Odoo development from basics to advanced" />
+<link rel="canonical" href="http://0.0.0.0:4000/" />
+<meta property="og:url" content="http://0.0.0.0:4000/" />
+<meta property="og:site_name" content="Odoo Development Course" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Odoo Course" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"Gaurav Rana"},"description":"Learn Odoo development from basics to advanced","headline":"Odoo Course","name":"Odoo Development Course","sameAs":["https://github.com/gauravrana/odoo"],"url":"http://0.0.0.0:4000/"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="/" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="/assets/images/odoo_logo.svg" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="/01-fundamentals/main.html">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="/01-fundamentals/01-what-is-odoo.html">What is Odoo?</a>
+                      <a href="/01-fundamentals/02-architecture.html">Architecture</a>
+                      <a href="/01-fundamentals/03-module-structure.html">Module Structure</a>
+                      <a href="/01-fundamentals/04-development-environment.html">Dev Environment</a>
+                      <a href="/01-fundamentals/project.html">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/02-models/main.html">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="/02-models/01-basic-models.html">Basic Models</a>
+                      <a href="/02-models/02-field-types.html">Field Types</a>
+                      <a href="/02-models/03-relationships.html">Relationships</a>
+                      <a href="/02-models/04-computed-fields.html">Computed Fields</a>
+                      <a href="/02-models/05-constraints.html">Constraints</a>
+                      <a href="/02-models/06-orm-methods.html">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/03-views/main.html">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="/03-views/01-form-views.html">Form Views</a>
+                      <a href="/03-views/02-tree-views.html">Tree Views</a>
+                      <a href="/03-views/03-kanban-views.html">Kanban Views</a>
+                      <a href="/03-views/04-search-views.html">Search Views</a>
+                      <a href="/03-views/05-other-views.html">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/04-business-logic/main.html">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="/04-business-logic/01-decorators.html">Decorators</a>
+                      <a href="/04-business-logic/02-onchange-methods.html">Onchange Methods</a>
+                      <a href="/04-business-logic/03-crud-operations.html">CRUD Operations</a>
+                      <a href="/04-business-logic/04-recordsets.html">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/05-security/main.html">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="/05-security/01-access-rights.html">Access Rights</a>
+                      <a href="/05-security/02-record-rules.html">Record Rules</a>
+                      <a href="/05-security/03-groups.html">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/06-advanced/main.html">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="/06-advanced/01-workflows.html">Workflows</a>
+                      <a href="/06-advanced/02-automated-actions.html">Automated Actions</a>
+                      <a href="/06-advanced/03-scheduled-actions.html">Scheduled Actions</a>
+                      <a href="/06-advanced/04-wizards.html">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="/07-frontend/main.html">Frontend</a>
+                  <a href="/08-practical-projects/main.html">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="/resources/cheatsheet.md">Cheatsheet</a>
+                  <a href="/resources/best-practices.md">Best Practices</a>
+                  <a href="/resources/common-patterns.md">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="/guide.html">Development Guide</a>
+                  <a href="/docker.html">Docker Guide</a>
+                  <a href="/jekyll.html">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="/design.html">Design</a>
+              <a href="/about.html">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="search-container">
+  <input type="text" id="search-input" placeholder="Search course content..." />
+  <div id="search-results" class="search-results"></div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    <nav class="breadcrumb">
+  <a href="/">Home</a>
+  
+  
+</nav>
+
+    <h1 id="odoo-course">Odoo Course</h1>
+<p>A project-based guide to the fundamentals of Odoo development.</p>
+<div class="toc-container">
+  <h3 onclick="toggleTOC()" class="toc-toggle">
+    Table of Contents 
+    <span class="toc-arrow">▼</span>
+  </h3>
+  <div id="toc" class="toc"></div>
+</div>
+
+<h2 id="what-youll-learn">What You’ll Learn</h2>
+
+<p>This comprehensive course takes you from <strong>complete beginner</strong> to <strong>Odoo developer</strong> through hands-on projects and practical examples. By the end, you’ll be able to build custom Odoo modules, integrate with external systems, and deploy production-ready applications.</p>
+
+<h3 id="key-skills">Key Skills</h3>
+<ul>
+  <li><strong>Backend Development</strong>: Models, Views, Controllers, Business Logic</li>
+  <li><strong>Frontend Development</strong>: QWeb Templates, JavaScript Framework, Portal Development</li>
+  <li><strong>Database Design</strong>: ORM, Relationships, Constraints, Performance Optimization</li>
+  <li><strong>Security</strong>: Access Rights, Record Rules, User Management</li>
+  <li><strong>Integration</strong>: APIs, Webhooks, External System Connections</li>
+  <li><strong>Deployment</strong>: Docker, Production Setup, Performance Tuning</li>
+</ul>
+
+<h2 id="course-structure">Course Structure</h2>
+
+<p>This course is structured into 8 progressive modules with hands-on projects. Each lesson builds upon the previous one, so it’s recommended to follow them in order.</p>
+
+<pre><code class="language-mermaid">graph LR
+    A[01 Fundamentals] --&gt; B[02 Models]
+    B --&gt; C[03 Views]
+    C --&gt; D[04 Business Logic]
+    D --&gt; E[05 Security]
+    E --&gt; F[06 Advanced]
+    F --&gt; G[07 Frontend]
+    G --&gt; H[08 Practical Projects]
+</code></pre>
+
+<h2 id="learning-path">Learning Path</h2>
+
+<div class="lesson-table-container">
+  <div class="lesson-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Lesson</th>
+          <th>Topic</th>
+          <th>Duration</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/01-fundamentals/main.html">1. Fundamentals</a></strong></td>
+            <td>What is Odoo • Architecture overview • Module structure • Development environment setup</td>
+            <td>2-3 hours</td>
+            <td><span class="difficulty-beginner">Beginner</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/02-models/main.html">2. Models</a></strong></td>
+            <td>Basic models • Field types • Relationships (Many2one, One2many, Many2many) • Computed fields • Constraints • ORM methods</td>
+            <td>4-5 hours</td>
+            <td><span class="difficulty-beginner to intermediate">Beginner to Intermediate</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/03-views/main.html">3. Views</a></strong></td>
+            <td>Form views • Tree/List views • Kanban views • Search views • Other view types</td>
+            <td>3-4 hours</td>
+            <td><span class="difficulty-intermediate">Intermediate</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/04-business-logic/main.html">4. Business Logic</a></strong></td>
+            <td>API decorators • Onchange methods • CRUD operations • Recordset operations</td>
+            <td>3-4 hours</td>
+            <td><span class="difficulty-intermediate">Intermediate</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/05-security/main.html">5. Security</a></strong></td>
+            <td>Access rights • Record rules • Groups and permissions</td>
+            <td>2-3 hours</td>
+            <td><span class="difficulty-intermediate">Intermediate</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/06-advanced/main.html">6. Advanced Topics</a></strong></td>
+            <td>Workflows and state management • Automated actions • Scheduled actions • Wizards</td>
+            <td>4-5 hours</td>
+            <td><span class="difficulty-advanced">Advanced</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/07-frontend/main.html">7. Frontend Development</a></strong></td>
+            <td>Controllers and routing • Portal development • QWeb templates • JavaScript framework</td>
+            <td>4-5 hours</td>
+            <td><span class="difficulty-advanced">Advanced</span></td>
+          </tr>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          <tr>
+            <td><strong><a href="/08-practical-projects/main.html">8. Practical Projects</a></strong></td>
+            <td>Simple Todo App • Library Management System • Fleet Maintenance System</td>
+            <td>8-10 hours</td>
+            <td><span class="difficulty-all levels">All levels</span></td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2 id="quick-start-guide">Quick Start Guide</h2>
+
+<h3 id="option-1-docker-setup-recommended">Option 1: Docker Setup (Recommended)</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/your-username/odoo-course.git
+<span class="nb">cd </span>odoo-course
+docker-compose up <span class="nt">-d</span>
+</code></pre></div></div>
+<p><strong>Access:</strong> http://localhost:8069</p>
+
+<h3 id="option-2-local-installation">Option 2: Local Installation</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>odoo
+odoo <span class="nt">--addons-path</span><span class="o">=</span>./addons <span class="nt">--db-filter</span><span class="o">=</span>^odoo_course<span class="err">$</span>
+</code></pre></div></div>
+<p><strong>Access:</strong> http://localhost:8069</p>
+
+<hr />
+
+<h2 id="additional-resources">Additional Resources</h2>
+
+<h3 id="development-tools">Development Tools</h3>
+<ul>
+  <li><a href="/guide.html">Development Guide</a> - Complete setup and workflow guide</li>
+  <li><a href="/docker.html">Docker Guide</a> - Container management</li>
+  <li><a href="/jekyll.html">Jekyll Guide</a> - Documentation site</li>
+</ul>
+
+<h3 id="learning-resources">Learning Resources</h3>
+<ul>
+  <li><a href="/resources/cheatsheet.md">Cheatsheet</a> - Quick reference guide</li>
+  <li><a href="/resources/best-practices.md">Best Practices</a> - Coding standards and patterns</li>
+  <li><a href="/resources/common-patterns.md">Common Patterns</a> - Reusable code patterns</li>
+</ul>
+
+<h2 id="getting-started">Getting Started</h2>
+
+<ol>
+  <li>Make sure you have Odoo running (Docker or local installation)</li>
+  <li>Start with <a href="/01-fundamentals/main.html">Module 1: Fundamentals</a></li>
+  <li>Follow each lesson in order</li>
+  <li>Complete the exercises in each lesson</li>
+  <li>Build the practical projects to solidify your learning</li>
+</ol>
+
+<h2 id="how-to-use-this-course">How to Use This Course</h2>
+
+<ul>
+  <li><strong>Read</strong> the theory and examples</li>
+  <li><strong>Type</strong> the code yourself (don’t copy-paste)</li>
+  <li><strong>Experiment</strong> with variations</li>
+  <li><strong>Build</strong> the projects</li>
+  <li><strong>Reference</strong> the cheatsheet when needed</li>
+</ul>
+
+<hr />
+
+<h2 id="prerequisites">Prerequisites</h2>
+
+<ul>
+  <li>Basic Python knowledge</li>
+  <li>Understanding of MVC architecture</li>
+  <li>Familiarity with XML</li>
+  <li>Basic SQL knowledge (helpful but not required)</li>
+</ul>
+
+<h2 id="development-environment">Development Environment</h2>
+
+<p>This course assumes you have:</p>
+<ul>
+  <li>Odoo 17+ running (Docker or local)</li>
+  <li>A code editor (VS Code recommended)</li>
+  <li>PostgreSQL database</li>
+  <li>Git for version control</li>
+</ul>
+
+<hr />
+
+<h2 id="required-knowledge">Required Knowledge</h2>
+
+<ul>
+  <li><strong>Python</strong>: Basic to intermediate (functions, classes, decorators)</li>
+  <li><strong>Web Development</strong>: HTML, CSS, basic JavaScript</li>
+  <li><strong>Databases</strong>: Basic SQL and relational database concepts</li>
+  <li><strong>Command Line</strong>: Basic terminal/command prompt usage</li>
+</ul>
+
+<hr />
+
+<p><strong>Ready to start your Odoo development journey?</strong></p>
+
+<div class="simple-nav">
+  
+    <span></span>
+  
+
+  
+
+  
+    <a href="/01-fundamentals/main.html">Begin Module 1: Fundamentals →</a>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="/assets/js/scripts.js"></script>
+</body>
+</html>

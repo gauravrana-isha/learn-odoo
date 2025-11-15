@@ -1,0 +1,28 @@
+---
+layout: default
+---
+
+<div class="lesson-container">
+  <header class="lesson-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="lesson-description">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if page.show_toc %}
+    {% include toc.html %}
+  {% endif %}
+
+  <main class="lesson-content">
+    {{ content }}
+  </main>
+
+  {% if page.nav_order %}
+    {% include lesson_nav.html %}
+  {% endif %}
+
+  {% if page.progress %}
+    {% include progress_tracker.html progress=page.progress %}
+  {% endif %}
+</div>

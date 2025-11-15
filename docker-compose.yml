@@ -1,0 +1,10 @@
+services:
+  jekyll:
+    image: bretfisher/jekyll-serve
+    container_name: learn-odoo-docs
+    ports:
+      - "4001:4000"
+    volumes:
+      - .:/site
+    environment:
+      - JEKYLL_ENV=development

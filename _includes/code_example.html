@@ -1,0 +1,26 @@
+<div class="code-example">
+  {% if include.title %}
+    <div class="code-example-header">
+      <h4>{{ include.title }}</h4>
+      {% if include.file %}
+        <span class="code-example-file">{{ include.file }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+  
+  {% if include.description %}
+    <div class="code-example-description">
+      {{ include.description }}
+    </div>
+  {% endif %}
+  
+  <div class="code-example-code">
+    <pre><code class="language-{{ include.language | default: 'python' }}">{{ include.code }}</code></pre>
+  </div>
+  
+  {% if include.explanation %}
+    <div class="code-example-explanation">
+      {{ include.explanation }}
+    </div>
+  {% endif %}
+</div>

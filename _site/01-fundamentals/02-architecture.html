@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Architecture Overview | Odoo Development Course</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Architecture Overview" />
+<meta name="author" content="Gaurav Rana" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Understanding Odoo’s technical foundation and design patterns" />
+<meta property="og:description" content="Understanding Odoo’s technical foundation and design patterns" />
+<link rel="canonical" href="http://0.0.0.0:4000/01-fundamentals/02-architecture.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/01-fundamentals/02-architecture.html" />
+<meta property="og:site_name" content="Odoo Development Course" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Architecture Overview" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Gaurav Rana"},"description":"Understanding Odoo’s technical foundation and design patterns","headline":"Architecture Overview","url":"http://0.0.0.0:4000/01-fundamentals/02-architecture.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="/" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="/assets/images/odoo_logo.svg" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="/01-fundamentals/main.html">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="/01-fundamentals/01-what-is-odoo.html">What is Odoo?</a>
+                      <a href="/01-fundamentals/02-architecture.html">Architecture</a>
+                      <a href="/01-fundamentals/03-module-structure.html">Module Structure</a>
+                      <a href="/01-fundamentals/04-development-environment.html">Dev Environment</a>
+                      <a href="/01-fundamentals/project.html">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/02-models/main.html">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="/02-models/01-basic-models.html">Basic Models</a>
+                      <a href="/02-models/02-field-types.html">Field Types</a>
+                      <a href="/02-models/03-relationships.html">Relationships</a>
+                      <a href="/02-models/04-computed-fields.html">Computed Fields</a>
+                      <a href="/02-models/05-constraints.html">Constraints</a>
+                      <a href="/02-models/06-orm-methods.html">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/03-views/main.html">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="/03-views/01-form-views.html">Form Views</a>
+                      <a href="/03-views/02-tree-views.html">Tree Views</a>
+                      <a href="/03-views/03-kanban-views.html">Kanban Views</a>
+                      <a href="/03-views/04-search-views.html">Search Views</a>
+                      <a href="/03-views/05-other-views.html">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/04-business-logic/main.html">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="/04-business-logic/01-decorators.html">Decorators</a>
+                      <a href="/04-business-logic/02-onchange-methods.html">Onchange Methods</a>
+                      <a href="/04-business-logic/03-crud-operations.html">CRUD Operations</a>
+                      <a href="/04-business-logic/04-recordsets.html">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/05-security/main.html">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="/05-security/01-access-rights.html">Access Rights</a>
+                      <a href="/05-security/02-record-rules.html">Record Rules</a>
+                      <a href="/05-security/03-groups.html">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/06-advanced/main.html">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="/06-advanced/01-workflows.html">Workflows</a>
+                      <a href="/06-advanced/02-automated-actions.html">Automated Actions</a>
+                      <a href="/06-advanced/03-scheduled-actions.html">Scheduled Actions</a>
+                      <a href="/06-advanced/04-wizards.html">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="/07-frontend/main.html">Frontend</a>
+                  <a href="/08-practical-projects/main.html">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="/resources/cheatsheet.md">Cheatsheet</a>
+                  <a href="/resources/best-practices.md">Best Practices</a>
+                  <a href="/resources/common-patterns.md">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="/guide.html">Development Guide</a>
+                  <a href="/docker.html">Docker Guide</a>
+                  <a href="/jekyll.html">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="/design.html">Design</a>
+              <a href="/about.html">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="search-container">
+  <input type="text" id="search-input" placeholder="Search course content..." />
+  <div id="search-results" class="search-results"></div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    <nav class="breadcrumb">
+  <a href="/">Home</a>
+  
+    <span class="separator">›</span>
+    
+      <a href="/01-fundamentals/main.html">Fundamentals</a>
+    
+  
+  
+    <span class="separator">›</span>
+    <span class="current">Architecture Overview</span>
+  
+</nav>
+
+    <div class="lesson-container">
+  <header class="lesson-header">
+    <h1>Architecture Overview</h1>
+    
+      <p class="lesson-description">Understanding Odoo's technical foundation and design patterns</p>
+    
+  </header>
+
+  
+    <div class="toc-container">
+  <h3 onclick="toggleTOC()" class="toc-toggle">
+    Table of Contents 
+    <span class="toc-arrow">▼</span>
+  </h3>
+  <div id="toc" class="toc"></div>
+</div>
+
+  
+
+  <main class="lesson-content">
+    <h2 id="learning-objectives">Learning Objectives</h2>
+
+<p>By the end of this lesson, you will:</p>
+<ul>
+  <li><strong>Understand</strong> Odoo’s three-tier architecture</li>
+  <li><strong>Grasp</strong> the MVC pattern implementation</li>
+  <li><strong>Know</strong> how the ORM layer works</li>
+  <li><strong>Trace</strong> request flow through the system</li>
+  <li><strong>Recognize</strong> the modular system design</li>
+</ul>
+
+<h2 id="️three-tier-architecture">️Three-Tier Architecture</h2>
+
+<p>Odoo follows a classic three-tier architecture:</p>
+
+<pre><code class="language-mermaid">graph TB
+    subgraph "Presentation Layer"
+        A[Web Browser]
+        B[Mobile App]
+        C[XML Views]
+        D[QWeb Templates]
+    end
+    
+    subgraph "Business Logic Layer"
+        E[Controllers]
+        F[Models/ORM]
+        G[Business Logic]
+        H[Workflows]
+    end
+    
+    subgraph "Data Layer"
+        I[PostgreSQL Database]
+        J[File Storage]
+    end
+    
+    A --&gt; E
+    B --&gt; E
+    C --&gt; F
+    D --&gt; E
+    E --&gt; F
+    F --&gt; G
+    G --&gt; H
+    F --&gt; I
+    G --&gt; J
+</code></pre>
+
+<div class="concept-grid">
+  
+  
+    
+    
+    
+    
+    <div class="concept-card">
+      <h3>Presentation Layer</h3>
+      <ul>
+        
+          <li>Web Interface (HTML</li>
+        
+          <li>CSS</li>
+        
+          <li>JavaScript)</li>
+        
+          <li>Views (XML definitions)</li>
+        
+          <li>QWeb templating engine</li>
+        
+          <li>Reusable UI widgets</li>
+        
+      </ul>
+    </div>
+  
+    
+    
+    
+    
+    <div class="concept-card">
+      <h3>Business Logic Layer</h3>
+      <ul>
+        
+          <li>Models (Python classes)</li>
+        
+          <li>ORM (Object-Relational Mapping)</li>
+        
+          <li>Business methods and workflows</li>
+        
+          <li>HTTP request controllers</li>
+        
+      </ul>
+    </div>
+  
+    
+    
+    
+    
+    <div class="concept-card">
+      <h3>Data Layer</h3>
+      <ul>
+        
+          <li>PostgreSQL relational database</li>
+        
+          <li>Filestore for binary data</li>
+        
+          <li>Document attachments</li>
+        
+          <li>Data integrity and constraints</li>
+        
+      </ul>
+    </div>
+  
+</div>
+
+<h2 id="mvc-pattern-in-odoo">MVC Pattern in Odoo</h2>
+
+<p>Odoo implements the Model-View-Controller pattern:</p>
+
+<pre><code class="language-mermaid">graph LR
+    A[User] --&gt;|Interacts| B[View/XML]
+    B --&gt;|User Action| C[Controller]
+    C --&gt;|Updates| D[Model/Python]
+    D --&gt;|Queries| E[Database]
+    E --&gt;|Returns Data| D
+    D --&gt;|Updates| B
+    B --&gt;|Displays| A
+</code></pre>
+
+<h3 id="mvc-components"><strong>MVC Components:</strong></h3>
+
+<div class="code-example">
+  
+    <div class="code-example-header">
+      <h4>Model Example</h4>
+      
+        <span class="code-example-file">models/product.py</span>
+      
+    </div>
+  
+  
+  
+    <div class="code-example-description">
+      Models define data structure and business logic
+    </div>
+  
+  
+  <div class="code-example-code">
+    <pre><code class="language-python">from odoo import models, fields
+
+class Product(models.Model):
+    _name = 'product.product'
+    _description = 'Product'
+    
+    name = fields.Char('Name', required=True)
+    price = fields.Float('Price')
+    category_id = fields.Many2one('product.category', 'Category')</code></pre>
+  </div>
+  
+  
+    <div class="code-example-explanation">
+      This creates a Product model with name, price, and category fields
+    </div>
+  
+</div>
+
+<div class="code-example">
+  
+    <div class="code-example-header">
+      <h4>View Example</h4>
+      
+        <span class="code-example-file">views/product_views.xml</span>
+      
+    </div>
+  
+  
+  
+    <div class="code-example-description">
+      Views define the user interface
+    </div>
+  
+  
+  <div class="code-example-code">
+    <pre><code class="language-xml">&lt;record id='view_product_form' model='ir.ui.view'&gt;
+    &lt;field name='name'&gt;product.form&lt;/field&gt;
+    &lt;field name='model'&gt;product.product&lt;/field&gt;
+    &lt;field name='arch' type='xml'&gt;
+        &lt;form&gt;
+            &lt;sheet&gt;
+                &lt;group&gt;
+                    &lt;field name='name'/&gt;
+                    &lt;field name='price'/&gt;
+                    &lt;field name='category_id'/&gt;
+                &lt;/group&gt;
+            &lt;/sheet&gt;
+        &lt;/form&gt;
+    &lt;/field&gt;
+&lt;/record&gt;</code></pre>
+  </div>
+  
+  
+    <div class="code-example-explanation">
+      This creates a form view for the Product model
+    </div>
+  
+</div>
+
+<div class="code-example">
+  
+    <div class="code-example-header">
+      <h4>Controller Example</h4>
+      
+        <span class="code-example-file">controllers/product_controller.py</span>
+      
+    </div>
+  
+  
+  
+    <div class="code-example-description">
+      Controllers handle HTTP requests
+    </div>
+  
+  
+  <div class="code-example-code">
+    <pre><code class="language-python">from odoo import http
+
+class ProductController(http.Controller):
+    @http.route('/products', auth='public', website=True)
+    def products_page(self):
+        products = http.request.env['product.product'].search([])
+        return http.request.render('my_module.products_template', {
+            'products': products
+        })</code></pre>
+  </div>
+  
+  
+    <div class="code-example-explanation">
+      This creates a web page that displays all products
+    </div>
+  
+</div>
+
+<hr />
+
+<h2 id="the-orm-layer">The ORM Layer</h2>
+
+<p>Odoo’s ORM (Object-Relational Mapping) abstracts database operations:</p>
+
+<pre><code class="language-mermaid">graph LR
+    A[Python Code] --&gt;|ORM Methods| B[ORM Layer]
+    B --&gt;|Translates to| C[SQL Queries]
+    C --&gt;|Executes on| D[PostgreSQL]
+    D --&gt;|Returns| E[Python Objects]
+</code></pre>
+
+<h3 id="orm-benefits">ORM Benefits</h3>
+
+<ol>
+  <li><strong>No SQL Required:</strong> Work with Python objects</li>
+  <li><strong>Database Agnostic:</strong> ORM handles SQL generation</li>
+  <li><strong>Security:</strong> Automatic SQL injection prevention</li>
+  <li><strong>Caching:</strong> Built-in query optimization</li>
+  <li><strong>Relationships:</strong> Easy navigation between related records</li>
+</ol>
+
+<h3 id="common-orm-operations">Common ORM Operations</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Create
+</span><span class="n">product</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">product.product</span><span class="sh">'</span><span class="p">].</span><span class="nf">create</span><span class="p">({</span>
+    <span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">Laptop</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">:</span> <span class="mf">999.99</span>
+<span class="p">})</span>
+
+<span class="c1"># Read/Search
+</span><span class="n">products</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">product.product</span><span class="sh">'</span><span class="p">].</span><span class="nf">search</span><span class="p">([(</span><span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">&gt;</span><span class="sh">'</span><span class="p">,</span> <span class="mi">500</span><span class="p">)])</span>
+
+<span class="c1"># Update
+</span><span class="n">product</span><span class="p">.</span><span class="nf">write</span><span class="p">({</span><span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">:</span> <span class="mf">899.99</span><span class="p">})</span>
+
+<span class="c1"># Delete
+</span><span class="n">product</span><span class="p">.</span><span class="nf">unlink</span><span class="p">()</span>
+
+<span class="c1"># Browse by ID
+</span><span class="n">product</span> <span class="o">=</span> <span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">product.product</span><span class="sh">'</span><span class="p">].</span><span class="nf">browse</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="request-flow">Request Flow</h2>
+
+<p>Understanding how a request flows through Odoo:</p>
+
+<pre><code class="language-mermaid">sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant S as Odoo Server
+    participant C as Controller
+    participant M as Model
+    participant D as Database
+    
+    U-&gt;&gt;B: Click button
+    B-&gt;&gt;S: HTTP Request
+    S-&gt;&gt;C: Route to controller
+    C-&gt;&gt;M: Call model method
+    M-&gt;&gt;D: Execute query
+    D-&gt;&gt;M: Return data
+    M-&gt;&gt;C: Process &amp; return
+    C-&gt;&gt;S: Render view
+    S-&gt;&gt;B: HTTP Response
+    B-&gt;&gt;U: Display result
+</code></pre>
+
+<h3 id="step-by-step-flow">Step-by-Step Flow</h3>
+
+<ol>
+  <li><strong>User Action:</strong> User clicks a button or submits a form</li>
+  <li><strong>HTTP Request:</strong> Browser sends request to Odoo server</li>
+  <li><strong>Routing:</strong> Server routes to appropriate controller</li>
+  <li><strong>Controller Logic:</strong> Controller processes the request</li>
+  <li><strong>Model Operations:</strong> Business logic and database queries</li>
+  <li><strong>Database Query:</strong> ORM translates to SQL and executes</li>
+  <li><strong>Response:</strong> Data flows back through the layers</li>
+  <li><strong>Rendering:</strong> View is rendered with data</li>
+  <li><strong>Display:</strong> Browser displays the result</li>
+</ol>
+
+<hr />
+
+<h2 id="module-system">Module System</h2>
+
+<p>Odoo’s modular architecture:</p>
+
+<pre><code class="language-mermaid">graph TD
+    A[Base Module] --&gt; B[Sales Module]
+    A --&gt; C[Accounting Module]
+    A --&gt; D[Inventory Module]
+    B --&gt; E[Custom Sales Module]
+    C --&gt; F[Custom Accounting Module]
+    D --&gt; G[Custom Inventory Module]
+</code></pre>
+
+<h3 id="key-concepts">Key Concepts</h3>
+
+<ul>
+  <li><strong>Base Module:</strong> Core functionality all modules depend on</li>
+  <li><strong>Dependencies:</strong> Modules can depend on other modules</li>
+  <li><strong>Inheritance:</strong> Extend existing modules without modifying them</li>
+  <li><strong>Modularity:</strong> Install only what you need</li>
+</ul>
+
+<hr />
+
+<h2 id="server-architecture">Server Architecture</h2>
+
+<pre><code class="language-mermaid">graph LR
+    subgraph "Odoo Server"
+        A[HTTP Server]
+        B[RPC Server]
+        C[Cron Service]
+        D[Module Registry]
+        E[Session Manager]
+    end
+    
+    F[Web Clients] --&gt; A
+    G[External Apps] --&gt; B
+    H[Scheduled Jobs] --&gt; C
+    A --&gt; D
+    B --&gt; D
+    C --&gt; D
+    D --&gt; E
+</code></pre>
+
+<h3 id="components">Components</h3>
+
+<ol>
+  <li><strong>HTTP Server:</strong> Handles web requests</li>
+  <li><strong>RPC Server:</strong> XML-RPC and JSON-RPC for external integrations</li>
+  <li><strong>Cron Service:</strong> Scheduled tasks and automated actions</li>
+  <li><strong>Module Registry:</strong> Manages loaded modules</li>
+  <li><strong>Session Manager:</strong> User sessions and authentication</li>
+</ol>
+
+<hr />
+
+<h2 id="data-flow-example">Data Flow Example</h2>
+
+<p>Let’s trace creating a sales order:</p>
+
+<pre><code class="language-mermaid">sequenceDiagram
+    participant U as User
+    participant V as Form View
+    participant M as sale.order Model
+    participant L as sale.order.line Model
+    participant D as Database
+    
+    U-&gt;&gt;V: Fill form &amp; click Save
+    V-&gt;&gt;M: create() method
+    M-&gt;&gt;M: Validate data
+    M-&gt;&gt;D: INSERT sale_order
+    D-&gt;&gt;M: Return ID
+    M-&gt;&gt;L: Create order lines
+    L-&gt;&gt;D: INSERT sale_order_line
+    D-&gt;&gt;L: Return IDs
+    L-&gt;&gt;M: Lines created
+    M-&gt;&gt;V: Order created
+    V-&gt;&gt;U: Show success message
+</code></pre>
+
+<hr />
+
+<h2 id="core-system-models">Core System Models</h2>
+
+<p>Odoo’s framework is built on a foundation of core models that power everything. Understanding these is crucial for advanced development.</p>
+
+<h3 id="ir-internal-registry"><strong>ir.* (Internal Registry)</strong></h3>
+
+<p>Framework infrastructure models that define how Odoo works:</p>
+
+<pre><code class="language-mermaid">graph TD
+    A[ir.model] --&gt;|Defines| B[Your Models]
+    C[ir.model.fields] --&gt;|Defines| D[Model Fields]
+    E[ir.ui.view] --&gt;|Renders| F[User Interface]
+    G[ir.actions.*] --&gt;|Triggers| H[User Actions]
+    I[ir.cron] --&gt;|Schedules| J[Background Jobs]
+</code></pre>
+
+<h4 id="model--field-registry"><strong>Model &amp; Field Registry</strong></h4>
+
+<p><strong>ir.model</strong> - Stores all model definitions</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># When you create a model, Odoo automatically creates an ir.model record
+</span><span class="k">class</span> <span class="nc">LibraryBook</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span>
+    <span class="c1"># This creates: ir.model with name='library.book', model='library.book'
+</span></code></pre></div></div>
+
+<p><strong>ir.model.fields</strong> - Stores all field definitions</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Each field creates an ir.model.fields record
+</span><span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Name</span><span class="sh">'</span><span class="p">)</span>
+<span class="c1"># Creates: ir.model.fields with name='name', ttype='char', model_id=library.book
+</span></code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Odoo Studio uses these to dynamically create models/fields</li>
+  <li>Export/Import functionality reads field definitions</li>
+  <li>API introspection queries these models</li>
+  <li>Module upgrades sync these with Python code</li>
+</ul>
+
+<h4 id="view-system"><strong>View System</strong></h4>
+
+<p><strong>ir.ui.view</strong> - All view definitions (form, list, kanban, etc.)</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_library_book_form"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>library.book.form<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>library.book<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;form&gt;</span>...<span class="nt">&lt;/form&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>How it works:</strong></p>
+<ol>
+  <li>XML views are stored as records in <code class="language-plaintext highlighter-rouge">ir.ui.view</code></li>
+  <li><code class="language-plaintext highlighter-rouge">arch</code> field contains the XML structure</li>
+  <li><code class="language-plaintext highlighter-rouge">inherit_id</code> links to parent view for inheritance</li>
+  <li><code class="language-plaintext highlighter-rouge">priority</code> determines which view is used when multiple exist</li>
+  <li>Views are cached and compiled at runtime</li>
+</ol>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Every time you open a form, list, or any view</li>
+  <li>View inheritance system merges parent and child views</li>
+  <li>Odoo Studio modifies these records to customize UI</li>
+</ul>
+
+<h4 id="action-system"><strong>Action System</strong></h4>
+
+<p><strong>ir.actions.act_window</strong> - Window actions (opens views)</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"action_library_book"</span> <span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Books<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>library.book<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>list,form<span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>ir.actions.server</strong> - Server actions (automated actions)</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"action_send_email"</span> <span class="na">model=</span><span class="s">"ir.actions.server"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Send Welcome Email<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model_id"</span> <span class="na">ref=</span><span class="s">"model_res_partner"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span><span class="nt">&gt;</span>email<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"template_id"</span> <span class="na">ref=</span><span class="s">"email_template_welcome"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>ir.actions.report</strong> - Report definitions</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"action_report_invoice"</span> <span class="na">model=</span><span class="s">"ir.actions.report"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Invoice<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>account.move<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"report_type"</span><span class="nt">&gt;</span>qweb-pdf<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"report_name"</span><span class="nt">&gt;</span>account.report_invoice<span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Menu clicks trigger <code class="language-plaintext highlighter-rouge">ir.actions.act_window</code></li>
+  <li>Automated actions use <code class="language-plaintext highlighter-rouge">ir.actions.server</code></li>
+  <li>Print buttons use <code class="language-plaintext highlighter-rouge">ir.actions.report</code></li>
+  <li>Workflow transitions can trigger any action type</li>
+</ul>
+
+<h4 id="automation--scheduling"><strong>Automation &amp; Scheduling</strong></h4>
+
+<p><strong>ir.cron</strong> - Scheduled tasks/cron jobs</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"cron_check_overdue"</span> <span class="na">model=</span><span class="s">"ir.cron"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Check Overdue Borrowings<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model_id"</span> <span class="na">ref=</span><span class="s">"model_library_borrowing"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"state"</span><span class="nt">&gt;</span>code<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"code"</span><span class="nt">&gt;</span>model.cron_check_overdue_borrowings()<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"interval_number"</span><span class="nt">&gt;</span>1<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"interval_type"</span><span class="nt">&gt;</span>days<span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>How it works:</strong></p>
+<ol>
+  <li>Odoo’s cron worker checks <code class="language-plaintext highlighter-rouge">ir.cron</code> every 60 seconds</li>
+  <li>Runs jobs where <code class="language-plaintext highlighter-rouge">nextcall</code> &lt;= current time</li>
+  <li>Executes the code/method specified</li>
+  <li>Updates <code class="language-plaintext highlighter-rouge">nextcall</code> based on interval</li>
+  <li>Logs execution in <code class="language-plaintext highlighter-rouge">ir.logging</code></li>
+</ol>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Daily/hourly automated tasks</li>
+  <li>Email sending queues</li>
+  <li>Data synchronization</li>
+  <li>Cleanup operations</li>
+  <li>Report generation</li>
+</ul>
+
+<p><strong>ir.sequence</strong> - Auto-number sequences</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"seq_library_member"</span> <span class="na">model=</span><span class="s">"ir.sequence"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Library Member<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"code"</span><span class="nt">&gt;</span>library.member<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"prefix"</span><span class="nt">&gt;</span>MEM<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"padding"</span><span class="nt">&gt;</span>5<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"number_next"</span><span class="nt">&gt;</span>1<span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>Usage in code:</strong></p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">membership_number</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.sequence</span><span class="sh">'</span><span class="p">].</span><span class="nf">next_by_code</span><span class="p">(</span><span class="sh">'</span><span class="s">library.member</span><span class="sh">'</span><span class="p">)</span>
+<span class="c1"># Returns: MEM00001, MEM00002, MEM00003...
+</span></code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Invoice numbers</li>
+  <li>Order numbers</li>
+  <li>Membership IDs</li>
+  <li>Any sequential numbering</li>
+</ul>
+
+<h4 id="security--access"><strong>Security &amp; Access</strong></h4>
+
+<p><strong>ir.rule</strong> - Record-level security rules</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"library_book_user_rule"</span> <span class="na">model=</span><span class="s">"ir.rule"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>User can only see available books<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model_id"</span> <span class="na">ref=</span><span class="s">"model_library_book"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"domain_force"</span><span class="nt">&gt;</span>[('status', '=', 'available')]<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"groups"</span> <span class="na">eval=</span><span class="s">"[(4, ref('group_library_member'))]"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>How it works:</strong></p>
+<ol>
+  <li>Applied automatically to all queries</li>
+  <li>Adds domain filter to SQL WHERE clause</li>
+  <li>Different rules for different groups</li>
+  <li>Can be global or group-specific</li>
+</ol>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Multi-company record filtering</li>
+  <li>User-specific data access</li>
+  <li>Department-based restrictions</li>
+  <li>Status-based visibility</li>
+</ul>
+
+<h4 id="module-management"><strong>Module Management</strong></h4>
+
+<p><strong>ir.module.module</strong> - Installed modules</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Check if module is installed
+</span><span class="n">sale_installed</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.module.module</span><span class="sh">'</span><span class="p">].</span><span class="nf">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">sale</span><span class="sh">'</span><span class="p">),</span>
+    <span class="p">(</span><span class="sh">'</span><span class="s">state</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">installed</span><span class="sh">'</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div></div>
+
+<p><strong>ir.module.category</strong> - Module categories</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"module_category_library"</span> <span class="na">model=</span><span class="s">"ir.module.category"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Library<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"description"</span><span class="nt">&gt;</span>Library Management<span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Apps menu displays modules</li>
+  <li>Dependency checking during installation</li>
+  <li>Feature availability checks</li>
+  <li>Module upgrade process</li>
+</ul>
+
+<h4 id="file--configuration"><strong>File &amp; Configuration</strong></h4>
+
+<p><strong>ir.attachment</strong> - File attachments</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Attach file to record
+</span><span class="n">attachment</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.attachment</span><span class="sh">'</span><span class="p">].</span><span class="nf">create</span><span class="p">({</span>
+    <span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">book_cover.jpg</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">type</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">binary</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">datas</span><span class="sh">'</span><span class="p">:</span> <span class="n">base64_encoded_data</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">res_model</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">res_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">book</span><span class="p">.</span><span class="nb">id</span><span class="p">,</span>
+<span class="p">})</span>
+</code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Document attachments</li>
+  <li>Image uploads</li>
+  <li>Report storage</li>
+  <li>Email attachments</li>
+</ul>
+
+<p><strong>ir.config_parameter</strong> - System parameters</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Set system parameter
+</span><span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.config_parameter</span><span class="sh">'</span><span class="p">].</span><span class="nf">set_param</span><span class="p">(</span><span class="sh">'</span><span class="s">library.max_borrow_days</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">30</span><span class="sh">'</span><span class="p">)</span>
+
+<span class="c1"># Get system parameter
+</span><span class="n">max_days</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.config_parameter</span><span class="sh">'</span><span class="p">].</span><span class="nf">get_param</span><span class="p">(</span><span class="sh">'</span><span class="s">library.max_borrow_days</span><span class="sh">'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Module configuration</li>
+  <li>API keys storage</li>
+  <li>Feature flags</li>
+  <li>System-wide settings</li>
+</ul>
+
+<hr />
+
+<h3 id="res-resources"><strong>res.* (Resources)</strong></h3>
+
+<p>User and company-related models:</p>
+
+<pre><code class="language-mermaid">graph TD
+    A[res.users] --&gt;|Belongs to| B[res.groups]
+    A --&gt;|Links to| C[res.partner]
+    A --&gt;|Works in| D[res.company]
+    B --&gt;|Has| E[res.groups.privilege]
+    D --&gt;|Uses| F[res.currency]
+    C --&gt;|Located in| G[res.country]
+</code></pre>
+
+<h4 id="user-management"><strong>User Management</strong></h4>
+
+<p><strong>res.users</strong> - System users</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Current user
+</span><span class="n">current_user</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">user</span>
+
+<span class="c1"># Create user
+</span><span class="n">user</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">res.users</span><span class="sh">'</span><span class="p">].</span><span class="nf">create</span><span class="p">({</span>
+    <span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">John Doe</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">login</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">john@example.com</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">groups_id</span><span class="sh">'</span><span class="p">:</span> <span class="p">[(</span><span class="mi">4</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="nf">ref</span><span class="p">(</span><span class="sh">'</span><span class="s">base.group_user</span><span class="sh">'</span><span class="p">).</span><span class="nb">id</span><span class="p">)]</span>
+<span class="p">})</span>
+
+<span class="c1"># Check user access
+</span><span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">user</span><span class="p">.</span><span class="nf">has_group</span><span class="p">(</span><span class="sh">'</span><span class="s">library_management.group_library_librarian</span><span class="sh">'</span><span class="p">):</span>
+    <span class="c1"># User is librarian
+</span></code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Authentication and login</li>
+  <li>Permission checking</li>
+  <li>Activity assignment</li>
+  <li>Audit trails (create_uid, write_uid)</li>
+</ul>
+
+<p><strong>res.groups</strong> - Security groups</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"group_library_librarian"</span> <span class="na">model=</span><span class="s">"res.groups"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Librarian<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"privilege_id"</span> <span class="na">ref=</span><span class="s">"privilege_library"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"implied_ids"</span> <span class="na">eval=</span><span class="s">"[(4, ref('group_library_member'))]"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>How it works:</strong></p>
+<ol>
+  <li>Users belong to multiple groups</li>
+  <li>Groups grant access rights (CRUD)</li>
+  <li>Groups can imply other groups (inheritance)</li>
+  <li>Menu items can be restricted to groups</li>
+</ol>
+
+<p><strong>res.groups.privilege</strong> - Group privileges (Odoo 17+)</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"privilege_library"</span> <span class="na">model=</span><span class="s">"res.groups.privilege"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Library<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"category_id"</span> <span class="na">ref=</span><span class="s">"module_category_library"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Organizing groups in Settings &gt; Users</li>
+  <li>Linking groups to module categories</li>
+  <li>UI display in user form</li>
+</ul>
+
+<h4 id="partner-system"><strong>Partner System</strong></h4>
+
+<p><strong>res.partner</strong> - Contacts/customers/suppliers</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Create customer
+</span><span class="n">customer</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">res.partner</span><span class="sh">'</span><span class="p">].</span><span class="nf">create</span><span class="p">({</span>
+    <span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">ABC Company</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">email</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">contact@abc.com</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">phone</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">+1234567890</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">customer_rank</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>  <span class="c1"># Is a customer
+</span>    <span class="sh">'</span><span class="s">supplier_rank</span><span class="sh">'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>  <span class="c1"># Not a supplier
+</span><span class="p">})</span>
+
+<span class="c1"># Link to user
+</span><span class="n">user</span><span class="p">.</span><span class="n">partner_id</span> <span class="o">=</span> <span class="n">customer</span>
+</code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Customer/supplier management</li>
+  <li>Contact information</li>
+  <li>Invoicing addresses</li>
+  <li>User profiles (every user has a partner)</li>
+</ul>
+
+<h4 id="multi-company"><strong>Multi-Company</strong></h4>
+
+<p><strong>res.company</strong> - Companies (multi-company)</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Current company
+</span><span class="n">current_company</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">company</span>
+
+<span class="c1"># Multi-company domain
+</span><span class="n">domain</span> <span class="o">=</span> <span class="p">[(</span><span class="sh">'</span><span class="s">company_id</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">in</span><span class="sh">'</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">companies</span><span class="p">.</span><span class="n">ids</span><span class="p">)]</span>
+</code></pre></div></div>
+
+<p><strong>How it works:</strong></p>
+<ol>
+  <li>Each user can access multiple companies</li>
+  <li>Records can be company-specific or shared</li>
+  <li><code class="language-plaintext highlighter-rouge">company_id</code> field links records to companies</li>
+  <li>Security rules filter by company</li>
+</ol>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Multi-company setups</li>
+  <li>Company-specific settings</li>
+  <li>Separate accounting per company</li>
+  <li>Branch management</li>
+</ul>
+
+<h4 id="localization"><strong>Localization</strong></h4>
+
+<p><strong>res.currency</strong> - Currencies</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Get currency
+</span><span class="n">usd</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">res.currency</span><span class="sh">'</span><span class="p">].</span><span class="nf">search</span><span class="p">([(</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">USD</span><span class="sh">'</span><span class="p">)])</span>
+
+<span class="c1"># Convert amount
+</span><span class="n">amount_eur</span> <span class="o">=</span> <span class="n">usd</span><span class="p">.</span><span class="nf">_convert</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">eur</span><span class="p">,</span> <span class="n">company</span><span class="p">,</span> <span class="n">date</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>res.country</strong> - Countries</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Get country
+</span><span class="n">usa</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">res.country</span><span class="sh">'</span><span class="p">].</span><span class="nf">search</span><span class="p">([(</span><span class="sh">'</span><span class="s">code</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">US</span><span class="sh">'</span><span class="p">)])</span>
+</code></pre></div></div>
+
+<p><strong>res.lang</strong> - Languages</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Get user language
+</span><span class="n">user_lang</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">user</span><span class="p">.</span><span class="n">lang</span>
+
+<span class="c1"># Translate
+</span><span class="n">translated</span> <span class="o">=</span> <span class="nf">_</span><span class="p">(</span><span class="sh">'</span><span class="s">Hello</span><span class="sh">'</span><span class="p">)</span>  <span class="c1"># Uses user's language
+</span></code></pre></div></div>
+
+<p><strong>When used:</strong></p>
+<ul>
+  <li>Multi-currency transactions</li>
+  <li>Address formatting</li>
+  <li>Tax calculations</li>
+  <li>Translations</li>
+</ul>
+
+<hr />
+
+<h3 id="mail-communication"><strong>mail.* (Communication)</strong></h3>
+
+<p>Communication and tracking system:</p>
+
+<pre><code class="language-mermaid">graph LR
+    A[mail.thread] --&gt;|Adds| B[Chatter]
+    C[mail.activity.mixin] --&gt;|Adds| D[Activities]
+    B --&gt;|Contains| E[mail.message]
+    D --&gt;|Contains| F[mail.activity]
+    E --&gt;|Has| G[mail.followers]
+</code></pre>
+
+<h4 id="messaging-mixins"><strong>Messaging Mixins</strong></h4>
+
+<p><strong>mail.thread</strong> - Mixin for chatter/messaging</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBorrowing</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.borrowing</span><span class="sh">'</span>
+    <span class="n">_inherit</span> <span class="o">=</span> <span class="p">[</span><span class="sh">'</span><span class="s">mail.thread</span><span class="sh">'</span><span class="p">]</span>  <span class="c1"># Adds chatter
+</span>    
+    <span class="n">status</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Selection</span><span class="p">(</span><span class="n">tracking</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>  <span class="c1"># Track changes
+</span></code></pre></div></div>
+
+<p><strong>What it adds:</strong></p>
+<ul>
+  <li>Chatter widget in form view</li>
+  <li>Message posting</li>
+  <li>Activity scheduling</li>
+  <li>Follower management</li>
+  <li>Email sending</li>
+  <li>Change tracking</li>
+</ul>
+
+<p><strong>mail.activity.mixin</strong> - Mixin for activities</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBorrowing</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_inherit</span> <span class="o">=</span> <span class="p">[</span><span class="sh">'</span><span class="s">mail.thread</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">mail.activity.mixin</span><span class="sh">'</span><span class="p">]</span>
+</code></pre></div></div>
+
+<p><strong>What it adds:</strong></p>
+<ul>
+  <li>Activity scheduling</li>
+  <li>Activity view</li>
+  <li>Due date tracking</li>
+  <li>Activity types</li>
+  <li>Reminders</li>
+</ul>
+
+<p><strong>When used:</strong></p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Post message
+</span><span class="n">self</span><span class="p">.</span><span class="nf">message_post</span><span class="p">(</span><span class="n">body</span><span class="o">=</span><span class="sh">'</span><span class="s">Book borrowed successfully</span><span class="sh">'</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="sh">'</span><span class="s">Borrowing</span><span class="sh">'</span><span class="p">)</span>
+
+<span class="c1"># Schedule activity
+</span><span class="n">self</span><span class="p">.</span><span class="nf">activity_schedule</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">mail.mail_activity_data_todo</span><span class="sh">'</span><span class="p">,</span>
+    <span class="n">summary</span><span class="o">=</span><span class="sh">'</span><span class="s">Follow up on overdue book</span><span class="sh">'</span><span class="p">,</span>
+    <span class="n">user_id</span><span class="o">=</span><span class="n">librarian</span><span class="p">.</span><span class="nb">id</span><span class="p">,</span>
+    <span class="n">date_deadline</span><span class="o">=</span><span class="n">fields</span><span class="p">.</span><span class="n">Date</span><span class="p">.</span><span class="nf">today</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="c1"># Add follower
+</span><span class="n">self</span><span class="p">.</span><span class="nf">message_subscribe</span><span class="p">(</span><span class="n">partner_ids</span><span class="o">=</span><span class="p">[</span><span class="n">user</span><span class="p">.</span><span class="n">partner_id</span><span class="p">.</span><span class="nb">id</span><span class="p">])</span>
+</code></pre></div></div>
+
+<h4 id="message-system"><strong>Message System</strong></h4>
+
+<p><strong>mail.message</strong> - Messages/notes</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Get messages
+</span><span class="n">messages</span> <span class="o">=</span> <span class="n">record</span><span class="p">.</span><span class="n">message_ids</span>
+
+<span class="c1"># Post internal note
+</span><span class="n">record</span><span class="p">.</span><span class="nf">message_post</span><span class="p">(</span>
+    <span class="n">body</span><span class="o">=</span><span class="sh">'</span><span class="s">Internal note</span><span class="sh">'</span><span class="p">,</span>
+    <span class="n">message_type</span><span class="o">=</span><span class="sh">'</span><span class="s">comment</span><span class="sh">'</span><span class="p">,</span>
+    <span class="n">subtype_xmlid</span><span class="o">=</span><span class="sh">'</span><span class="s">mail.mt_note</span><span class="sh">'</span>
+<span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>mail.activity</strong> - Scheduled activities</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Get pending activities
+</span><span class="n">activities</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">mail.activity</span><span class="sh">'</span><span class="p">].</span><span class="nf">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="sh">'</span><span class="s">res_model</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">library.borrowing</span><span class="sh">'</span><span class="p">),</span>
+    <span class="p">(</span><span class="sh">'</span><span class="s">user_id</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">user</span><span class="p">.</span><span class="nb">id</span><span class="p">)</span>
+<span class="p">])</span>
+</code></pre></div></div>
+
+<p><strong>mail.followers</strong> - Record followers</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Check if following
+</span><span class="n">is_follower</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">user</span><span class="p">.</span><span class="n">partner_id</span> <span class="ow">in</span> <span class="n">record</span><span class="p">.</span><span class="n">message_partner_ids</span>
+</code></pre></div></div>
+
+<p><strong>mail.template</strong> - Email templates</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"email_template_overdue"</span> <span class="na">model=</span><span class="s">"mail.template"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Overdue Book Reminder<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model_id"</span> <span class="na">ref=</span><span class="s">"model_library_borrowing"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"subject"</span><span class="nt">&gt;</span>Your book is overdue<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"body_html"</span><span class="nt">&gt;</span><span class="cp">&lt;![CDATA[
+        &lt;p&gt;</span>Dear ${object.member_id.name},<span class="nt">&lt;/p&gt;</span>
+        <span class="nt">&lt;p&gt;</span>Book "${object.book_id.name}" is overdue.<span class="nt">&lt;/p&gt;</span>
+    ]]&gt;<span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>Usage:</strong></p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Send email
+</span><span class="n">template</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="nf">ref</span><span class="p">(</span><span class="sh">'</span><span class="s">library_management.email_template_overdue</span><span class="sh">'</span><span class="p">)</span>
+<span class="n">template</span><span class="p">.</span><span class="nf">send_mail</span><span class="p">(</span><span class="n">borrowing</span><span class="p">.</span><span class="nb">id</span><span class="p">,</span> <span class="n">force_send</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="base-base-module"><strong>base.* (Base Module)</strong></h3>
+
+<p><strong>base.automation</strong> - Automated actions</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"automation_send_welcome"</span> <span class="na">model=</span><span class="s">"base.automation"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Send Welcome Email<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model_id"</span> <span class="na">ref=</span><span class="s">"model_res_partner"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"trigger"</span><span class="nt">&gt;</span>on_create<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"action_server_id"</span> <span class="na">ref=</span><span class="s">"action_send_email"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>Triggers:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">on_create</code> - When record is created</li>
+  <li><code class="language-plaintext highlighter-rouge">on_write</code> - When record is updated</li>
+  <li><code class="language-plaintext highlighter-rouge">on_create_or_write</code> - Both</li>
+  <li><code class="language-plaintext highlighter-rouge">on_unlink</code> - When record is deleted</li>
+  <li><code class="language-plaintext highlighter-rouge">on_time</code> - Time-based (like cron)</li>
+</ul>
+
+<p><strong>base.import.mapping</strong> - Import mappings</p>
+<ul>
+  <li>Used by import/export functionality</li>
+  <li>Stores field mappings</li>
+  <li>Remembers import configurations</li>
+</ul>
+
+<hr />
+
+<h2 id="how-they-all-work-together">How They All Work Together</h2>
+
+<p>Real-world example: Creating a borrowing record</p>
+
+<pre><code class="language-mermaid">sequenceDiagram
+    participant U as User (res.users)
+    participant V as View (ir.ui.view)
+    participant M as Model (library.borrowing)
+    participant S as Sequence (ir.sequence)
+    participant R as Rules (ir.rule)
+    participant A as Activity (mail.activity)
+    participant C as Cron (ir.cron)
+    
+    U-&gt;&gt;V: Open form view
+    V-&gt;&gt;R: Check access rules
+    R-&gt;&gt;V: User has access
+    V-&gt;&gt;U: Display form
+    
+    U-&gt;&gt;M: Save record
+    M-&gt;&gt;S: Get next sequence number
+    S-&gt;&gt;M: Return BOR00001
+    M-&gt;&gt;R: Apply record rules
+    R-&gt;&gt;M: Record visible to user
+    M-&gt;&gt;A: Create follow-up activity
+    A-&gt;&gt;M: Activity scheduled
+    M-&gt;&gt;V: Record created
+    
+    Note over C: Daily at midnight
+    C-&gt;&gt;M: Check overdue records
+    M-&gt;&gt;A: Create overdue activities
+</code></pre>
+
+<p><strong>The flow:</strong></p>
+<ol>
+  <li><strong>User</strong> (res.users) opens a view</li>
+  <li><strong>View</strong> (ir.ui.view) is loaded and rendered</li>
+  <li><strong>Access rules</strong> (ir.rule) filter visible records</li>
+  <li><strong>Model</strong> creates record with <strong>sequence</strong> (ir.sequence)</li>
+  <li><strong>Mail system</strong> tracks changes and sends notifications</li>
+  <li><strong>Cron job</strong> (ir.cron) runs automated checks</li>
+  <li><strong>Activities</strong> (mail.activity) remind users of tasks</li>
+</ol>
+
+<hr />
+
+<h2 id="practical-usage-examples">Practical Usage Examples</h2>
+
+<h3 id="example-1-check-if-module-is-installed">Example 1: Check if module is installed</h3>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">_is_sale_installed</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.module.module</span><span class="sh">'</span><span class="p">].</span><span class="nf">search</span><span class="p">([</span>
+        <span class="p">(</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">sale</span><span class="sh">'</span><span class="p">),</span>
+        <span class="p">(</span><span class="sh">'</span><span class="s">state</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">installed</span><span class="sh">'</span><span class="p">)</span>
+    <span class="p">],</span> <span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="example-2-dynamic-field-access">Example 2: Dynamic field access</h3>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Get all fields of a model
+</span><span class="n">fields</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.model.fields</span><span class="sh">'</span><span class="p">].</span><span class="nf">search</span><span class="p">([</span>
+    <span class="p">(</span><span class="sh">'</span><span class="s">model</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span><span class="p">)</span>
+<span class="p">])</span>
+<span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">field</span><span class="p">.</span><span class="n">name</span><span class="si">}</span><span class="s">: </span><span class="si">{</span><span class="n">field</span><span class="p">.</span><span class="n">ttype</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="example-3-create-automated-action">Example 3: Create automated action</h3>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># When book is borrowed, schedule return reminder
+</span><span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">base.automation</span><span class="sh">'</span><span class="p">].</span><span class="nf">create</span><span class="p">({</span>
+    <span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">Return Reminder</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">model_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="nf">ref</span><span class="p">(</span><span class="sh">'</span><span class="s">library_management.model_library_borrowing</span><span class="sh">'</span><span class="p">).</span><span class="nb">id</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">trigger</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">on_create</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">filter_domain</span><span class="sh">'</span><span class="p">:</span> <span class="sh">"</span><span class="s">[(</span><span class="sh">'</span><span class="s">status</span><span class="sh">'</span><span class="s">, </span><span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="s">, </span><span class="sh">'</span><span class="s">borrowed</span><span class="sh">'</span><span class="s">)]</span><span class="sh">"</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">state</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">code</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">code</span><span class="sh">'</span><span class="p">:</span> <span class="sh">"""</span><span class="s">
+record.activity_schedule(
+    </span><span class="sh">'</span><span class="s">mail.mail_activity_data_todo</span><span class="sh">'</span><span class="s">,
+    summary=</span><span class="sh">'</span><span class="s">Return book</span><span class="sh">'</span><span class="s">,
+    date_deadline=record.due_date
+)
+    </span><span class="sh">"""</span>
+<span class="p">})</span>
+</code></pre></div></div>
+
+<h3 id="example-4-system-configuration">Example 4: System configuration</h3>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Set configuration
+</span><span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.config_parameter</span><span class="sh">'</span><span class="p">].</span><span class="nf">sudo</span><span class="p">().</span><span class="nf">set_param</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">library.late_fee_per_day</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">5.0</span><span class="sh">'</span>
+<span class="p">)</span>
+
+<span class="c1"># Get configuration
+</span><span class="n">late_fee</span> <span class="o">=</span> <span class="nf">float</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">ir.config_parameter</span><span class="sh">'</span><span class="p">].</span><span class="nf">sudo</span><span class="p">().</span><span class="nf">get_param</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">library.late_fee_per_day</span><span class="sh">'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="sh">'</span><span class="s">0.0</span><span class="sh">'</span>
+<span class="p">))</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="actions-and-views-under-the-hood">Actions and Views: Under the Hood</h2>
+
+<p>Understanding how menus, actions, and views work together is crucial for Odoo development.</p>
+
+<h3 id="the-navigation-chain">The Navigation Chain</h3>
+
+<pre><code class="language-mermaid">graph LR
+    A[Menu Item] --&gt;|References| B[Action]
+    B --&gt;|Specifies| C[Model]
+    B --&gt;|Defines| D[View Mode]
+    D --&gt;|Uses| E[View Definitions]
+    E --&gt;|Renders| F[User Interface]
+</code></pre>
+
+<h3 id="action-types">Action Types</h3>
+
+<p>Odoo has several action types, but the most common is <code class="language-plaintext highlighter-rouge">ir.actions.act_window</code>:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"action_library_book"</span> <span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Books<span class="nt">&lt;/field&gt;</span>              <span class="c">&lt;!-- Window title --&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>library.book<span class="nt">&lt;/field&gt;</span>  <span class="c">&lt;!-- Which model --&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>kanban,list,form<span class="nt">&lt;/field&gt;</span> <span class="c">&lt;!-- Available views --&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"domain"</span><span class="nt">&gt;</span>[('status', '=', 'available')]<span class="nt">&lt;/field&gt;</span> <span class="c">&lt;!-- Filter --&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"context"</span><span class="nt">&gt;</span>{'default_status': 'draft'}<span class="nt">&lt;/field&gt;</span>   <span class="c">&lt;!-- Defaults --&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"limit"</span><span class="nt">&gt;</span>80<span class="nt">&lt;/field&gt;</span>                <span class="c">&lt;!-- Records per page --&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<h3 id="how-row-click-opens-form-view">How Row Click Opens Form View</h3>
+
+<p>When you click a row in list/kanban view, here’s what happens:</p>
+
+<pre><code class="language-mermaid">sequenceDiagram
+    participant U as User
+    participant L as List View
+    participant A as Action
+    participant S as Server
+    participant F as Form View
+    
+    U-&gt;&gt;L: Click row
+    L-&gt;&gt;A: Check view_mode
+    A-&gt;&gt;A: Find 'form' in view_mode
+    A-&gt;&gt;S: Request form view for record ID
+    S-&gt;&gt;F: Load form view definition
+    F-&gt;&gt;S: Fetch record data
+    S-&gt;&gt;F: Render form with data
+    F-&gt;&gt;U: Display form view
+</code></pre>
+
+<p><strong>Key Points:</strong></p>
+<ul>
+  <li>Row click is <strong>automatic</strong> when <code class="language-plaintext highlighter-rouge">form</code> is in <code class="language-plaintext highlighter-rouge">view_mode</code></li>
+  <li>No JavaScript needed - Odoo handles it</li>
+  <li>Uses the record’s ID to fetch data</li>
+  <li>Opens in same window (unless <code class="language-plaintext highlighter-rouge">target="new"</code>)</li>
+</ul>
+
+<h3 id="view-resolution-process">View Resolution Process</h3>
+
+<p>When Odoo needs to display a view, it follows this process:</p>
+
+<pre><code class="language-mermaid">graph TD
+    A[Action Triggered] --&gt; B{view_id specified?}
+    B --&gt;|Yes| C[Use specified view]
+    B --&gt;|No| D[Search for views]
+    D --&gt; E{Multiple views found?}
+    E --&gt;|Yes| F[Use highest priority]
+    E --&gt;|No| G[Use the one found]
+    F --&gt; H[Render View]
+    G --&gt; H
+    C --&gt; H
+</code></pre>
+
+<p><strong>Priority Rules:</strong></p>
+<ol>
+  <li>Explicitly specified <code class="language-plaintext highlighter-rouge">view_id</code> in action</li>
+  <li>View with highest <code class="language-plaintext highlighter-rouge">priority</code> field (lower number = higher priority)</li>
+  <li>Most recently created view</li>
+  <li>Inherited views are merged with parent</li>
+</ol>
+
+<h3 id="view-inheritance">View Inheritance</h3>
+
+<p>Odoo’s view inheritance allows extending without modifying:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- Original view --&gt;</span>
+<span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_partner_form"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>res.partner.form<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>res.partner<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;form&gt;</span>
+            <span class="nt">&lt;sheet&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/sheet&gt;</span>
+        <span class="nt">&lt;/form&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+
+<span class="c">&lt;!-- Inherited view - adds phone field --&gt;</span>
+<span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_partner_form_inherit"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>res.partner.form.inherit<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>res.partner<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"inherit_id"</span> <span class="na">ref=</span><span class="s">"view_partner_form"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span> <span class="na">position=</span><span class="s">"after"</span><span class="nt">&gt;</span>
+            <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"phone"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>How it works:</strong></p>
+<ol>
+  <li>Odoo loads the base view</li>
+  <li>Finds all views with <code class="language-plaintext highlighter-rouge">inherit_id</code> pointing to it</li>
+  <li>Applies XPath modifications in sequence</li>
+  <li>Merges into final view</li>
+  <li>Caches the result</li>
+</ol>
+
+<h3 id="complete-navigation-flow">Complete Navigation Flow</h3>
+
+<p>Let’s trace a complete user journey from menu click to form view:</p>
+
+<pre><code class="language-mermaid">sequenceDiagram
+    participant U as User
+    participant M as Menu
+    participant A as Action
+    participant S as Server
+    participant O as ORM
+    participant D as Database
+    participant V as View
+    
+    U-&gt;&gt;M: Click "Books" menu
+    M-&gt;&gt;A: Load action_library_book
+    A-&gt;&gt;S: Request kanban view (first in view_mode)
+    S-&gt;&gt;O: Search library.book records
+    O-&gt;&gt;D: SELECT * FROM library_book
+    D-&gt;&gt;O: Return rows
+    O-&gt;&gt;S: Convert to Python objects
+    S-&gt;&gt;V: Load kanban view definition
+    V-&gt;&gt;U: Render kanban cards
+    
+    U-&gt;&gt;V: Click a card
+    V-&gt;&gt;A: Check for 'form' in view_mode
+    A-&gt;&gt;S: Request form view for record ID=5
+    S-&gt;&gt;O: Browse library.book ID=5
+    O-&gt;&gt;D: SELECT * FROM library_book WHERE id=5
+    D-&gt;&gt;O: Return row
+    O-&gt;&gt;S: Convert to Python object
+    S-&gt;&gt;V: Load form view definition
+    V-&gt;&gt;U: Render form with data
+</code></pre>
+
+<h3 id="action-context-and-domain">Action Context and Domain</h3>
+
+<p><strong>Domain</strong> filters which records are shown:</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Only show available books
+</span><span class="n">domain</span> <span class="o">=</span> <span class="p">[(</span><span class="sh">'</span><span class="s">status</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">available</span><span class="sh">'</span><span class="p">)]</span>
+
+<span class="c1"># Multiple conditions (AND)
+</span><span class="n">domain</span> <span class="o">=</span> <span class="p">[(</span><span class="sh">'</span><span class="s">status</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">available</span><span class="sh">'</span><span class="p">),</span> <span class="p">(</span><span class="sh">'</span><span class="s">price</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">&lt;</span><span class="sh">'</span><span class="p">,</span> <span class="mi">100</span><span class="p">)]</span>
+
+<span class="c1"># OR conditions
+</span><span class="n">domain</span> <span class="o">=</span> <span class="p">[</span><span class="sh">'</span><span class="s">|</span><span class="sh">'</span><span class="p">,</span> <span class="p">(</span><span class="sh">'</span><span class="s">status</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">available</span><span class="sh">'</span><span class="p">),</span> <span class="p">(</span><span class="sh">'</span><span class="s">status</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">reserved</span><span class="sh">'</span><span class="p">)]</span>
+</code></pre></div></div>
+
+<p><strong>Context</strong> passes data and sets defaults:</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Set default values for new records
+</span><span class="n">context</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">default_status</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">draft</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">default_author</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">Unknown</span><span class="sh">'</span><span class="p">}</span>
+
+<span class="c1"># Hide create button
+</span><span class="n">context</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">create</span><span class="sh">'</span><span class="p">:</span> <span class="bp">False</span><span class="p">}</span>
+
+<span class="c1"># Group by field
+</span><span class="n">context</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">group_by</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">category_id</span><span class="sh">'</span><span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="view-modes-explained">View Modes Explained</h3>
+
+<p>Each view mode serves a different purpose:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>View Mode</th>
+      <th>Purpose</th>
+      <th>When to Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>list</td>
+      <td>Table with rows and columns</td>
+      <td>Displaying many records with multiple fields</td>
+    </tr>
+    <tr>
+      <td>form</td>
+      <td>Detailed single record</td>
+      <td>Creating or editing one record</td>
+    </tr>
+    <tr>
+      <td>kanban</td>
+      <td>Cards grouped by status</td>
+      <td>Visual workflow, drag-and-drop</td>
+    </tr>
+    <tr>
+      <td>calendar</td>
+      <td>Events on calendar</td>
+      <td>Date-based records (meetings, deadlines)</td>
+    </tr>
+    <tr>
+      <td>pivot</td>
+      <td>Pivot table analysis</td>
+      <td>Data analysis and aggregation</td>
+    </tr>
+    <tr>
+      <td>graph</td>
+      <td>Charts and graphs</td>
+      <td>Visual statistics and trends</td>
+    </tr>
+    <tr>
+      <td>activity</td>
+      <td>Activity timeline</td>
+      <td>Task tracking and follow-ups</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="real-example-complete-book-management">Real Example: Complete Book Management</h3>
+
+<p>Here’s how all pieces connect in the library management system:</p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- 1. Menu Item --&gt;</span>
+<span class="nt">&lt;menuitem</span> <span class="na">id=</span><span class="s">"menu_library_books"</span> 
+          <span class="na">name=</span><span class="s">"Books"</span> 
+          <span class="na">parent=</span><span class="s">"menu_library_root"</span> 
+          <span class="na">action=</span><span class="s">"action_library_book"</span>
+          <span class="na">sequence=</span><span class="s">"10"</span><span class="nt">/&gt;</span>
+
+<span class="c">&lt;!-- 2. Action Definition --&gt;</span>
+<span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"action_library_book"</span> <span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Books<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>library.book<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>kanban,list,form<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"context"</span><span class="nt">&gt;</span>{'search_default_available': 1}<span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+
+<span class="c">&lt;!-- 3. Kanban View (opens first) --&gt;</span>
+<span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_library_book_kanban"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>library.book.kanban<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>library.book<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;kanban</span> <span class="na">default_group_by=</span><span class="s">"status"</span><span class="nt">&gt;</span>
+            <span class="nt">&lt;templates&gt;</span>
+                <span class="nt">&lt;t</span> <span class="na">t-name=</span><span class="s">"card"</span><span class="nt">&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"author"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;/t&gt;</span>
+            <span class="nt">&lt;/templates&gt;</span>
+        <span class="nt">&lt;/kanban&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+
+<span class="c">&lt;!-- 4. List View (switchable) --&gt;</span>
+<span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_library_book_list"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>library.book.list<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>library.book<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;list&gt;</span>
+            <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"author"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"status"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;/list&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+
+<span class="c">&lt;!-- 5. Form View (opens on row click) --&gt;</span>
+<span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_library_book_form"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>library.book.form<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>library.book<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;form&gt;</span>
+            <span class="nt">&lt;sheet&gt;</span>
+                <span class="nt">&lt;group&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"author"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"isbn"</span><span class="nt">/&gt;</span>
+                    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"status"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;/group&gt;</span>
+            <span class="nt">&lt;/sheet&gt;</span>
+        <span class="nt">&lt;/form&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>What happens:</strong></p>
+<ol>
+  <li>User clicks “Books” menu</li>
+  <li>Menu triggers <code class="language-plaintext highlighter-rouge">action_library_book</code></li>
+  <li>Action opens kanban view (first in view_mode)</li>
+  <li>User can switch to list view using view switcher</li>
+  <li>Clicking any card/row automatically opens form view</li>
+  <li>Form view shows detailed record information</li>
+</ol>
+
+<h3 id="performance-considerations">Performance Considerations</h3>
+
+<p><strong>View Caching:</strong></p>
+<ul>
+  <li>Views are cached after first load</li>
+  <li>Changes require server restart or cache clear</li>
+  <li>Use <code class="language-plaintext highlighter-rouge">--dev=all</code> mode during development</li>
+</ul>
+
+<p><strong>Lazy Loading:</strong></p>
+<ul>
+  <li>Only visible records are loaded initially</li>
+  <li>Scrolling triggers loading more records</li>
+  <li>Improves performance for large datasets</li>
+</ul>
+
+<p><strong>Field Loading:</strong></p>
+<ul>
+  <li>Only fields in view are fetched from database</li>
+  <li>Related fields loaded on-demand</li>
+  <li>Use <code class="language-plaintext highlighter-rouge">prefetch</code> for optimization</li>
+</ul>
+
+<hr />
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ul>
+  <li>Odoo uses three-tier architecture (Presentation, Logic, Data)</li>
+  <li>MVC pattern: Models (Python), Views (XML), Controllers (Python)</li>
+  <li>ORM abstracts database operations</li>
+  <li>Modular system allows extending without modifying core</li>
+  <li>Request flow: User → Browser → Server → Controller → Model → Database</li>
+  <li><strong>Core ir.* models</strong> power the framework (models, views, actions, cron, sequences)</li>
+  <li><strong>res.* models</strong> handle users, groups, partners, companies, and localization</li>
+  <li><strong>mail.* system</strong> provides messaging, activities, and tracking</li>
+  <li><strong>Actions</strong> connect menus to models and define which views to use</li>
+  <li><strong>View modes</strong> determine available view types (list, form, kanban, etc.)</li>
+  <li>Row clicks automatically open form view when <code class="language-plaintext highlighter-rouge">form</code> is in <code class="language-plaintext highlighter-rouge">view_mode</code></li>
+  <li>View inheritance allows extending without modifying original views</li>
+  <li>Context and domain control data filtering and defaults</li>
+  <li>All core systems work together to create the complete Odoo experience</li>
+</ul>
+
+<hr />
+
+<div class="quiz-container">
+  <h3>Quick Quiz</h3>
+  <div class="quiz-questions">
+    
+    
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(1)">Show Answer</button>
+          <span class="question-number">1.</span>
+          <span class="question-text">What are the three tiers in Odoo's architecture?</span>
+        </div>
+        <div class="quiz-answer" id="answer-1">
+          Presentation Layer (UI), Business Logic Layer (Models/Controllers), Data Layer (Database)
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(2)">Show Answer</button>
+          <span class="question-number">2.</span>
+          <span class="question-text">What does ORM stand for and what does it do?</span>
+        </div>
+        <div class="quiz-answer" id="answer-2">
+          Object-Relational Mapping - it translates between Python objects and database tables, eliminating the need for SQL
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(3)">Show Answer</button>
+          <span class="question-number">3.</span>
+          <span class="question-text">In MVC, what is defined in XML files?</span>
+        </div>
+        <div class="quiz-answer" id="answer-3">
+          Views - XML files define the user interface structure and layout
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(4)">Show Answer</button>
+          <span class="question-number">4.</span>
+          <span class="question-text">What database does Odoo use?</span>
+        </div>
+        <div class="quiz-answer" id="answer-4">
+          PostgreSQL - Odoo uses PostgreSQL as its primary database system
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+<h2 id="pro-tips">Pro Tips</h2>
+
+<ul>
+  <li>Always use ORM methods instead of raw SQL</li>
+  <li>Understand the request flow for debugging</li>
+  <li>Leverage module inheritance for customizations</li>
+  <li>
+    <h2 id="keep-business-logic-in-models-not-controllers">Keep business logic in models, not controllers</h2>
+  </li>
+</ul>
+<div class="simple-nav">
+  
+    <a href="/01-fundamentals/01-what-is-odoo.html">← What is Odoo?</a>
+  
+
+  
+    <a href="/01-fundamentals/main.html">Module Overview</a>
+  
+
+  
+    <a href="/01-fundamentals/03-module-structure.html">Module Structure →</a>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+
+  </main>
+
+  
+    <div class="simple-nav">
+  
+    <span></span>
+  
+
+  
+
+  
+    <span></span>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+  
+
+  
+</div>
+
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="/assets/js/scripts.js"></script>
+</body>
+</html>

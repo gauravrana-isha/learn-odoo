@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/globals.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet" />
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Basic Models | Odoo Development Course</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Basic Models" />
+<meta name="author" content="Gaurav Rana" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Deep dive into models by enhancing your Library Management System" />
+<meta property="og:description" content="Deep dive into models by enhancing your Library Management System" />
+<link rel="canonical" href="http://0.0.0.0:4000/02-models/01-basic-models.html" />
+<meta property="og:url" content="http://0.0.0.0:4000/02-models/01-basic-models.html" />
+<meta property="og:site_name" content="Odoo Development Course" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Basic Models" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","author":{"@type":"Person","name":"Gaurav Rana"},"description":"Deep dive into models by enhancing your Library Management System","headline":"Basic Models","url":"http://0.0.0.0:4000/02-models/01-basic-models.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+  <div class="site-header">
+    <div class="main-content-wrap">
+      <div class="site-nav">
+        <div class="nav-container">
+          <div class="nav-left">
+            <a href="/" class="site-logo">
+              <span class="logo-text">Learn</span>
+              <img src="/assets/images/odoo_logo.svg" alt="Odoo" height="48">
+            </a>
+          </div>
+          
+          <div class="nav-center">
+            <div class="nav-links">
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Modules</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-item">
+                    <a href="/01-fundamentals/main.html">Fundamentals</a>
+                    <div class="dropdown-submenu">
+                      <a href="/01-fundamentals/01-what-is-odoo.html">What is Odoo?</a>
+                      <a href="/01-fundamentals/02-architecture.html">Architecture</a>
+                      <a href="/01-fundamentals/03-module-structure.html">Module Structure</a>
+                      <a href="/01-fundamentals/04-development-environment.html">Dev Environment</a>
+                      <a href="/01-fundamentals/project.html">Capstone Project</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/02-models/main.html">Models</a>
+                    <div class="dropdown-submenu">
+                      <a href="/02-models/01-basic-models.html">Basic Models</a>
+                      <a href="/02-models/02-field-types.html">Field Types</a>
+                      <a href="/02-models/03-relationships.html">Relationships</a>
+                      <a href="/02-models/04-computed-fields.html">Computed Fields</a>
+                      <a href="/02-models/05-constraints.html">Constraints</a>
+                      <a href="/02-models/06-orm-methods.html">ORM Methods</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/03-views/main.html">Views</a>
+                    <div class="dropdown-submenu">
+                      <a href="/03-views/01-form-views.html">Form Views</a>
+                      <a href="/03-views/02-tree-views.html">Tree Views</a>
+                      <a href="/03-views/03-kanban-views.html">Kanban Views</a>
+                      <a href="/03-views/04-search-views.html">Search Views</a>
+                      <a href="/03-views/05-other-views.html">Other Views</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/04-business-logic/main.html">Business Logic</a>
+                    <div class="dropdown-submenu">
+                      <a href="/04-business-logic/01-decorators.html">Decorators</a>
+                      <a href="/04-business-logic/02-onchange-methods.html">Onchange Methods</a>
+                      <a href="/04-business-logic/03-crud-operations.html">CRUD Operations</a>
+                      <a href="/04-business-logic/04-recordsets.html">Recordsets</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/05-security/main.html">Security</a>
+                    <div class="dropdown-submenu">
+                      <a href="/05-security/01-access-rights.html">Access Rights</a>
+                      <a href="/05-security/02-record-rules.html">Record Rules</a>
+                      <a href="/05-security/03-groups.html">Groups</a>
+                    </div>
+                  </div>
+                  <div class="dropdown-item">
+                    <a href="/06-advanced/main.html">Advanced</a>
+                    <div class="dropdown-submenu">
+                      <a href="/06-advanced/01-workflows.html">Workflows</a>
+                      <a href="/06-advanced/02-automated-actions.html">Automated Actions</a>
+                      <a href="/06-advanced/03-scheduled-actions.html">Scheduled Actions</a>
+                      <a href="/06-advanced/04-wizards.html">Wizards</a>
+                    </div>
+                  </div>
+                  <a href="/07-frontend/main.html">Frontend</a>
+                  <a href="/08-practical-projects/main.html">Projects</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources</a>
+                <div class="dropdown-menu">
+                  <a href="/resources/cheatsheet.md">Cheatsheet</a>
+                  <a href="/resources/best-practices.md">Best Practices</a>
+                  <a href="/resources/common-patterns.md">Common Patterns</a>
+                </div>
+              </div>
+              <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Guides</a>
+                <div class="dropdown-menu">
+                  <a href="/guide.html">Development Guide</a>
+                  <a href="/docker.html">Docker Guide</a>
+                  <a href="/jekyll.html">Jekyll Guide</a>
+                </div>
+              </div>
+              <a href="/design.html">Design</a>
+              <a href="/about.html">About</a>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="search-container">
+  <input type="text" id="search-input" placeholder="Search course content..." />
+  <div id="search-results" class="search-results"></div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="main-content-wrap">
+    <nav class="breadcrumb">
+  <a href="/">Home</a>
+  
+    <span class="separator">›</span>
+    
+      <a href="/02-models/main.html">Models</a>
+    
+  
+  
+    <span class="separator">›</span>
+    <span class="current">Basic Models</span>
+  
+</nav>
+
+    <div class="lesson-container">
+  <header class="lesson-header">
+    <h1>Basic Models</h1>
+    
+      <p class="lesson-description">Deep dive into models by enhancing your Library Management System</p>
+    
+  </header>
+
+  
+    <div class="toc-container">
+  <h3 onclick="toggleTOC()" class="toc-toggle">
+    Table of Contents 
+    <span class="toc-arrow">▼</span>
+  </h3>
+  <div id="toc" class="toc"></div>
+</div>
+
+  
+
+  <main class="lesson-content">
+    <h2 id="learning-objectives">Learning Objectives</h2>
+
+<ul>
+  <li>Understand what happened under the hood in your Library Management models</li>
+  <li>Learn advanced model attributes and configurations</li>
+  <li>Enhance the library system with new models</li>
+  <li>Master model inheritance patterns</li>
+  <li>Create transient models (wizards)</li>
+</ul>
+
+<hr />
+
+<h2 id="recap-what-you-built">Recap: What You Built</h2>
+
+<p>In Module 1, you created three models:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># library.book - Books in the library
+# library.member - Library members
+# library.borrowing - Borrowing records
+</span></code></pre></div></div>
+
+<p>When you installed the module, Odoo automatically:</p>
+<ol>
+  <li>Created PostgreSQL tables: <code class="language-plaintext highlighter-rouge">library_book</code>, <code class="language-plaintext highlighter-rouge">library_member</code>, <code class="language-plaintext highlighter-rouge">library_borrowing</code></li>
+  <li>Added columns for each field you defined</li>
+  <li>Added system fields (<code class="language-plaintext highlighter-rouge">id</code>, <code class="language-plaintext highlighter-rouge">create_date</code>, <code class="language-plaintext highlighter-rouge">write_date</code>, <code class="language-plaintext highlighter-rouge">create_uid</code>, <code class="language-plaintext highlighter-rouge">write_uid</code>)</li>
+  <li>Created indexes on foreign keys and fields marked with <code class="language-plaintext highlighter-rouge">index=True</code></li>
+  <li>Applied SQL constraints you defined</li>
+</ol>
+
+<p>Let’s understand this deeper and enhance the system.</p>
+
+<hr />
+
+<h2 id="understanding-your-models">Understanding Your Models</h2>
+
+<h3 id="what-happened-with-librarybook">What Happened with library.book?</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBook</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span>
+    <span class="n">_description</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Library Book</span><span class="sh">'</span>
+    
+    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Name</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="n">author</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Author</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="n">isbn</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">ISBN</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>Behind the scenes:</strong></p>
+
+<pre><code class="language-mermaid">graph LR
+    A[Python Class] --&gt;|ORM| B[SQL CREATE TABLE]
+    B --&gt; C[library_book table]
+    C --&gt; D[Columns: id, name, author, isbn, create_date, write_date...]
+</code></pre>
+
+<p><strong>Generated SQL (simplified):</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">library_book</span> <span class="p">(</span>
+    <span class="n">id</span> <span class="nb">SERIAL</span> <span class="k">PRIMARY</span> <span class="k">KEY</span><span class="p">,</span>
+    <span class="n">name</span> <span class="nb">VARCHAR</span><span class="p">,</span>
+    <span class="n">author</span> <span class="nb">VARCHAR</span><span class="p">,</span>
+    <span class="n">isbn</span> <span class="nb">VARCHAR</span><span class="p">,</span>
+    <span class="n">create_date</span> <span class="nb">TIMESTAMP</span><span class="p">,</span>
+    <span class="n">write_date</span> <span class="nb">TIMESTAMP</span><span class="p">,</span>
+    <span class="n">create_uid</span> <span class="nb">INTEGER</span> <span class="k">REFERENCES</span> <span class="n">res_users</span><span class="p">(</span><span class="n">id</span><span class="p">),</span>
+    <span class="n">write_uid</span> <span class="nb">INTEGER</span> <span class="k">REFERENCES</span> <span class="n">res_users</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span> <span class="k">UNIQUE</span> <span class="k">INDEX</span> <span class="n">library_book_isbn_unique</span> <span class="k">ON</span> <span class="n">library_book</span><span class="p">(</span><span class="n">isbn</span><span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="model-attributes-you-didnt-use-yet">Model Attributes You Didn’t Use Yet</h2>
+
+<h3 id="_rec_name---custom-display-name">_rec_name - Custom Display Name</h3>
+
+<p>By default, Odoo uses the <code class="language-plaintext highlighter-rouge">name</code> field to display records. But what if your model doesn’t have a <code class="language-plaintext highlighter-rouge">name</code> field?</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBorrowing</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.borrowing</span><span class="sh">'</span>
+    <span class="n">_description</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Library Borrowing</span><span class="sh">'</span>
+    <span class="n">_rec_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">book_id</span><span class="sh">'</span>  <span class="c1"># Use book name instead
+</span>    
+    <span class="n">book_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Book</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">member_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">library.member</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Member</span><span class="sh">'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>Or compute a custom display name:</strong></p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBorrowing</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.borrowing</span><span class="sh">'</span>
+    <span class="n">_rec_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">display_name</span><span class="sh">'</span>
+    
+    <span class="n">display_name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_display_name</span><span class="sh">'</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    
+    <span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">book_id</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">member_id</span><span class="sh">'</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_compute_display_name</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="n">record</span><span class="p">.</span><span class="n">display_name</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">record</span><span class="p">.</span><span class="n">book_id</span><span class="p">.</span><span class="n">name</span><span class="si">}</span><span class="s"> - </span><span class="si">{</span><span class="n">record</span><span class="p">.</span><span class="n">member_id</span><span class="p">.</span><span class="n">name</span><span class="si">}</span><span class="sh">"</span>
+</code></pre></div></div>
+
+<h3 id="_order---smart-sorting">_order - Smart Sorting</h3>
+
+<p>You used basic ordering, but you can do more:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBook</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span>
+    <span class="n">_order</span> <span class="o">=</span> <span class="sh">'</span><span class="s">status, name</span><span class="sh">'</span>  <span class="c1"># Available books first, then by name
+</span>    
+    <span class="c1"># Or descending
+</span>    <span class="n">_order</span> <span class="o">=</span> <span class="sh">'</span><span class="s">publication_date desc, name</span><span class="sh">'</span>  <span class="c1"># Newest first
+</span></code></pre></div></div>
+
+<h3 id="_table---custom-table-name">_table - Custom Table Name</h3>
+
+<p>By default: <code class="language-plaintext highlighter-rouge">library.book</code> → <code class="language-plaintext highlighter-rouge">library_book</code></p>
+
+<p>But you can override:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBook</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span>
+    <span class="n">_table</span> <span class="o">=</span> <span class="sh">'</span><span class="s">lib_books</span><span class="sh">'</span>  <span class="c1"># Custom table name
+</span></code></pre></div></div>
+
+<p><strong>When to use:</strong> Legacy database integration, shorter table names for performance.</p>
+
+<hr />
+
+<h2 id="enhancement-1-add-book-categories">Enhancement 1: Add Book Categories</h2>
+
+<p>Let’s add a category system with hierarchy:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># models/library_category.py
+</span><span class="kn">from</span> <span class="n">odoo</span> <span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">api</span>
+
+<span class="k">class</span> <span class="nc">LibraryCategory</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.category</span><span class="sh">'</span>
+    <span class="n">_description</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Book Category</span><span class="sh">'</span>
+    <span class="n">_order</span> <span class="o">=</span> <span class="sh">'</span><span class="s">parent_id, sequence, name</span><span class="sh">'</span>
+    <span class="n">_parent_store</span> <span class="o">=</span> <span class="bp">True</span>  <span class="c1"># Enables efficient hierarchy queries
+</span>    
+    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Category Name</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="n">translate</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="n">parent_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">library.category</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Parent Category</span><span class="sh">'</span><span class="p">,</span> <span class="n">ondelete</span><span class="o">=</span><span class="sh">'</span><span class="s">cascade</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">child_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">One2many</span><span class="p">(</span><span class="sh">'</span><span class="s">library.category</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">parent_id</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Subcategories</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">parent_path</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>  <span class="c1"># Required for _parent_store
+</span>    
+    <span class="n">sequence</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Integer</span><span class="p">(</span><span class="sh">'</span><span class="s">Sequence</span><span class="sh">'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">active</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Boolean</span><span class="p">(</span><span class="sh">'</span><span class="s">Active</span><span class="sh">'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    
+    <span class="c1"># Computed field for full path
+</span>    <span class="n">complete_name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Complete Name</span><span class="sh">'</span><span class="p">,</span> <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_complete_name</span><span class="sh">'</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    
+    <span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">parent_id.complete_name</span><span class="sh">'</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_compute_complete_name</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">category</span><span class="p">.</span><span class="n">parent_id</span><span class="p">:</span>
+                <span class="n">category</span><span class="p">.</span><span class="n">complete_name</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">category</span><span class="p">.</span><span class="n">parent_id</span><span class="p">.</span><span class="n">complete_name</span><span class="si">}</span><span class="s"> / </span><span class="si">{</span><span class="n">category</span><span class="p">.</span><span class="n">name</span><span class="si">}</span><span class="sh">"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">category</span><span class="p">.</span><span class="n">complete_name</span> <span class="o">=</span> <span class="n">category</span><span class="p">.</span><span class="n">name</span>
+    
+    <span class="nd">@api.constrains</span><span class="p">(</span><span class="sh">'</span><span class="s">parent_id</span><span class="sh">'</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_check_parent_recursion</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">self</span><span class="p">.</span><span class="nf">_check_recursion</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="nc">ValidationError</span><span class="p">(</span><span class="sh">'</span><span class="s">You cannot create recursive categories.</span><span class="sh">'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>Update library.book to use categories:</strong></p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBook</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_inherit</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span>
+    
+    <span class="n">category_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">library.category</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Category</span><span class="sh">'</span><span class="p">,</span> <span class="n">ondelete</span><span class="o">=</span><span class="sh">'</span><span class="s">restrict</span><span class="sh">'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">_parent_store = True</code> - Optimizes hierarchy queries using materialized path</li>
+  <li><code class="language-plaintext highlighter-rouge">parent_path</code> - Stores the path (e.g., “1/5/12/”)</li>
+  <li><code class="language-plaintext highlighter-rouge">translate=True</code> - Makes field translatable</li>
+  <li><code class="language-plaintext highlighter-rouge">_check_recursion()</code> - Prevents circular references</li>
+</ul>
+
+<hr />
+
+<h2 id="enhancement-2-separate-author-model">Enhancement 2: Separate Author Model</h2>
+
+<p>Instead of just a Char field, create a proper Author model:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># models/library_author.py
+</span><span class="kn">from</span> <span class="n">odoo</span> <span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span>
+
+<span class="k">class</span> <span class="nc">LibraryAuthor</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.author</span><span class="sh">'</span>
+    <span class="n">_description</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Book Author</span><span class="sh">'</span>
+    <span class="n">_order</span> <span class="o">=</span> <span class="sh">'</span><span class="s">name</span><span class="sh">'</span>
+    
+    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Name</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="n">birth_date</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Date</span><span class="p">(</span><span class="sh">'</span><span class="s">Date of Birth</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">country_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">res.country</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Country</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">biography</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Html</span><span class="p">(</span><span class="sh">'</span><span class="s">Biography</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">photo</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Binary</span><span class="p">(</span><span class="sh">'</span><span class="s">Photo</span><span class="sh">'</span><span class="p">,</span> <span class="n">attachment</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    
+    <span class="c1"># Computed field
+</span>    <span class="n">book_count</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Integer</span><span class="p">(</span><span class="sh">'</span><span class="s">Number of Books</span><span class="sh">'</span><span class="p">,</span> <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_book_count</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">book_ids</span><span class="sh">'</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_compute_book_count</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">author</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="n">author</span><span class="p">.</span><span class="n">book_count</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">author</span><span class="p">.</span><span class="n">book_ids</span><span class="p">)</span>
+    
+    <span class="c1"># Reverse relationship
+</span>    <span class="n">book_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">One2many</span><span class="p">(</span><span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">author_id</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Books</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="n">_sql_constraints</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="sh">'</span><span class="s">name_unique</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">UNIQUE(name)</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">Author name must be unique!</span><span class="sh">'</span><span class="p">)</span>
+    <span class="p">]</span>
+</code></pre></div></div>
+
+<p><strong>Update library.book:</strong></p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBook</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_inherit</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span>
+    
+    <span class="c1"># Replace Char field with Many2one
+</span>    <span class="n">author_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">library.author</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Author</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="n">ondelete</span><span class="o">=</span><span class="sh">'</span><span class="s">restrict</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="c1"># Keep old field for backward compatibility (optional)
+</span>    <span class="c1"># author = fields.Char(related='author_id.name', store=True, readonly=True)
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="enhancement-3-add-publisher-model">Enhancement 3: Add Publisher Model</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># models/library_publisher.py
+</span><span class="kn">from</span> <span class="n">odoo</span> <span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span>
+
+<span class="k">class</span> <span class="nc">LibraryPublisher</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.publisher</span><span class="sh">'</span>
+    <span class="n">_description</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Book Publisher</span><span class="sh">'</span>
+    <span class="n">_order</span> <span class="o">=</span> <span class="sh">'</span><span class="s">name</span><span class="sh">'</span>
+    
+    <span class="n">name</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Publisher Name</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="n">country_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">res.country</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Country</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">website</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Website</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">email</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Email</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">phone</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Phone</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="c1"># Address fields (using delegation inheritance)
+</span>    <span class="n">partner_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">res.partner</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Related Partner</span><span class="sh">'</span><span class="p">,</span> <span class="n">ondelete</span><span class="o">=</span><span class="sh">'</span><span class="s">restrict</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="n">book_ids</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">One2many</span><span class="p">(</span><span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">publisher_id</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Published Books</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">book_count</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Integer</span><span class="p">(</span><span class="sh">'</span><span class="s">Books Published</span><span class="sh">'</span><span class="p">,</span> <span class="n">compute</span><span class="o">=</span><span class="sh">'</span><span class="s">_compute_book_count</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="nd">@api.depends</span><span class="p">(</span><span class="sh">'</span><span class="s">book_ids</span><span class="sh">'</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">_compute_book_count</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">publisher</span> <span class="ow">in</span> <span class="n">self</span><span class="p">:</span>
+            <span class="n">publisher</span><span class="p">.</span><span class="n">book_count</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">publisher</span><span class="p">.</span><span class="n">book_ids</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>Update library.book:</strong></p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBook</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_inherit</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span>
+    
+    <span class="n">publisher_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">library.publisher</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Publisher</span><span class="sh">'</span><span class="p">,</span> <span class="n">ondelete</span><span class="o">=</span><span class="sh">'</span><span class="s">restrict</span><span class="sh">'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="model-inheritance-deep-dive">Model Inheritance Deep Dive</h2>
+
+<p>You already used <strong>Extension Inheritance</strong> with <code class="language-plaintext highlighter-rouge">mail.thread</code>:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBorrowing</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.borrowing</span><span class="sh">'</span>
+    <span class="n">_inherit</span> <span class="o">=</span> <span class="p">[</span><span class="sh">'</span><span class="s">mail.thread</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">mail.activity.mixin</span><span class="sh">'</span><span class="p">]</span>
+</code></pre></div></div>
+
+<p>This added chatter and activity features without creating new tables.</p>
+
+<h3 id="classical-inheritance---create-reusable-base">Classical Inheritance - Create Reusable Base</h3>
+
+<p>Create an abstract model for common fields:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># models/library_abstract.py
+</span><span class="kn">from</span> <span class="n">odoo</span> <span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span>
+
+<span class="k">class</span> <span class="nc">LibraryAbstract</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">AbstractModel</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.abstract</span><span class="sh">'</span>
+    <span class="n">_description</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Library Abstract Model</span><span class="sh">'</span>
+    
+    <span class="n">active</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Boolean</span><span class="p">(</span><span class="sh">'</span><span class="s">Active</span><span class="sh">'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="n">notes</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Text</span><span class="p">(</span><span class="sh">'</span><span class="s">Notes</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Integer</span><span class="p">(</span><span class="sh">'</span><span class="s">Color Index</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="c1"># Common methods
+</span>    <span class="k">def</span> <span class="nf">action_archive</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="nf">write</span><span class="p">({</span><span class="sh">'</span><span class="s">active</span><span class="sh">'</span><span class="p">:</span> <span class="bp">False</span><span class="p">})</span>
+    
+    <span class="k">def</span> <span class="nf">action_unarchive</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="nf">write</span><span class="p">({</span><span class="sh">'</span><span class="s">active</span><span class="sh">'</span><span class="p">:</span> <span class="bp">True</span><span class="p">})</span>
+</code></pre></div></div>
+
+<p><strong>Use in multiple models:</strong></p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryBook</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span>
+    <span class="n">_inherit</span> <span class="o">=</span> <span class="p">[</span><span class="sh">'</span><span class="s">library.abstract</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">mail.thread</span><span class="sh">'</span><span class="p">]</span>
+    <span class="c1"># Now has: active, notes, color, action_archive, action_unarchive
+</span>
+<span class="k">class</span> <span class="nc">LibraryAuthor</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.author</span><span class="sh">'</span>
+    <span class="n">_inherit</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.abstract</span><span class="sh">'</span>
+    <span class="c1"># Also has the same fields and methods
+</span></code></pre></div></div>
+
+<h3 id="delegation-inheritance---embed-partner">Delegation Inheritance - Embed Partner</h3>
+
+<p>Make Author a specialized Partner:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryAuthor</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.author</span><span class="sh">'</span>
+    <span class="n">_inherits</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">res.partner</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">partner_id</span><span class="sh">'</span><span class="p">}</span>
+    
+    <span class="n">partner_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">res.partner</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="n">ondelete</span><span class="o">=</span><span class="sh">'</span><span class="s">cascade</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">biography</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Html</span><span class="p">(</span><span class="sh">'</span><span class="s">Biography</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="c1"># Can access partner fields directly:
+</span>    <span class="c1"># author.name, author.email, author.phone (from res.partner)
+</span></code></pre></div></div>
+
+<p><strong>Difference:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">_inherit</code> - Extends model (same table or abstract)</li>
+  <li><code class="language-plaintext highlighter-rouge">_inherits</code> - Embeds model (creates link, accesses fields via delegation)</li>
+</ul>
+
+<hr />
+
+<h2 id="transient-models---create-a-wizard">Transient Models - Create a Wizard</h2>
+
+<p>Create a wizard for bulk book import:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># models/library_book_import_wizard.py
+</span><span class="kn">from</span> <span class="n">odoo</span> <span class="kn">import</span> <span class="n">models</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">api</span>
+<span class="kn">from</span> <span class="n">odoo.exceptions</span> <span class="kn">import</span> <span class="n">UserError</span>
+<span class="kn">import</span> <span class="n">base64</span>
+<span class="kn">import</span> <span class="n">csv</span>
+<span class="kn">from</span> <span class="n">io</span> <span class="kn">import</span> <span class="n">StringIO</span>
+
+<span class="k">class</span> <span class="nc">LibraryBookImportWizard</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">TransientModel</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.book.import.wizard</span><span class="sh">'</span>
+    <span class="n">_description</span> <span class="o">=</span> <span class="sh">'</span><span class="s">Book Import Wizard</span><span class="sh">'</span>
+    
+    <span class="nb">file</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Binary</span><span class="p">(</span><span class="sh">'</span><span class="s">CSV File</span><span class="sh">'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Char</span><span class="p">(</span><span class="sh">'</span><span class="s">Filename</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">category_id</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Many2one</span><span class="p">(</span><span class="sh">'</span><span class="s">library.category</span><span class="sh">'</span><span class="p">,</span> <span class="n">string</span><span class="o">=</span><span class="sh">'</span><span class="s">Default Category</span><span class="sh">'</span><span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">action_import</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">self</span><span class="p">.</span><span class="nb">file</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="nc">UserError</span><span class="p">(</span><span class="sh">'</span><span class="s">Please upload a CSV file.</span><span class="sh">'</span><span class="p">)</span>
+        
+        <span class="c1"># Decode file
+</span>        <span class="n">data</span> <span class="o">=</span> <span class="n">base64</span><span class="p">.</span><span class="nf">b64decode</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="nb">file</span><span class="p">).</span><span class="nf">decode</span><span class="p">(</span><span class="sh">'</span><span class="s">utf-8</span><span class="sh">'</span><span class="p">)</span>
+        <span class="n">csv_data</span> <span class="o">=</span> <span class="n">csv</span><span class="p">.</span><span class="nc">DictReader</span><span class="p">(</span><span class="nc">StringIO</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+        
+        <span class="n">books_created</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">csv_data</span><span class="p">:</span>
+            <span class="c1"># Find or create author
+</span>            <span class="n">author</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">library.author</span><span class="sh">'</span><span class="p">].</span><span class="nf">search</span><span class="p">([(</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">=</span><span class="sh">'</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="sh">'</span><span class="s">author</span><span class="sh">'</span><span class="p">])],</span> <span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">author</span><span class="p">:</span>
+                <span class="n">author</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">library.author</span><span class="sh">'</span><span class="p">].</span><span class="nf">create</span><span class="p">({</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="sh">'</span><span class="s">author</span><span class="sh">'</span><span class="p">]})</span>
+            
+            <span class="c1"># Create book
+</span>            <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">[</span><span class="sh">'</span><span class="s">library.book</span><span class="sh">'</span><span class="p">].</span><span class="nf">create</span><span class="p">({</span>
+                <span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="sh">'</span><span class="s">title</span><span class="sh">'</span><span class="p">],</span>
+                <span class="sh">'</span><span class="s">author_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">author</span><span class="p">.</span><span class="nb">id</span><span class="p">,</span>
+                <span class="sh">'</span><span class="s">isbn</span><span class="sh">'</span><span class="p">:</span> <span class="n">row</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">isbn</span><span class="sh">'</span><span class="p">,</span> <span class="sh">''</span><span class="p">),</span>
+                <span class="sh">'</span><span class="s">category_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">self</span><span class="p">.</span><span class="n">category_id</span><span class="p">.</span><span class="nb">id</span><span class="p">,</span>
+            <span class="p">})</span>
+            <span class="n">books_created</span> <span class="o">+=</span> <span class="mi">1</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="sh">'</span><span class="s">type</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">ir.actions.client</span><span class="sh">'</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">tag</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">display_notification</span><span class="sh">'</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">params</span><span class="sh">'</span><span class="p">:</span> <span class="p">{</span>
+                <span class="sh">'</span><span class="s">title</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">Success</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sh">'</span><span class="s">message</span><span class="sh">'</span><span class="p">:</span> <span class="sa">f</span><span class="sh">'</span><span class="si">{</span><span class="n">books_created</span><span class="si">}</span><span class="s"> books imported successfully</span><span class="sh">'</span><span class="p">,</span>
+                <span class="sh">'</span><span class="s">type</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">success</span><span class="sh">'</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+</code></pre></div></div>
+
+<p><strong>Wizard view:</strong></p>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"view_library_book_import_wizard_form"</span> <span class="na">model=</span><span class="s">"ir.ui.view"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>library.book.import.wizard.form<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"model"</span><span class="nt">&gt;</span>library.book.import.wizard<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"arch"</span> <span class="na">type=</span><span class="s">"xml"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;form&gt;</span>
+            <span class="nt">&lt;group&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"file"</span> <span class="na">filename=</span><span class="s">"filename"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"filename"</span> <span class="na">invisible=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"category_id"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/group&gt;</span>
+            <span class="nt">&lt;footer&gt;</span>
+                <span class="nt">&lt;button</span> <span class="na">name=</span><span class="s">"action_import"</span> <span class="na">string=</span><span class="s">"Import"</span> <span class="na">type=</span><span class="s">"object"</span> <span class="na">class=</span><span class="s">"btn-primary"</span><span class="nt">/&gt;</span>
+                <span class="nt">&lt;button</span> <span class="na">string=</span><span class="s">"Cancel"</span> <span class="na">class=</span><span class="s">"btn-secondary"</span> <span class="na">special=</span><span class="s">"cancel"</span><span class="nt">/&gt;</span>
+            <span class="nt">&lt;/footer&gt;</span>
+        <span class="nt">&lt;/form&gt;</span>
+    <span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+
+<span class="nt">&lt;record</span> <span class="na">id=</span><span class="s">"action_library_book_import_wizard"</span> <span class="na">model=</span><span class="s">"ir.actions.act_window"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"name"</span><span class="nt">&gt;</span>Import Books<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"res_model"</span><span class="nt">&gt;</span>library.book.import.wizard<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"view_mode"</span><span class="nt">&gt;</span>form<span class="nt">&lt;/field&gt;</span>
+    <span class="nt">&lt;field</span> <span class="na">name=</span><span class="s">"target"</span><span class="nt">&gt;</span>new<span class="nt">&lt;/field&gt;</span>
+<span class="nt">&lt;/record&gt;</span>
+</code></pre></div></div>
+
+<p><strong>Key concepts:</strong></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">models.TransientModel</code> - Data auto-deleted after a period</li>
+  <li><code class="language-plaintext highlighter-rouge">target="new"</code> - Opens in popup</li>
+  <li>Perfect for wizards, temporary data, multi-step processes</li>
+</ul>
+
+<hr />
+
+<h2 id="advanced-model-attributes">Advanced Model Attributes</h2>
+
+<h3 id="_log_access---disable-audit-fields">_log_access - Disable Audit Fields</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryStatistics</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.statistics</span><span class="sh">'</span>
+    <span class="n">_log_access</span> <span class="o">=</span> <span class="bp">False</span>  <span class="c1"># No create_date, write_date, etc.
+</span>    
+    <span class="n">date</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Date</span><span class="p">(</span><span class="sh">'</span><span class="s">Date</span><span class="sh">'</span><span class="p">)</span>
+    <span class="n">books_borrowed</span> <span class="o">=</span> <span class="n">fields</span><span class="p">.</span><span class="nc">Integer</span><span class="p">(</span><span class="sh">'</span><span class="s">Books Borrowed</span><span class="sh">'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>When to use:</strong> High-volume data, statistics, logs where audit trail isn’t needed.</p>
+
+<h3 id="_auto---manual-table-creation">_auto - Manual Table Creation</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">LibraryReport</span><span class="p">(</span><span class="n">models</span><span class="p">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">_name</span> <span class="o">=</span> <span class="sh">'</span><span class="s">library.report</span><span class="sh">'</span>
+    <span class="n">_auto</span> <span class="o">=</span> <span class="bp">False</span>  <span class="c1"># Don't create table automatically
+</span>    
+    <span class="k">def</span> <span class="nf">init</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="c1"># Create custom SQL view
+</span>        <span class="n">self</span><span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">cr</span><span class="p">.</span><span class="nf">execute</span><span class="p">(</span><span class="sh">"""</span><span class="s">
+            CREATE OR REPLACE VIEW library_report AS (
+                SELECT 
+                    b.id,
+                    b.name,
+                    COUNT(br.id) as borrow_count
+                FROM library_book b
+                LEFT JOIN library_borrowing br ON br.book_id = b.id
+                GROUP BY b.id, b.name
+            )
+        </span><span class="sh">"""</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>When to use:</strong> SQL views, complex reports, read-only data.</p>
+
+<hr />
+
+<h2 id="complete-enhanced-structure">Complete Enhanced Structure</h2>
+
+<p>After all enhancements, here’s your new database structure:</p>
+
+<pre><code class="language-mermaid">erDiagram
+    LIBRARY_BOOK ||--o{ LIBRARY_BORROWING : "borrowed in"
+    LIBRARY_MEMBER ||--o{ LIBRARY_BORROWING : "borrows"
+    LIBRARY_CATEGORY ||--o{ LIBRARY_BOOK : "categorizes"
+    LIBRARY_CATEGORY ||--o{ LIBRARY_CATEGORY : "parent/child"
+    LIBRARY_AUTHOR ||--o{ LIBRARY_BOOK : "writes"
+    LIBRARY_PUBLISHER ||--o{ LIBRARY_BOOK : "publishes"
+    RES_COUNTRY ||--o{ LIBRARY_AUTHOR : "from"
+    RES_COUNTRY ||--o{ LIBRARY_PUBLISHER : "located in"
+    
+    LIBRARY_BOOK {
+        int id PK
+        string name
+        string isbn UK
+        int author_id FK
+        int publisher_id FK
+        int category_id FK
+        date publication_date
+        int pages
+        string status
+        datetime create_date
+        datetime write_date
+    }
+    
+    LIBRARY_AUTHOR {
+        int id PK
+        string name UK
+        date birth_date
+        int country_id FK
+        text biography
+        binary photo
+        datetime create_date
+    }
+    
+    LIBRARY_PUBLISHER {
+        int id PK
+        string name
+        int country_id FK
+        string website
+        string email
+        string phone
+    }
+    
+    LIBRARY_CATEGORY {
+        int id PK
+        string name
+        int parent_id FK
+        string parent_path
+        string complete_name
+        int sequence
+        boolean active
+    }
+    
+    LIBRARY_MEMBER {
+        int id PK
+        string name
+        string email
+        string membership_number UK
+        date join_date
+    }
+    
+    LIBRARY_BORROWING {
+        int id PK
+        int book_id FK
+        int member_id FK
+        date borrow_date
+        date due_date
+        date return_date
+        string status
+        int days_overdue
+        float fine_amount
+    }
+    
+    RES_COUNTRY {
+        int id PK
+        string name
+        string code
+    }
+</code></pre>
+
+<p><strong>What changed from Module 1:</strong></p>
+<ul>
+  <li>✅ Added <code class="language-plaintext highlighter-rouge">library_category</code> with hierarchical structure</li>
+  <li>✅ Added <code class="language-plaintext highlighter-rouge">library_author</code> with detailed profile</li>
+  <li>✅ Added <code class="language-plaintext highlighter-rouge">library_publisher</code> with contact info</li>
+  <li>✅ <code class="language-plaintext highlighter-rouge">library_book</code> now links to author, publisher, and category</li>
+  <li>✅ Relationships to <code class="language-plaintext highlighter-rouge">res_country</code> for localization</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>library_management/
+├── models/
+│   ├── __init__.py
+│   ├── library_book.py          # Enhanced with category, author, publisher
+│   ├── library_member.py        # Original
+│   ├── library_borrowing.py     # Original
+│   ├── library_category.py      # NEW - Hierarchical categories
+│   ├── library_author.py        # NEW - Author profiles
+│   ├── library_publisher.py     # NEW - Publisher info
+│   ├── library_abstract.py      # NEW - Reusable base
+│   └── library_book_import_wizard.py  # NEW - Import wizard
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="practical-exercise">Practical Exercise</h2>
+
+<p>Enhance your Library Management System:</p>
+
+<div class="step-by-step">
+  <h3>Add Book Categories</h3>
+  
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h4>Create library_category.py</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h4>Add hierarchical structure</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h4>Update library_book</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h4>Create views</h4>
+        <p></p>
+      </div>
+    </div>
+  
+    
+    
+    
+    
+    <div class="step-item">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h4>Test hierarchy</h4>
+        <p></p>
+      </div>
+    </div>
+  
+</div>
+
+<hr />
+
+<h2 id="key-takeaways">Key Takeaways</h2>
+
+<ul>
+  <li><strong>Model attributes</strong> control behavior (_rec_name, _order, _parent_store, _log_access)</li>
+  <li><strong>Extension inheritance</strong> (_inherit only) adds features to existing models</li>
+  <li><strong>Classical inheritance</strong> (_inherit + _name) creates new models with copied features</li>
+  <li><strong>Delegation inheritance</strong> (_inherits) embeds another model</li>
+  <li><strong>Abstract models</strong> provide reusable templates</li>
+  <li><strong>Transient models</strong> are perfect for wizards and temporary data</li>
+  <li>Always consider <strong>performance</strong> (indexes, _parent_store, computed fields)</li>
+</ul>
+
+<hr />
+
+<h2 id="whats-next">What’s Next?</h2>
+
+<p>Now that you understand models deeply, let’s explore:</p>
+<ul>
+  <li><strong>Field Types</strong> - All field types in detail</li>
+  <li><strong>Relationships</strong> - Many2one, One2many, Many2many mastery</li>
+  <li><strong>Computed Fields</strong> - Dynamic calculations</li>
+  <li><strong>Constraints</strong> - Data validation</li>
+  <li><strong>ORM Methods</strong> - CRUD operations and more</li>
+</ul>
+
+<hr />
+
+<div class="quiz-container">
+  <h3>Understanding Your Models</h3>
+  <div class="quiz-questions">
+    
+    
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(1)">Show Answer</button>
+          <span class="question-number">1.</span>
+          <span class="question-text">What SQL table was created for library.book?</span>
+        </div>
+        <div class="quiz-answer" id="answer-1">
+          library_book - Odoo converts dots to underscores in table names
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(2)">Show Answer</button>
+          <span class="question-number">2.</span>
+          <span class="question-text">What fields did Odoo add automatically?</span>
+        </div>
+        <div class="quiz-answer" id="answer-2">
+          id, create_date, write_date, create_uid, write_uid - These are automatic audit fields
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(3)">Show Answer</button>
+          <span class="question-number">3.</span>
+          <span class="question-text">What's the difference between _inherit and _inherits?</span>
+        </div>
+        <div class="quiz-answer" id="answer-3">
+          _inherit extends a model (same or no table), _inherits embeds another model (creates link)
+        </div>
+      </div>
+    
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer(4)">Show Answer</button>
+          <span class="question-number">4.</span>
+          <span class="question-text">When should you use TransientModel?</span>
+        </div>
+        <div class="quiz-answer" id="answer-4">
+          For wizards and temporary data that should be auto-deleted - like import wizards, configuration dialogs
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+<hr />
+
+<div class="simple-nav">
+  
+    <a href="/02-models/main.html">← Module Overview</a>
+  
+
+  
+    <a href="/02-models/main.html">Models Module</a>
+  
+
+  
+    <a href="/02-models/02-field-types.html">Field Types →</a>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+
+  </main>
+
+  
+    <div class="simple-nav">
+  
+    <span></span>
+  
+
+  
+
+  
+    <span></span>
+  
+</div>
+
+<style>
+.simple-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.simple-nav a {
+  color: #007cba;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.simple-nav a:hover {
+  text-decoration: underline;
+}
+
+.simple-nav span {
+  visibility: hidden;
+}
+
+@media (max-width: 600px) {
+  .simple-nav {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  
+  .simple-nav span {
+    display: none;
+  }
+}
+</style>
+
+  
+
+  
+</div>
+
+  </div>
+  
+  <!-- Floating navigation buttons -->
+  <div class="floating-nav">
+    <button id="scroll-top" class="float-btn" onclick="scrollToTop()" title="Go to top">↑</button>
+    <button id="scroll-bottom" class="float-btn" onclick="scrollToBottom()" title="Go to bottom">↓</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="/assets/js/scripts.js"></script>
+</body>
+</html>

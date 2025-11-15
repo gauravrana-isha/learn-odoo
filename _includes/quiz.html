@@ -1,0 +1,19 @@
+<div class="quiz-container">
+  <h3>{{ include.title | default: "Knowledge Check" }}</h3>
+  <div class="quiz-questions">
+    {% assign questions = include.questions | split: "|" %}
+    {% assign answers = include.answers | split: "|" %}
+    {% for question in questions %}
+      <div class="quiz-item">
+        <div class="quiz-question">
+          <button class="show-answer-btn" onclick="toggleQuizAnswer({{ forloop.index }})">Show Answer</button>
+          <span class="question-number">{{ forloop.index }}.</span>
+          <span class="question-text">{{ question }}</span>
+        </div>
+        <div class="quiz-answer" id="answer-{{ forloop.index }}">
+          {{ answers[forloop.index0] }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

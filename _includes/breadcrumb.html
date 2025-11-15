@@ -1,0 +1,19 @@
+<nav class="breadcrumb">
+  <a href="{{ '/' | relative_url }}">Home</a>
+  {% if page.parent %}
+    <span class="separator">›</span>
+    {% if page.parent_title %}
+      <a href="{{ page.parent | replace: '.md', '.html' | relative_url }}">{{ page.parent_title }}</a>
+    {% else %}
+      {% for p in site.pages %}
+        {% if p.title == page.parent %}
+          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endif %}
+  {% if page.url != '/' %}
+    <span class="separator">›</span>
+    <span class="current">{{ page.title }}</span>
+  {% endif %}
+</nav>
